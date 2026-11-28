@@ -2,6 +2,8 @@
 
 **Status:** mockups and a proposed page, not a site change. This branch is for review. Do not merge, do not deploy.
 
+**Build pack for the later implementation:** `IMPLEMENT.md` (exact copy, hrefs, tokens, slider), `assets-ready/` (WebP and AVIF to copy into `assets/img/compare/`), `reference-impl/` (a working homepage preview), `STAGING.md`, `PROMPT-FOR-DEEPSEEK.md`. None of that is the live site.
+
 **Goal:** raise visitor-to-trial conversion on [thinkui.xyz](https://thinkui.xyz), especially from viral X traffic that currently bounces on `/` and never reaches pricing or signup.
 
 ---
