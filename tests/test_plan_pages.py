@@ -7,7 +7,10 @@ import unittest
 
 SITE = Path(__file__).resolve().parents[1]
 FREE = "/signup?plan=free"
-PLANS = ("Free", "Starter", "Pro", "Lifetime")
+STARTER = "/signup?plan=starter"
+PRO = "/signup?plan=pro"
+LIFETIME = "/signup?plan=lifetime"
+PLANS = ("Starter", "Pro", "Lifetime", "Free")
 PAID_PRICES = {"Starter": "7.99", "Pro": "15.99", "Lifetime": "152"}
 
 
@@ -25,28 +28,164 @@ def actions(markup, group):
 
 
 class PlanPages(unittest.TestCase):
-    def test_home_actions_lead_to_free_signup_and_pricing(self):
+    def test_home_hero_has_paid_primary_and_free_secondary(self):
         home = page("index")
-        expected = [("Try free, no card", FREE), ("See pricing", "/pricing")]
+        expected = [("Start 3-day free trial", STARTER), ("Try free, no card", FREE)]
         self.assertEqual(actions(home, "hero__actions"), expected)
-        self.assertIn(expected[0], actions(home, "nav__cta"))
-        self.assertIn(("Sign in", "/login"), actions(home, "nav__cta"))
-        self.assertEqual(actions(home, "closing__actions"), expected)
-        self.assertIn("12 free calls, no card. Starter from $7.99/mo.", text(home))
+        self.assertIn("3-day free trial, cancel before day 3 and pay nothing. Or 12 free calls, no card.", text(home))
 
-    def test_both_plan_grids_start_with_free_and_keep_all_paid_plans(self):
+    def test_home_nav_has_paid_primary_and_sign_in(self):
+        home = page("index")
+        nav = actions(home, "nav__cta")
+        self.assertIn(("Start free trial", STARTER), nav)
+        self.assertIn(("Sign in", "/login"), nav)
+        self.assertNotIn(("Try free, no card", FREE), nav)
+
+    def test_home_closing_has_paid_primary_and_free_secondary(self):
+        home = page("index")
+        expected = [("Start 3-day free trial", STARTER), ("Try free, no card", FREE)]
+        self.assertEqual(actions(home, "closing__actions"), expected)
+
+    def test_home_price_block_has_paid_cta_and_lifetime_link(self):
+        home = page("index")
+        block = re.search(r'<section class="section--soft price-block" id="pricing">(.*?)</section>', home, re.S)
+        if not block:
+            self.fail("Missing home price block")
+        body = block.group(1)
+        self.assertIn('href="' + STARTER + '"', body)
+        self.assertIn('href="' + FREE + '"', body)
+        self.assertIn('href="' + LIFETIME + '"', body)
+        self.assertIn('href="/pricing"', body)
+        self.assertIn("$7.99", text(body))
+        self.assertIn("was $9.99", text(body))
+        self.assertIn("Lifetime: $152 once", text(body))
+        self.assertIn("See all plans", text(body))
+
+    def test_home_works_with_strip_names_only_known_clients(self):
+        home = page("index")
+        strip = re.search(r'<section class="works-with"[^>]*>(.*?)</section>', home, re.S)
+        if not strip:
+            self.fail("Missing works-with strip")
+        names = re.findall(r'<li class="chip">(.*?)</li>', strip.group(1))
+        self.assertEqual(names, ["Claude Code", "Cursor", "Claude Desktop", "VS Code", "Windsurf", "Zed"])
+
+    def test_home_has_no_plan_grid(self):
+        home = page("index")
+        self.assertNotIn('<article class="plan', home)
+
+    def test_pricing_radios_order_and_default(self):
+        radios = re.findall(r'<input type="radio" name="plan" value="([a-z]+)"([^>]*)>', page("pricing"))
+        self.assertEqual([plan for plan, _ in radios], ["starter", "pro", "lifetime"])
+        self.assertEqual([plan for plan, attrs in radios if "checked" in attrs.split()], ["starter"])
+
+    def test_pricing_cta_defaults_to_starter_and_contains_plan(self):
+        pricing = page("pricing")
+        cta = re.search(r'<a\b[^>]*id="plan-cta"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', pricing, re.S)
+        if not cta:
+            self.fail("Missing #plan-cta")
+        self.assertEqual(cta.group(1), STARTER)
+        self.assertIn("plan=", cta.group(1))
+        self.assertEqual(text(cta.group(2)), "Start 3-day free trial")
+
+    def test_pricing_has_no_most_popular_and_no_plan_grid(self):
+        pricing = page("pricing")
+        self.assertNotIn("Most popular", pricing)
+        self.assertNotIn('<article class="plan', pricing)
+
+    def test_pricing_has_noscript_fallback(self):
+        pricing = page("pricing")
+        noscript = re.search(r'<noscript>(.*?)</noscript>', pricing, re.S)
+        if not noscript:
+            self.fail("Missing noscript fallback")
+        body = noscript.group(1)
+        self.assertIn('href="' + STARTER + '"', body)
+        self.assertIn('href="' + PRO + '"', body)
+        self.assertIn('href="' + LIFETIME + '"', body)
+
+    def test_pricing_has_no_countdown_or_urgency_banner(self):
+        pricing = page("pricing")
+        for bad in ("ends tonight", "countdown", "GONE IN", "ends in"):
+            self.assertNotIn(bad.lower(), pricing.lower())
+
+    def test_pricing_comparison_has_a_free_column_and_one_support_row(self):
+        pricing = page("pricing")
+        table = re.search(r'<table\b[^>]*>(.*?)</table>', pricing, re.S)
+        if not table:
+            self.fail("Missing comparison table")
+        rows = [[text(cell) for cell in re.findall(r'<t[hd]\b[^>]*>(.*?)</t[hd]>', row, re.S)]
+                for row in re.findall(r'<tr>(.*?)</tr>', table[1], re.S)]
+        self.assertEqual(rows[0], ["Feature", "Free", "Starter", "Pro", "Lifetime"])
+        self.assertTrue(all(len(row) == len(rows[0]) for row in rows))
+        self.assertEqual(sum(row[0] == "Support" for row in rows), 1)
+        self.assertEqual(next(row[1] for row in rows if row[0] == "Tool calls"), "12 in total")
+        self.assertEqual(next(row[1] for row in rows if row[0] == "Billing"), "None")
+
+    def test_signup_uses_focused_nav(self):
+        signup = page("signup")
+        # After build the partial is expanded; check the focused nav marker.
+        self.assertIn('aria-label="Focused"', signup)
+        self.assertNotIn('id="site-nav"', signup)
+
+    def test_login_uses_focused_nav(self):
+        login = page("login")
+        self.assertIn('aria-label="Focused"', login)
+        self.assertNotIn('id="site-nav"', login)
+
+    def test_signup_radios_order_and_default(self):
+        radios = re.findall(r'<input type="radio" name="plan" value="([a-z]+)"([^>]*)>', page("signup"))
+        self.assertEqual([plan for plan, _ in radios], ["starter", "pro", "lifetime", "free"])
+        self.assertEqual([plan for plan, attrs in radios if "checked" in attrs.split()], ["starter"])
+
+    def test_signup_oauth_hrefs_carry_plan(self):
+        signup = page("signup")
+        self.assertIn('href="/api/auth/google?plan=starter"', signup)
+        self.assertIn('href="/api/auth/github?plan=starter"', signup)
+
+    def test_signup_has_no_email_or_apple(self):
+        signup = page("signup")
+        self.assertNotIn("Continue with Apple", signup)
+        self.assertNotIn('type="email"', signup)
+
+    def test_placeholder_key_is_angle_bracketed(self):
+        for name in ("index", "docs"):
+            with self.subTest(page=name):
+                html = unescape(page(name))
+                self.assertNotIn("Bearer your-key", html)
+                self.assertNotIn("Bearer YOUR_KEY", html)
+                self.assertIn("Bearer <YOUR_KEY>", html)
+
+    def test_placeholder_sentence_present(self):
+        for name in ("index", "docs"):
+            with self.subTest(page=name):
+                html = unescape(page(name))
+                self.assertIn("Replace <YOUR_KEY> with the key from your account page. The server rejects the literal text.", html)
+
+    def test_no_permanent_access_wording(self):
+        for name in ("index", "pricing", "signup", "docs", "examples"):
+            with self.subTest(page=name):
+                self.assertNotIn("permanent access", page(name).lower())
+                self.assertNotIn("no expiry", page(name).lower())
+
+    def test_lifetime_wording_is_honest(self):
         for name in ("index", "pricing"):
             with self.subTest(page=name):
+                self.assertIn("One payment. Access for as long as ThinkUI runs; no renewal.", page(name))
+
+    def test_docs_accuracy_sentence(self):
+        docs = page("docs")
+        self.assertNotIn("Unknown queries come back empty rather than approximate.", docs)
+        self.assertIn("find_ui_elements returns nothing when nothing matches. find_ui_references returns its nearest match and says why it matched, so check the reasoning before you use it.", docs)
+
+    def test_docs_footer_get_started_goes_to_starter(self):
+        docs = page("docs")
+        self.assertIn('href="' + STARTER + '"', docs)
+
+    def test_docs_and_examples_have_quiet_commercial_line(self):
+        for name in ("docs", "examples"):
+            with self.subTest(page=name):
                 html = page(name)
-                self.assertEqual(re.findall(r'<span class="plan__name">(.*?)</span>', html), list(PLANS))
-                self.assertFalse("Every plan is 20% off" in html, "Free must not be advertised as discounted")
-                card = re.search(r'<article class="plan plan--free"[^>]*>(.*?)</article>', html, re.S)
-                if not card:
-                    self.fail("Missing Free plan card")
-                self.assertIn('href="' + FREE + '"', card[1])
-                self.assertIn("12 tool calls in total", text(card[1]))
-                for plan in PLANS[1:]:
-                    self.assertIn('href="/signup?plan=' + plan.lower() + '"', html)
+                self.assertIn('href="' + STARTER + '"', html)
+                self.assertIn('href="' + FREE + '"', html)
 
     def test_free_offer_matches_the_paid_offers_and_has_canonical_url(self):
         for name in ("index", "pricing"):
@@ -59,26 +198,6 @@ class PlanPages(unittest.TestCase):
                             actual[offer["name"]] = (offer["price"], offer.get("url", ""))
                 self.assertEqual({plan: value[0] for plan, value in actual.items()}, {"Free": "0", **PAID_PRICES})
                 self.assertTrue(actual["Free"][1].endswith(FREE))
-
-    def test_signup_places_free_first_and_selects_it_by_default(self):
-        radios = re.findall(r'<input type="radio" name="plan" value="([a-z]+)"([^>]*)>', page("signup"))
-        self.assertEqual([plan for plan, _ in radios], [plan.lower() for plan in PLANS])
-        self.assertEqual([plan for plan, attrs in radios if "checked" in attrs.split()], ["free"])
-
-    def test_pricing_comparison_has_a_free_column_and_one_support_row(self):
-        pricing = page("pricing")
-        heading = re.findall(r'<h1\b[^>]*>(.*?)</h1>', pricing, re.S)
-        self.assertEqual([text(h) for h in heading], ["One server. Four plans."])
-        table = re.search(r'<table\b[^>]*>(.*?)</table>', pricing, re.S)
-        if not table:
-            self.fail("Missing comparison table")
-        rows = [[text(cell) for cell in re.findall(r'<t[hd]\b[^>]*>(.*?)</t[hd]>', row, re.S)]
-                for row in re.findall(r'<tr>(.*?)</tr>', table[1], re.S)]
-        self.assertEqual(rows[0], ["Feature", *PLANS])
-        self.assertTrue(all(len(row) == len(rows[0]) for row in rows))
-        self.assertEqual(sum(row[0] == "Support" for row in rows), 1)
-        self.assertEqual(next(row[1] for row in rows if row[0] == "Tool calls"), "12 in total")
-        self.assertEqual(next(row[1] for row in rows if row[0] == "Billing"), "None")
 
 
 if __name__ == "__main__":
