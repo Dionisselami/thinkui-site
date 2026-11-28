@@ -1,0 +1,187 @@
+/* funnel.css — new classes for the Uizze-pattern funnel port.
+   Uses only existing custom properties and fonts. */
+
+/* ---- Works with strip (home) ---- */
+.works-with {
+  padding: var(--s5) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.works-with__label {
+  margin: 0 0 var(--s3);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.works-with__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.works-with__list .chip {
+  cursor: default;
+}
+
+/* ---- Stat stack (home) ---- */
+.stat-stack .proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
+}
+@media (max-width: 720px) {
+  .stat-stack .proof {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .stat-stack .proof {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Home price + CTA block ---- */
+.price-block__inner {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+.price-block__price {
+  margin: 0 0 var(--s3);
+  font: 600 56px/1 var(--sans);
+  letter-spacing: -.02em;
+  color: var(--text);
+}
+.price-block__price b {
+  font-weight: 600;
+}
+.price-block__price span {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-soft);
+  margin-left: 6px;
+}
+.price-block__price s {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-mute);
+}
+.price-block__note {
+  margin: 0 0 var(--s4);
+  color: var(--text-soft);
+}
+.price-block__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+.price-block__links {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+.price-block__links a {
+  color: var(--brand-ink);
+  font-weight: 550;
+}
+.price-block__links span {
+  margin: 0 8px;
+  color: var(--text-mute);
+}
+
+/* ---- Pricing page: single-screen plan picker ---- */
+.plan-pick {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.plan-pick .planpick {
+  margin-bottom: var(--s4);
+}
+.planpick__tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--cream);
+  color: var(--cream-ink);
+  font: 600 10px/1.4 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.plan-pick__quiet {
+  margin: var(--s3) 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+.plan-pick__quiet a {
+  color: var(--text-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.plan-pick__proof {
+  margin: var(--s2) 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-mute);
+}
+.plan-pick__noscript {
+  margin: var(--s3) 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+.plan-pick__noscript a {
+  display: block;
+  margin: 6px 0;
+  color: var(--brand-ink);
+  font-weight: 550;
+}
+
+/* ---- Code hint (home config block, docs Step 2) ---- */
+.code__hint {
+  margin: var(--s2) 0 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.code__hint code {
+  font: 12px/1.4 var(--mono);
+  color: var(--text);
+}
+
+/* ---- Mobile: pricing radios first, free as a link ---- */
+@media (max-width: 640px) {
+  .plan-pick {
+    max-width: none;
+  }
+  .price-block__price {
+    font-size: 44px;
+  }
+  .price-block__actions {
+    flex-direction: column;
+  }
+  .price-block__actions .btn {
+    width: 100%;
+  }
+}
+
+/* ---- Pricing page: trial and licence terms under the CTA ---- */
+.plan-pick__terms {
+  margin: var(--s4) 0 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-mute);
+}
+
+/* Focused nav (signup/login): keep the Back link visible on mobile */
+@media (max-width: 860px) {
+  .nav--focus { display: flex; margin-left: auto; }
+  .nav--focus .nav__cta { display: flex; }
+}

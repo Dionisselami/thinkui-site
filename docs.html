@@ -63,7 +63,7 @@
            "Sign in" off the top edge at 320px. -->
       <div class="nav__cta">
         <a class="btn btn--text" href="/login">Sign in</a>
-        <a class="btn btn--primary" href="/signup?plan=free">Try free, no card</a>
+        <a class="btn btn--primary" href="/signup?plan=starter">Start free trial</a>
       </div>
     </nav>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
@@ -89,8 +89,10 @@
         <h2>Get your key.</h2>
         <p class="lede">Create an account &mdash; start free with 12 tool calls and no card, or pick a plan &mdash; then copy the key from <a href="/account">your account page</a> (sign in with Google or GitHub). A key is one of two ways in: clients that can present OAuth connect with
           a sign-in and a consent screen instead, and the key is what the rest use. Either way it goes in one place: the <span class="mono">Authorization</span> header of the server entry, written as
-          <span class="mono">Bearer your-key</span>.</p>
+          <span class="mono">Bearer &lt;YOUR_KEY&gt;</span>.</p>
       </div>
+
+      <p class="small"><a href="/signup?plan=starter">start a 3-day trial</a> from $7.99/mo. Or <a href="/signup?plan=free">12 free calls, no card</a>.</p>
 
       <div class="head" style="margin-top:46px">
         <span class="eyebrow">Step 2</span>
@@ -99,7 +101,7 @@
           top-level key differ, and those are noted where they do.</p>
       </div>
 
-      <p class="small" style="margin:0 0 18px"><a class="btn btn--primary" href="https://cursor.com/install-mcp?name=thinkui&config=eyJ1cmwiOiJodHRwczovL3RoaW5rdWkueHl6L21jcCIsImhlYWRlcnMiOnsiQXV0aG9yaXphdGlvbiI6IkJlYXJlciBZT1VSX0tFWSJ9fQ%3D%3D">Add to Cursor</a> <span class="small" style="margin-left:12px">opens Cursor with the server pre-filled — replace <span class="mono">YOUR_KEY</span> with the key from your account page.</span></p>
+      <p class="small" style="margin:0 0 18px"><a class="btn btn--primary" href="https://cursor.com/install-mcp?name=thinkui&config=eyJ1cmwiOiJodHRwczovL3RoaW5rdWkueHl6L21jcCIsImhlYWRlcnMiOnsiQXV0aG9yaXphdGlvbiI6IkJlYXJlciA8WU9VUl9LRVk%2BIn19">Add to Cursor</a> <span class="small" style="margin-left:12px">opens Cursor with the server pre-filled — replace <span class="mono">&lt;YOUR_KEY&gt;</span> with the key from your account page.</span></p>
       <div class="grid grid--2" style="gap:26px">
         <div class="code">
           <div class="code__bar">
@@ -114,7 +116,7 @@
   <span class="k">"mcpServers"</span>: {
     <span class="k">"thinkui"</span>: {
       <span class="k">"url"</span>: <span class="s">"https://thinkui.xyz/mcp"</span>,
-      <span class="k">"headers"</span>: { <span class="k">"Authorization"</span>: <span class="s">"Bearer your-key"</span> }
+      <span class="k">"headers"</span>: { <span class="k">"Authorization"</span>: <span class="s">"Bearer &lt;YOUR_KEY&gt;"</span> }
     }
   }
 }</pre>
@@ -137,15 +139,16 @@
   <span class="k">"mcpServers"</span>: {
     <span class="k">"thinkui"</span>: {
       <span class="k">"url"</span>: <span class="s">"https://thinkui.xyz/mcp"</span>,
-      <span class="k">"headers"</span>: { <span class="k">"Authorization"</span>: <span class="s">"Bearer your-key"</span> }
+      <span class="k">"headers"</span>: { <span class="k">"Authorization"</span>: <span class="s">"Bearer &lt;YOUR_KEY&gt;"</span> }
     }
   }
 }</pre>
           <div class="code__note">VS Code puts the same entry under a <span class="mono">"servers"</span> key rather than
             <span class="mono">"mcpServers"</span>. Claude Code takes it from the command line:
-            <span class="mono">claude mcp add --transport http thinkui https://thinkui.xyz/mcp --header "Authorization: Bearer your-key"</span>.</div>
+            <span class="mono">claude mcp add --transport http thinkui https://thinkui.xyz/mcp --header "Authorization: Bearer &lt;YOUR_KEY&gt;"</span>.</div>
         </div>
       </div>
+      <p class="code__hint">Replace &lt;YOUR_KEY&gt; with the key from your account page. The server rejects the literal text.</p>
 
       
     </div>
@@ -256,8 +259,7 @@
   <span class="k">"elements"</span>: [ <span class="s">"pricing table"</span>, <span class="s">"toggle switch"</span> ],
   <span class="k">"materials"</span>: [ <span class="s">"Inter"</span>, <span class="s">"Lucide"</span> ]
 }</pre>
-          <div class="code__note">Illustrative shape, fields trimmed for readability. Unknown queries come back empty
-            rather than approximate.</div>
+          <div class="code__note">Illustrative shape, fields trimmed for readability. find_ui_elements returns nothing when nothing matches. find_ui_references returns its nearest match and says why it matched, so check the reasoning before you use it.</div>
         </div>
       </div>
     </div>
@@ -306,8 +308,8 @@
         <details>
           <summary>It runs but every call fails.</summary>
           <div class="answer"><p>Check the <span class="mono">Authorization</span> header is present and reads
-            <span class="mono">Bearer your-key</span> with your own key in place of
-            <span class="mono">your-key</span>. A missing or wrong key comes back as JSON-RPC rather than a blank
+            <span class="mono">Bearer &lt;YOUR_KEY&gt;</span> with your own key in place of
+            <span class="mono">&lt;YOUR_KEY&gt;</span>. A missing or wrong key comes back as JSON-RPC rather than a blank
             failure, and the message says which it is.</p></div>
         </details>
         <details>
@@ -334,7 +336,7 @@
       <h2 class="display">Give your agent something to look at.</h2>
       <p class="lede">Create an account, paste one block, and ask a design question you already know the answer to.</p>
       <div class="closing__actions">
-        <a class="btn btn--light btn--lg" href="/signup">Get started</a>
+        <a class="btn btn--light btn--lg" href="/signup?plan=starter">Get started</a>
         <a class="btn btn--ghost btn--lg" href="/pricing">See pricing</a>
       </div>
     </div>
