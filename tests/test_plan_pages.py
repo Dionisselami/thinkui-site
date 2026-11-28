@@ -141,10 +141,12 @@ class PlanPages(unittest.TestCase):
         self.assertIn('href="/api/auth/google?plan=starter"', signup)
         self.assertIn('href="/api/auth/github?plan=starter"', signup)
 
-    def test_signup_has_no_email_or_apple(self):
+    def test_signup_email_stays_hidden_and_there_is_no_apple(self):
         signup = page("signup")
         self.assertNotIn("Continue with Apple", signup)
-        self.assertNotIn('type="email"', signup)
+        self.assertIn('class="emailauth" hidden', signup)
+        self.assertIn('type="email"', signup)
+        self.assertIn("data-email-on hidden", signup)
 
     def test_placeholder_key_is_angle_bracketed(self):
         for name in ("index", "docs"):

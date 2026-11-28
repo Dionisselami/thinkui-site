@@ -44,3 +44,110 @@
   font-size: 13.5px; color: var(--text-soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
 .inapp__done { margin-top: var(--s2); font-size: 13px; color: var(--ok); min-height: 1em; }
+
+/* ============================================= email sign-in (flag-gated)
+   Appended for the code + magic-link path. The whole block ships `hidden` and
+   is only revealed when /api/auth/methods answers {email:true}, so none of this
+   paints for a visitor whose flag is off. Tokens come from site.css only:
+   one accent (cream), the two radii, the mono label voice, the field ring. */
+
+.emailauth { margin-top: var(--s4); }
+/* the block, and whichever step is not on screen, are driven by `hidden` in the
+   markup; the grid display below would otherwise win over the UA rule */
+.emailauth[hidden],
+.emailauth [hidden] { display: none !important; }
+
+/* the "or" rule between the OAuth buttons and the email form */
+.emailauth__or {
+  display: flex; align-items: center; gap: var(--s3);
+  margin: var(--s5) 0; color: var(--text-mute);
+  font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+}
+.emailauth__or::before,
+.emailauth__or::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--line); }
+
+/* steps: one column, the button sits under the field it submits */
+.emailauth__start,
+.emailauth__code { display: grid; gap: var(--s3); margin: 0; }
+.emailauth__start[hidden],
+.emailauth__code[hidden] { display: none !important; }
+
+/* fields — same height, radius, ink and focus ring as .field input */
+.emailauth input[type="email"],
+.emailauth input[name="code"],
+.emailauth input[inputmode="numeric"] {
+  width: 100%; min-height: 46px; padding: 11px 14px;
+  border-radius: var(--r-md); border: 1px solid var(--line-field);
+  background: rgba(255, 255, 255, .03); color: var(--text);
+  font-size: 16px;
+  transition: border-color var(--d-2) var(--ease), box-shadow var(--d-2) var(--ease),
+              background var(--d-2) var(--ease);
+}
+.emailauth input::placeholder { color: var(--text-mute); }
+.emailauth input:focus {
+  outline: none; background: rgba(255, 255, 255, .05);
+  border-color: var(--cream); box-shadow: 0 0 0 3px rgba(240, 220, 200, .14);
+}
+
+/* the 6-digit code: mono, large, tracked out. letter-spacing leaves a trailing
+   gap after the last digit, so text-indent nudges the line back to optical centre. */
+.emailauth input[name="code"],
+.emailauth input[inputmode="numeric"] {
+  min-height: 56px; padding: 12px 14px;
+  font: 500 24px/1 var(--mono); font-variant-numeric: tabular-nums;
+  letter-spacing: .38em; text-indent: .38em; text-align: center;
+}
+
+/* step 2 copy: "Check your inbox" and the address we sent to */
+.emailauth__code h2,
+.emailauth__code .emailauth__title {
+  font-size: var(--fs-title); font-weight: 500;
+  letter-spacing: -0.02em; line-height: 1.28; color: var(--text);
+}
+.emailauth__code p {
+  margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--text-soft);
+}
+.emailauth__code b { font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+
+/* "Use a different email" — a text control, not a second primary */
+.emailauth__back,
+.emailauth__link {
+  justify-self: start; display: inline-flex; align-items: center;
+  min-height: 44px; padding: 0; margin: 0;
+  background: none; border: 0; cursor: pointer;
+  font-size: 13.5px; color: var(--text-soft);
+  text-decoration: underline; text-underline-offset: 3px;
+  transition: color var(--d-1) var(--ease);
+}
+.emailauth__back:hover,
+.emailauth__link:hover { color: var(--text); }
+
+/* one live region for both steps; the line is reserved so nothing jumps
+   when a message appears or clears */
+.emailauth__msg {
+  margin: var(--s3) 0 0; min-height: 1.5em;
+  font-size: 13px; line-height: 1.5; color: var(--text-soft);
+}
+.emailauth__msg b { font-weight: 600; color: var(--text); }
+.emailauth__msg[data-state="error"],
+.emailauth__msg.is-error,
+.emailauth__msg--err { color: var(--err); }
+.emailauth__msg[data-state="ok"],
+.emailauth__msg.is-ok,
+.emailauth__msg--ok { color: var(--ok); }
+
+/* in flight: the button keeps its size, loses its eagerness */
+.emailauth .btn[disabled],
+.emailauth .btn[aria-busy="true"] {
+  cursor: progress; opacity: .62; translate: none;
+  box-shadow: none; pointer-events: none;
+}
+.emailauth .btn[disabled]:hover,
+.emailauth .btn[aria-busy="true"]:hover {
+  translate: none; border-color: var(--line-2); background: rgba(255, 255, 255, .04);
+}
+.emailauth .btn--primary[disabled]:hover,
+.emailauth .btn--primary[aria-busy="true"]:hover {
+  background: linear-gradient(180deg, var(--cream-2), var(--cream));
+  border-color: rgba(255, 255, 255, .10); color: var(--cream-ink);
+}
