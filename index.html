@@ -34,9 +34,10 @@
 <meta name="twitter:image" content="https://thinkui.xyz/assets/img/og.png?v=cloud">
 
 <link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=2bd5210217">
-<link rel="stylesheet" href="assets/css/hero-fog.css?v=392334470f">
-<link rel="stylesheet" href="assets/css/liquid-glass.css?v=963edf37cb">
+<link rel="stylesheet" href="assets/css/site.css?v=ee3c14c9b2">
+<link rel="stylesheet" href="assets/css/hero-fog.css?v=2c5d28ad94">
+<link rel="stylesheet" href="assets/css/liquid-glass.css?v=2bd3c50c45">
+<link rel="stylesheet" href="assets/css/compare.css?v=0d29feb985">
 
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -78,8 +79,8 @@
           "name": "Free",
           "price": "0",
           "priceCurrency": "USD",
-          "description": "3-day free trial, card required",
-          "url": "https://thinkui.xyz/signup?plan=starter"
+          "description": "12 tool calls in total, no card",
+          "url": "https://thinkui.xyz/signup?plan=free"
         },
         {
           "@type": "Offer",
@@ -144,7 +145,7 @@
           "name": "Can I use what it returns in commercial work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Components, icons and materials are MIT and yours to ship. Screenshots are mixed: 427 of 1,558 are permissively licensed and the rest are study-only, marked do not ship in the result that returns them. Every result names its source and its licence, so you can tell which is which before you use it."
+            "text": "Components, icons and materials are MIT and yours to ship. Screenshots are mixed: 428 of 1,565 are permissively licensed and the rest are study-only, marked do not ship in the result that returns them. Every result names its source and its licence, so you can tell which is which before you use it."
           }
         },
         {
@@ -176,7 +177,7 @@
            "Sign in" off the top edge at 320px. -->
       <div class="nav__cta">
         <a class="btn btn--text" href="/login">Sign in</a>
-        <a class="btn btn--primary" href="/signup?plan=starter">Start free trial</a>
+        <a class="btn btn--primary" href="/signup?plan=free">Try free, no card</a>
       </div>
     </nav>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
@@ -192,18 +193,47 @@
     </div>
     <div class="wrap">
       <div class="hero__inner">
-        <h1 class="display">UI references for your coding agent.</h1>
+        <p class="eyebrow">UI references for your coding agent</p>
+        <h1 class="display">Your agent’s UI stops looking vibecoded.</h1>
         <p class="lede">
-          Ask how a paywall frames a trial; get the screens other products shipped, with the
-          project and the source attached.</p>
+          ThinkUI gives Claude Code, Cursor and any MCP client real screens from live products
+          to build from, with the source attached. Same prompt, a design that doesn’t look generic.</p>
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href="/signup?plan=free">
-            Start 3-day free trial
+            Try free, no card
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a>
           <a class="btn btn--ghost btn--lg" href="/pricing">See pricing</a>
         </div>
-        <p class="hero__micro"><span class="seg">3 days free</span><span class="dot" aria-hidden="true">&middot;</span><span class="seg">card required at checkout</span></p>
+        <p class="hero__micro"><span class="seg">12 free calls</span><span class="dot" aria-hidden="true">&middot;</span><span class="seg">no card required</span><span class="dot" aria-hidden="true">&middot;</span><span class="seg">one config block</span></p>
+      </div>
+      <div class="ba-slot">
+        <figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a SaaS analytics dashboard for a subscription business.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/dashboard-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/dashboard-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/dashboard-after-800.avif 800w, assets/img/compare/dashboard-after-1600.avif 1600w" sizes="(min-width: 1320px) 1240px, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/dashboard-after-800.webp 800w, assets/img/compare/dashboard-after-1600.webp 1600w" sizes="(min-width: 1320px) 1240px, 92vw">
+      <img src="assets/img/compare/dashboard-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same analytics dashboard. Prompt: Build a SaaS analytics dashboard for a subscription business." loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/dashboard-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/dashboard-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/dashboard-before-800.avif 800w, assets/img/compare/dashboard-before-1600.avif 1600w" sizes="(min-width: 1320px) 1240px, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/dashboard-before-800.webp 800w, assets/img/compare/dashboard-before-1600.webp 1600w" sizes="(min-width: 1320px) 1240px, 92vw">
+      <img src="assets/img/compare/dashboard-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: analytics dashboard. Prompt: Build a SaaS analytics dashboard for a subscription business." loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare analytics dashboard: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Same prompt. Same agent. With ThinkUI.</b> Left is what the agent builds from guesswork. Right is built from real references.</figcaption>
+    </figure>
       </div>
     </div>
     <button class="hero__fog-toggle" type="button" aria-label="Pause background animation" aria-pressed="false" hidden>
@@ -268,7 +298,7 @@
     <div class="wrap wall__foot">
       <button class="btn btn--ghost" type="button" aria-controls="library-screens" data-more hidden>Show more screens</button>
       <p class="price-line"><b>From $7.99/mo</b>
-        <span>&middot;</span> 20% off <span>&middot;</span> <a href="/signup?plan=starter">or start the 3-day free trial</a></p>
+        <span>&middot;</span> 20% off <span>&middot;</span> <a href="/signup?plan=free">or try free, no card</a></p>
     </div>
     <div class="wrap">
       <p class="small wall__note">Every screen is a capture of a live product and remains that
@@ -280,12 +310,12 @@
   <section class="section--tight">
     <div class="wrap">
       <div class="proof" data-reveal>
-        <div><b class="mono" data-count="1558">1,558</b><span>real screenshots</span></div>
-        <div><b class="mono" data-count="270">270</b><span>products covered</span></div>
+        <div><b class="mono" data-count="1565">1,565</b><span>real screenshots</span></div>
+        <div><b class="mono" data-count="277">277</b><span>products covered</span></div>
         <div><b class="mono" data-count="3802">3,802</b><span>ready-made components</span></div>
         <div><b class="mono" data-count="1698">1,698</b><span>animated icons</span></div>
-        <div><b class="mono" data-count="1107">1,107</b><span>written design references</span></div>
-        <div><b class="mono" data-count="118">118</b><span>fonts, icon sets and systems</span></div>
+        <div><b class="mono" data-count="1114">1,114</b><span>written design references</span></div>
+        <div><b class="mono" data-count="119">119</b><span>fonts, icon sets and systems</span></div>
       </div>
       <p class="small" style="margin-top:18px;--rd:80ms" data-reveal>
         Measured from the library this server serves, not projections. Ask the server for
@@ -423,17 +453,118 @@
 
   
 
+  <section id="pairs">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">More of the same</p>
+        <h2>Same prompt, different result.</h2>
+        <p class="lede">Every pair is the same app and the same words. The only change is whether the agent had real references.</p>
+      </div>
+      <div class="ba-grid">
+        <figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a landing page hero for an invoicing app for freelancers.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/landing-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/landing-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/landing-after-800.avif 800w, assets/img/compare/landing-after-1600.avif 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/landing-after-800.webp 800w, assets/img/compare/landing-after-1600.webp 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <img src="assets/img/compare/landing-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same landing page. Prompt: Build a landing page hero for an invoicing app for freelancers." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/landing-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/landing-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/landing-before-800.avif 800w, assets/img/compare/landing-before-1600.avif 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/landing-before-800.webp 800w, assets/img/compare/landing-before-1600.webp 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <img src="assets/img/compare/landing-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: landing page. Prompt: Build a landing page hero for an invoicing app for freelancers." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare landing page: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Landing page</b></figcaption>
+    </figure>
+<figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build an account settings page for an invoicing app.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/settings-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/settings-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/settings-after-800.avif 800w, assets/img/compare/settings-after-1600.avif 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/settings-after-800.webp 800w, assets/img/compare/settings-after-1600.webp 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <img src="assets/img/compare/settings-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same settings page. Prompt: Build an account settings page for an invoicing app." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/settings-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/settings-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/settings-before-800.avif 800w, assets/img/compare/settings-before-1600.avif 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/settings-before-800.webp 800w, assets/img/compare/settings-before-1600.webp 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <img src="assets/img/compare/settings-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: settings page. Prompt: Build an account settings page for an invoicing app." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare settings page: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Settings page</b></figcaption>
+    </figure>
+<figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a pricing page with three plans for an invoicing app.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/pricing-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/pricing-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/pricing-after-800.avif 800w, assets/img/compare/pricing-after-1600.avif 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/pricing-after-800.webp 800w, assets/img/compare/pricing-after-1600.webp 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <img src="assets/img/compare/pricing-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same pricing page. Prompt: Build a pricing page with three plans for an invoicing app." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/pricing-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/pricing-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/pricing-before-800.avif 800w, assets/img/compare/pricing-before-1600.avif 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/pricing-before-800.webp 800w, assets/img/compare/pricing-before-1600.webp 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <img src="assets/img/compare/pricing-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: pricing page. Prompt: Build a pricing page with three plans for an invoicing app." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare pricing page: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Pricing page</b></figcaption>
+    </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- ======================================================= pricing -->
   <section class="section--soft" id="pricing">
     <div class="wrap">
       <div class="head">
-        <h2>Same server, same five tools on every plan.</h2>
-        <p class="lede">Pick the plan that fits the work. Monthly plans change or cancel from your account at any time,
-          and lifetime is a single payment.</p>
+        <h2>Start free. Pay when it earns its keep.</h2>
+        <p class="lede">The same server and the same five tools on every plan. Monthly plans change or cancel from your account at any time.</p>
         <p class="sale-note"><span class="sale-pill">20% off</span> Paid plans only. Prices shown include the discount.</p>
       </div>
 
       <div class="pricing" data-reveal>
+
+        <article class="plan plan--free" id="free">
+          <span class="plan__name">Free</span>
+          <p class="plan__price"><b>$0</b><span>no card</span></p>
+          <p class="plan__note">Try ThinkUI on your own project before you pay.</p>
+          <ul>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>12 tool calls in total</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>All five tools, same library</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Keep your key if you upgrade</li>
+          </ul>
+          <a class="btn btn--block" href="/signup?plan=free">Try free, no card</a>
+        </article>
 
         <article class="plan">
           <span class="plan__name">Starter</span>
@@ -520,7 +651,7 @@
           <summary>Can I use what it returns in commercial work?</summary>
           <div class="answer">
             <p>Components, icons and materials are MIT and yours to ship. Screenshots are mixed:
-              427 of 1,558 are permissively licensed and the rest are study-only, marked
+              428 of 1,565 are permissively licensed and the rest are study-only, marked
               <em>do not ship</em> in the result that returns them. Every result names its source and
               its licence, so you can tell which is which before you use it.</p>
           </div>
@@ -544,11 +675,11 @@
       <h2 class="display">Stop describing interfaces to your agent. Show it some.</h2>
       <p class="lede">Connect ThinkUI and give it something real to work from.</p>
       <div class="closing__actions">
-        <a class="btn btn--light btn--lg" href="/signup?plan=starter">Start 3-day free trial</a>
+        <a class="btn btn--light btn--lg" href="/signup?plan=free">Try free, no card</a>
         <a class="btn btn--ghost btn--lg" href="/pricing">See pricing</a>
       </div>
       <p class="small" style="color:var(--on-ink-mute); margin-top:22px">
-        3-day free trial, card required. Then $7.99/mo.
+        12 free calls, no card. Starter from $7.99/mo.
       </p>
     </div>
   </section>
@@ -606,9 +737,10 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/app.js?v=7567796e7a" defer></script>
-<script src="assets/js/hero-fog.js?v=ec5b0e21a1" defer></script>
-<script src="assets/js/liquid-glass.js?v=74cd74f02c" defer></script>
+<script src="assets/js/compare.js?v=cb4b0059ed" defer></script>
+<script src="assets/js/app.js?v=655b295b04" defer></script>
+<script src="assets/js/hero-fog.js?v=39f2bb6a77" defer></script>
+<script src="assets/js/liquid-glass.js?v=741304ca58" defer></script>
 <script src="assets/js/analytics.js?v=8eb1039edd" defer></script>
 <script src="assets/js/buy-inline.js?v=c1f98d11f3" defer></script>
 <script src="assets/js/session.js?v=0fc183fa6f" defer></script>
