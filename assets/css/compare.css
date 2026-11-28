@@ -1,0 +1,120 @@
+/* Before/after comparison. Load after assets/css/site.css.
+   Homepage only. Does not restyle prices, nav, or other pages. */
+
+.hero--fog { min-height: 0; align-items: start; }
+.hero--fog .ba-slot { position: relative; z-index: 3; margin-top: 28px; }
+.hero--fog h1.display { max-width: 12em; }
+
+.ba {
+  --pos: 50%;
+  margin: 0;
+  text-align: left;
+}
+.ba__prompt {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px;
+  margin: 0 0 12px;
+  font-size: 14.5px; line-height: 1.45; color: var(--text-soft);
+}
+.ba__prompt span {
+  font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--cream-3);
+}
+.ba__stage {
+  position: relative;
+  aspect-ratio: 1600 / 1000;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  background: #0b0b0b;
+  user-select: none;
+  touch-action: pan-y;
+}
+@media (max-width: 639px) {
+  .ba__stage { aspect-ratio: 780 / 1688; }
+}
+.ba__pic { position: absolute; inset: 0; margin: 0; }
+.ba__clip {
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: var(--pos);
+  overflow: hidden;
+  z-index: 1;
+}
+.ba__stage img {
+  position: absolute; top: 0; left: 0;
+  width: var(--ba-w, 100%);
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: top center;
+}
+.ba__label {
+  position: absolute; top: 12px; z-index: 3;
+  padding: 7px 10px; border-radius: var(--r-pill);
+  background: rgba(11, 11, 11, .72); color: var(--text);
+  font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  pointer-events: none;
+}
+.ba__label--before { left: 12px; }
+.ba__label--after { right: 12px; }
+.ba__bar {
+  position: absolute; top: 0; bottom: 0; left: var(--pos); z-index: 3;
+  width: 2px; background: var(--cream);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.ba__bar::after {
+  content: "";
+  position: absolute; top: 50%; left: 50%;
+  width: 44px; height: 44px; border-radius: var(--r-pill);
+  transform: translate(-50%, -50%);
+  background: var(--cream);
+  box-shadow: var(--sh-2);
+}
+.ba__bar::before {
+  content: "↔";
+  position: absolute; top: 50%; left: 50%; z-index: 1;
+  transform: translate(-50%, -50%);
+  color: var(--cream-ink);
+  font: 600 18px/1 var(--sans);
+  background: none;
+  width: auto; height: auto;
+}
+.ba__range {
+  position: absolute; inset: 0; z-index: 4;
+  width: 100%; height: 100%; margin: 0;
+  opacity: 0.001;
+  cursor: ew-resize;
+  touch-action: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+}
+.ba__range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 44px; height: 44px;
+}
+.ba__range::-moz-range-thumb { width: 44px; height: 44px; border: 0; }
+.ba:focus-within .ba__bar::after { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--cream); }
+.ba__cap {
+  margin: 12px 0 0;
+  font-size: 14.5px; line-height: 1.5; color: var(--text-soft);
+}
+.ba__cap b { color: var(--text); font-weight: 550; }
+.ba-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
+  margin-top: var(--s5);
+}
+.ba-grid .ba__prompt { font-size: 13.5px; }
+@media (max-width: 900px) {
+  .ba-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 639px) {
+  .ba__label { top: 8px; padding: 6px 8px; font-size: 10px; }
+  .ba__label--before { left: 8px; }
+  .ba__label--after { right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ba__clip, .ba__bar { transition: none; }
+}
