@@ -23,7 +23,7 @@
   var TERMS_TEXT =
     "Quarterly is $36 every three months and Yearly is $85 a year \u2014 the card is charged at checkout, with no free trial. " +
     "You can cancel a recurring plan from the billing portal in your account; Lifetime is $169 once and never renews. " +
-    "The free allowance is once per person and does not reset. Your key stays the same when you upgrade. " +
+    "Your key stays the same when you upgrade. " +
     "Components and icons are MIT. Each screenshot keeps its own licence \u2014 428 of 1,565 are permissively licensed, " +
     "the rest are study-only and marked do not ship in the result that returns them.";
 
@@ -76,12 +76,47 @@
     if (node) node.setAttribute("href", href);
   }
 
+  function hideNode(node) {
+    if (!node) return;
+    node.setAttribute("data-ab-hidden", "1");
+    node.style.display = "none";
+  }
+
+  function isSeparatorText(s) {
+    return /^\s*[\u00b7\u2022]\s*$/.test(s || "");
+  }
+
+  /* The middot between "From $7/mo" and "or try free, no card" is a text node,
+     so replace it with a hidden span — applyA unhides spans the same way. */
+  function hideSeparator(node) {
+    if (!node) return;
+    var prev = node.previousSibling;
+    var next = node.nextSibling;
+    var target = null;
+    if (prev && prev.nodeType === 3 && isSeparatorText(prev.nodeValue)) target = prev;
+    else if (next && next.nodeType === 3 && isSeparatorText(next.nodeValue)) target = next;
+    if (!target || !target.parentNode) return;
+    var span = document.createElement("span");
+    span.setAttribute("data-ab-hidden", "1");
+    span.style.display = "none";
+    span.textContent = target.nodeValue.replace(/\s+/g, "");
+    target.parentNode.replaceChild(span, target);
+  }
+
   function planFromQuery() {
     var m = /[?&]plan=([a-z]+)/i.exec(location.search);
     if (!m) return null;
     var p = m[1].toLowerCase();
     if (p === "quarterly" || p === "yearly" || p === "lifetime" || p === "free") return p;
     return null;
+  }
+
+  /* Arm B has no free tier, so any plan value other than the three paid ones
+     falls back to yearly instead of falling through to a free CTA. */
+  function paidPlanFromQuery() {
+    var p = planFromQuery();
+    if (p === "quarterly" || p === "yearly" || p === "lifetime") return p;
+    return "yearly";
   }
 
   function restoreStrip() {
@@ -157,6 +192,23 @@
     plans.setAttribute("data-ab-applied", "B");
   }
 
+  /* Arm B never offers a free allowance, so any "try free, no card" link or
+     plan=free CTA that survives a retarget is hidden (applyA unhides it). */
+  function hideFreeCtas() {
+    var links = qsa("a");
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute("href") || "";
+      var text = links[i].textContent || "";
+      if (!/plan=free/i.test(href) && !/try free/i.test(text)) continue;
+      if (links[i].id === "plan-cta") continue;
+      /* Sign-in buttons may carry ?plan=free from the landing page; hiding
+         them would take away Google/GitHub (and must not touch email auth). */
+      if (/\/api\/auth\//i.test(href)) continue;
+      if (links[i].closest && links[i].closest(".emailauth, form.emailauth__start, form.emailauth__code")) continue;
+      hideNode(links[i]);
+    }
+  }
+
   function rewriteHome() {
     var heroPrimary = document.querySelector(".hero__actions a.btn--primary");
     if (heroPrimary) {
@@ -165,7 +217,16 @@
     }
 
     var micro = document.querySelector(".hero__micro");
-    if (micro) setText(micro, "Pay once a year, $85. Or 12 free calls, no card.");
+    if (micro) setText(micro, "Pay once a year, $85. Charged at checkout, no free trial.");
+
+    var ledes = qsa("p.lede");
+    for (var l = 0; l < ledes.length; l++) {
+      if (/12 free tool calls/i.test(ledes[l].textContent || "")) {
+        setText(ledes[l],
+          "ThinkUI gives Claude Code, Cursor and any MCP client real screens from live products. " +
+          "Yearly is $85 a year. Charged at checkout, no free trial.");
+      }
+    }
 
     var price = document.querySelector(".price-block__price");
     if (price) {
@@ -177,7 +238,17 @@
 
     var actions = document.querySelector(".price-block__actions");
     if (actions) {
-      var primary = actions.querySelector("a.btn--primary, a.btn");
+      var actionLinks = qsa("a", actions);
+      for (var a = 0; a < actionLinks.length; a++) {
+        var ahref = actionLinks[a].getAttribute("href") || "";
+        var atext = actionLinks[a].textContent || "";
+        if (/plan=free/i.test(ahref) || /try free/i.test(atext)) hideNode(actionLinks[a]);
+      }
+      var primary = null;
+      for (var p = 0; p < actionLinks.length; p++) {
+        if (actionLinks[p].getAttribute("data-ab-hidden")) continue;
+        if (/btn/.test(actionLinks[p].className || "")) { primary = actionLinks[p]; break; }
+      }
       if (primary) {
         setText(primary, "Get yearly access");
         setHref(primary, "/signup?plan=yearly");
@@ -196,9 +267,23 @@
       }
     }
 
+    var line = document.querySelector(".price-line");
+    if (line) {
+      var lineLinks = qsa("a", line);
+      for (var q = 0; q < lineLinks.length; q++) {
+        var lhref = lineLinks[q].getAttribute("href") || "";
+        var ltext = lineLinks[q].textContent || "";
+        if (/plan=free/i.test(lhref) || /try free/i.test(ltext)) {
+          hideNode(lineLinks[q]);
+          hideSeparator(lineLinks[q]);
+        }
+      }
+    }
+
     var lineB = document.querySelector(".price-line b");
     if (lineB) setText(lineB, "From $7/mo");
 
+    hideFreeCtas();
     rewriteStrip();
   }
 
@@ -214,7 +299,7 @@
     for (var j = 0; j < smalls.length; j++) {
       var t = smalls[j].textContent || "";
       if (/3-day free trial/i.test(t) && /cancel before day 3/i.test(t)) {
-        setText(smalls[j], "Pay once a year, $85. Or 12 free calls, no card.");
+        setText(smalls[j], "Pay once a year, $85. Charged at checkout, no free trial.");
       }
     }
   }
@@ -243,7 +328,7 @@
     var pick = document.getElementById("plan-pick");
     if (!pick) return;
 
-    var selected = planFromQuery() || "yearly";
+    var selected = paidPlanFromQuery();
 
     var container = pick.querySelector(".planpick") || pick;
     var existing = qsa("label.planpick__opt", container);
@@ -277,6 +362,9 @@
     var terms = pick.querySelector(".plan-pick__terms") || document.querySelector(".plan-pick__terms");
     if (terms) setText(terms, TERMS_TEXT);
 
+    var quiet = pick.querySelector(".plan-pick__quiet") || document.querySelector(".plan-pick__quiet");
+    if (quiet) hideNode(quiet);
+
     var radios = qsa('input[type="radio"][name="plan"]', parent);
     for (var r = 0; r < radios.length; r++) {
       radios[r].addEventListener("change", function (ev) {
@@ -298,15 +386,15 @@
     }
     var displays = qsa("h2.display");
     for (var d = 0; d < displays.length; d++) {
-      if (/Try it free, or pick a plan/i.test(displays[d].textContent || "")) {
-        setText(displays[d], "Pick a plan, or try it free.");
+      if (/try it free/i.test(displays[d].textContent || "")) {
+        setText(displays[d], "Pick a plan.");
       }
     }
     var faqs = qsa(".answer p, details p");
     for (var f = 0; f < faqs.length; f++) {
       var ft = faqs[f].textContent || "";
-      if (/3-day/i.test(ft) && /\$7\.99/.test(ft)) {
-        setText(faqs[f], "Not to try it. A free account gets 12 tool calls in total, with no card. After that, Yearly is $85 a year ($7/month) and Quarterly is $36 every three months, both charged at checkout with no free trial. Lifetime is $169 once.");
+      if ((/3-day/i.test(ft) && /\$7\.99/.test(ft)) || (/free account/i.test(ft) && /12 tool calls/i.test(ft))) {
+        setText(faqs[f], "Paid plans are charged at checkout, with no free trial. Yearly is $85 a year ($7/month), Quarterly is $36 every three months, and Lifetime is $169 once.");
       }
     }
   }
@@ -316,7 +404,7 @@
     var fieldset = document.querySelector("fieldset.planpick");
     if (!fieldset) return;
 
-    var selected = planFromQuery() || "yearly";
+    var selected = paidPlanFromQuery();
 
     var existing = qsa("label.planpick__opt", fieldset);
     var parent = existing.length ? existing[0].parentNode : fieldset;
@@ -327,8 +415,7 @@
     var opts = [
       buildPlanpickOpt("quarterly", "Quarterly", "<b>$12/month</b> Billed quarterly for $36", selected === "quarterly"),
       buildPlanpickOpt("yearly", "Yearly", "<b>$7/month</b> Billed yearly for $85", selected === "yearly"),
-      buildPlanpickOpt("lifetime", "Lifetime", "<b>$169 once</b> Billed once", selected === "lifetime"),
-      buildPlanpickOpt("free", "Free", "<b>12 tool calls</b> no card", selected === "free")
+      buildPlanpickOpt("lifetime", "Lifetime", "<b>$169 once</b> Billed once", selected === "lifetime")
     ];
     for (var k = 0; k < opts.length; k++) parent.appendChild(opts[k]);
 
@@ -346,11 +433,27 @@
     if (title) setText(title, "Pick a plan, then continue.");
     var lede = document.querySelector(".split__aside .lede") || document.querySelector(".split__body .lede");
     if (lede) {
-      setText(lede, "Yearly is $85 a year ($7/month). Quarterly is $36 every three months. Lifetime is $169 once. No free trial — you pay at checkout. Or use 12 free tool calls with no card.");
+      setText(lede, "Yearly is $85 a year ($7/month). Quarterly is $36 every three months. Lifetime is $169 once. No free trial — you pay at checkout.");
     }
     var foot = document.querySelector(".split__foot");
     if (foot) {
-      setText(foot, "Free needs no card. Paid plans are charged at checkout; cancel a recurring plan any time from your account.");
+      setText(foot, "Paid plans are charged at checkout; cancel a recurring plan any time from your account.");
+    }
+  }
+
+  /* Tab title and social descriptions still advertise the A free offer. */
+  function rewriteX() {
+    if (/try it free/i.test(document.title || "")) {
+      document.title = "ThinkUI \u2014 yearly access, $85 a year";
+    }
+    var metas = qsa('meta[name="description"], meta[property="og:description"]');
+    for (var i = 0; i < metas.length; i++) {
+      var content = metas[i].getAttribute("content") || "";
+      if (/12 free tool calls/i.test(content)) {
+        metas[i].setAttribute("content",
+          "ThinkUI gives Claude Code, Cursor and any MCP client real screens from live products. " +
+          "Yearly is $85 a year. Charged at checkout, no free trial.");
+      }
     }
   }
 
@@ -363,6 +466,7 @@
     rewriteClosing();
     rewritePricingPicker();
     rewriteSignup();
+    rewriteX();
     hideCompare();
   }
 
