@@ -185,3 +185,128 @@
   .nav--focus { display: flex; margin-left: auto; }
   .nav--focus .nav__cta { display: flex; }
 }
+
+/* ---- Home hero: "See pricing" text link (not a third button) ---- */
+.hero__see-pricing {
+  align-self: center;
+  font: 550 15px/1.2 var(--sans);
+  color: var(--brand-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  padding: 4px 2px;
+}
+.hero__see-pricing:hover,
+.hero__see-pricing:focus-visible {
+  color: var(--text);
+}
+@media (max-width: 640px) {
+  .hero__see-pricing {
+    flex-basis: 100%;
+    margin-top: 2px;
+  }
+}
+
+/* ---- Home: compact price strip under the hero ---- */
+.price-strip {
+  padding: var(--s5) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 84px;
+}
+.price-strip__eyebrow {
+  margin: 0 0 var(--s3);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.price-strip__plans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+.price-strip__plan {
+  flex: 1 1 200px;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .18s ease;
+}
+.price-strip__plan:hover,
+.price-strip__plan:focus-visible {
+  border-color: var(--brand-ink);
+}
+.price-strip__name {
+  font: 500 11px/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.price-strip__price {
+  font: 600 26px/1.1 var(--sans);
+  letter-spacing: -.01em;
+  color: var(--text);
+}
+.price-strip__price b {
+  font-weight: 600;
+}
+.price-strip__price span {
+  margin-left: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+.price-strip__note {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-soft);
+}
+.price-strip__tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--cream);
+  color: var(--cream-ink);
+  font: 600 10px/1.4 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.price-strip__more {
+  margin: var(--s3) 0 0;
+  font-size: 14px;
+}
+.price-strip__more a {
+  color: var(--brand-ink);
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .price-strip {
+    padding: var(--s4) 0;
+  }
+  .price-strip__plan {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .price-strip__plan {
+    transition: none;
+  }
+}
+
+/* Returning Variant B visitors already have tu_exp_pricing=B, and the early
+   head script sets data-ab-pricing before paint. The default HTML is still
+   Variant A, so hide the A cards until ab-pricing.js has rewritten them. */
+html[data-ab-pricing="B"] [data-price-strip-plans]:not([data-ab-applied]) {
+  visibility: hidden;
+}

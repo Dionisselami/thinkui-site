@@ -61,10 +61,12 @@ PAGES = [
     ("cursor-ui-design.html",          "Cursor UI design: give the agent real screens",         True),
     ("figma-mcp-alternative.html",     "Figma MCP alternative: references beyond your files",   True),
     ("skills.html",                    "Agent skills for UI design: install the habit",          True),
+    # Paid-traffic landing page: noindex, kept out of the sitemap, linked from X posts.
+    ("x.html",                         "ThinkUI — try it free, no card",                        False),
 ]
 
 # pages that must never be indexed (auth surfaces) vs. the 404 (noindex too)
-NOINDEX = {"login.html", "signup.html", "404.html"}
+NOINDEX = {"login.html", "signup.html", "404.html", "x.html"}
 
 
 IDENTITY = os.path.join(HERE, "identity.json")
@@ -579,9 +581,30 @@ def build_pages():
         # head that misses it is invisible in a dashboard with no data in it. It posts to
         # our own /api/pv (no cookie, no third-party request) so it is inert until the
         # service has a PostHog key.
+        # signup/login were patched onto the email-auth HTML: the snippet sits
+        # flush under <head>, and ab-pricing.js is inserted before analytics.js.
+        # Every other page is generated here, which leaves the template newline
+        # after <head> and loads analytics.js first. Both shapes are live.
+        ab_head = (
+            '<script>(function(){try{var m=document.cookie.match(/(?:^|; )tu_exp_pricing=([^;]*)/);'
+            'var a=m&&decodeURIComponent(m[1]);'
+            'if(a==="A"||a==="B")document.documentElement.setAttribute("data-ab-pricing",a);}'
+            'catch(e){}})();</script>\n'
+        )
+        if "<head>" in text and "tu_exp_pricing" not in text:
+            if page in ("signup.html", "login.html"):
+                text = text.replace("<head>\n", "<head>\n" + ab_head, 1)
+            else:
+                text = text.replace("<head>", "<head>\n" + ab_head, 1)
         if "</body>" in text and "analytics.js" not in text:
-            text = text.replace("</body>", '<script src="assets/js/analytics.js" defer></script>\n'
-                                          '<script src="assets/js/buy-inline.js" defer></script>\n'
+            if page in ("signup.html", "login.html"):
+                beacon = ('<script src="assets/js/ab-pricing.js" defer></script>\n'
+                          '<script src="assets/js/analytics.js" defer></script>\n')
+            else:
+                beacon = ('<script src="assets/js/analytics.js" defer></script>\n'
+                          '<script src="assets/js/ab-pricing.js" defer></script>\n')
+            text = text.replace("</body>", beacon
+                                          + '<script src="assets/js/buy-inline.js" defer></script>\n'
                                           '<script src="assets/js/session.js" defer></script>\n'
                                           '<script src="assets/js/sale.js" defer></script>\n</body>')
         text = clean_links(version_assets(text))

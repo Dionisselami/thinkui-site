@@ -9,14 +9,9 @@
  * remove the working one.
  */
 (function () {
-  var PLAN = /[?&]plan=(starter|pro|lifetime)(?:[&#]|$)/;
-  var links = Array.prototype.filter.call(
-    document.querySelectorAll('a[href*="plan="]'),
-    function (a) { return PLAN.test(a.getAttribute('href') || ''); }
-  );
-  if (!links.length) return;
-
+  var PLAN = /[?&]plan=(starter|pro|lifetime|quarterly|yearly)(?:[&#]|$)/;
   var polarQueued = false;
+  var sessionOk = false;
 
   function loadPolar() {
     if (polarQueued) return;
@@ -74,13 +69,20 @@
     .then(function (session) {
       if (!session || !session.authenticated) return;
       loadPolar();
-      links.forEach(function (a) {
-        a.addEventListener('click', function (event) {
-          if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-          event.preventDefault();
-          buy(a);
-        });
-      });
+      sessionOk = true;
     })
     .catch(function () { /* signed out or offline: leave the links alone */ });
+
+  document.addEventListener('click', function (event) {
+    if (!sessionOk) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    var el = event.target;
+    while (el && el !== document && !(el.tagName === 'A' && el.getAttribute('href'))) {
+      el = el.parentNode;
+    }
+    if (!el || el === document) return;
+    if (!PLAN.test(el.getAttribute('href') || '')) return;
+    event.preventDefault();
+    buy(el);
+  });
 })();
