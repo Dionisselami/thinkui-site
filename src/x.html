@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ICONS}}
+<title>ThinkUI — try it free, no card</title>
+<meta name="description" content="ThinkUI is an MCP server that gives your coding agent real interface references: screens from live products, with the source attached. 12 free tool calls, no card.">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="robots" content="{{ROBOTS}}">
+<meta name="author" content="ThinkUI">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkUI">
+<meta property="og:title" content="ThinkUI — your agent's UI stops looking vibecoded">
+<meta property="og:description" content="Real screens from live products for Claude Code, Cursor and any MCP client. 12 free tool calls, no card.">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{SITE_URL}}/assets/img/og.png?v=cloud">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ThinkUI — UI references for your coding agent">
+<meta name="twitter:description" content="An MCP server that answers design questions with evidence: the screen, the flow, the component, the source.">
+<meta name="twitter:image" content="{{SITE_URL}}/assets/img/og.png?v=cloud">
+
+<link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/liquid-glass.css">
+<link rel="stylesheet" href="assets/css/compare.css">
+<link rel="stylesheet" href="assets/css/funnel.css">
+</head>
+<body class="glass-home">
+<a class="skip" href="#main">Skip to content</a>
+
+{{>nav}}
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__inner">
+        <p class="eyebrow">UI references for your coding agent</p>
+        <h1 class="display">Your agent’s UI stops looking vibecoded.</h1>
+        <p class="lede">ThinkUI gives Claude Code, Cursor and any MCP client real screens from live products. 12 free tool calls, no card.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="/signup?plan=free" data-x-cta>Try free, no card</a>
+        </div>
+        <p class="hero__micro">No card. 12 free tool calls, then you can pick a plan.</p>
+      </div>
+      <div class="ba-slot">
+        <figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a SaaS analytics dashboard for a subscription business.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/dashboard-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/dashboard-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/dashboard-after-800.avif 800w, assets/img/compare/dashboard-after-1600.avif 1600w" sizes="(min-width: 1320px) 1240px, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/dashboard-after-800.webp 800w, assets/img/compare/dashboard-after-1600.webp 1600w" sizes="(min-width: 1320px) 1240px, 92vw">
+      <img src="assets/img/compare/dashboard-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same analytics dashboard. Prompt: Build a SaaS analytics dashboard for a subscription business." loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/dashboard-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/dashboard-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/dashboard-before-800.avif 800w, assets/img/compare/dashboard-before-1600.avif 1600w" sizes="(min-width: 1320px) 1240px, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/dashboard-before-800.webp 800w, assets/img/compare/dashboard-before-1600.webp 1600w" sizes="(min-width: 1320px) 1240px, 92vw">
+      <img src="assets/img/compare/dashboard-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: analytics dashboard. Prompt: Build a SaaS analytics dashboard for a subscription business." loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare analytics dashboard: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Same prompt. Same agent. With ThinkUI.</b> Left is what the agent builds from guesswork. Right is built from real references.</figcaption>
+    </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+{{>footer}}
+<script src="assets/js/compare.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script>
+/* Keep allowlisted campaign parameters on the free-signup click, even before the
+   first-touch tu_utm cookie has been written. No-ops on an ordinary visit. */
+(function () {
+  "use strict";
+  var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  var qs = location.search.replace(/^\?/, "");
+  if (!qs) return;
+  var keep = [];
+  var pairs = qs.split("&");
+  for (var i = 0; i < pairs.length; i++) {
+    if (!pairs[i]) continue;
+    var key = pairs[i].split("=")[0];
+    try { key = decodeURIComponent(key.replace(/\+/g, " ")); } catch (e) { continue; }
+    for (var j = 0; j < KEYS.length; j++) {
+      if (KEYS[j] === key) { keep.push(pairs[i]); break; }
+    }
+  }
+  if (!keep.length) return;
+  var links = document.querySelectorAll("a[data-x-cta]");
+  for (var k = 0; k < links.length; k++) {
+    var href = links[k].getAttribute("href") || "";
+    links[k].setAttribute("href", href + (href.indexOf("?") === -1 ? "?" : "&") + keep.join("&"));
+  }
+})();
+</script>
+</body>
+</html>

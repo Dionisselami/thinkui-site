@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){try{var m=document.cookie.match(/(?:^|; )tu_exp_pricing=([^;]*)/);var a=m&&decodeURIComponent(m[1]);if(a==="A"||a==="B")document.documentElement.setAttribute("data-ab-pricing",a);}catch(e){}})();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/img/app-icons/favicon.ico" sizes="any">
@@ -38,7 +40,7 @@
 <link rel="stylesheet" href="assets/css/hero-fog.css?v=2c5d28ad94">
 <link rel="stylesheet" href="assets/css/liquid-glass.css?v=2bd3c50c45">
 <link rel="stylesheet" href="assets/css/compare.css?v=6cd37c72a0">
-<link rel="stylesheet" href="assets/css/funnel.css?v=cbc58f0853">
+<link rel="stylesheet" href="assets/css/funnel.css?v=edc4502e88">
 
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -205,6 +207,7 @@
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a>
           <a class="btn btn--ghost btn--lg" href="/signup?plan=free">Try free, no card</a>
+          <a class="hero__see-pricing" href="#price-strip">See pricing</a>
         </div>
         <p class="hero__micro">3-day free trial, cancel before day 3 and pay nothing. Or 12 free calls, no card.</p>
       </div>
@@ -243,6 +246,25 @@
         <path class="hero__fog-play" d="M5 2.8 13 8l-8 5.2z"/>
       </svg>
     </button>
+  </section>
+
+  <section class="price-strip" id="price-strip" aria-label="Pricing">
+    <div class="wrap">
+      <p class="price-strip__eyebrow">Pricing</p>
+      <div class="price-strip__plans" data-price-strip-plans>
+        <a class="price-strip__plan" href="/signup?plan=starter">
+          <span class="price-strip__name">Starter</span>
+          <span class="price-strip__price"><b>$7.99</b><span>/month</span></span>
+          <span class="price-strip__note">3-day free trial</span>
+        </a>
+        <a class="price-strip__plan" href="/signup?plan=pro">
+          <span class="price-strip__name">Pro</span>
+          <span class="price-strip__price"><b>$15.99</b><span>/month</span></span>
+          <span class="price-strip__note">3-day free trial</span>
+        </a>
+      </div>
+      <p class="price-strip__more"><a href="/pricing">See all plans</a></p>
+    </div>
   </section>
 
   <section class="works-with" aria-label="Works with">
@@ -709,8 +731,9 @@
 <script src="assets/js/app.js?v=655b295b04" defer></script>
 <script src="assets/js/hero-fog.js?v=39f2bb6a77" defer></script>
 <script src="assets/js/liquid-glass.js?v=741304ca58" defer></script>
-<script src="assets/js/analytics.js?v=8eb1039edd" defer></script>
-<script src="assets/js/buy-inline.js?v=c1f98d11f3" defer></script>
+<script src="assets/js/analytics.js?v=9be7b9b257" defer></script>
+<script src="assets/js/ab-pricing.js?v=ad18f23413" defer></script>
+<script src="assets/js/buy-inline.js?v=3478500c66" defer></script>
 <script src="assets/js/session.js?v=0fc183fa6f" defer></script>
 <script src="assets/js/sale.js?v=9737def82f" defer></script>
 </body>

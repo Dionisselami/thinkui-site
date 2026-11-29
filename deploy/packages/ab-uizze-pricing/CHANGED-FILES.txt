@@ -1,0 +1,20 @@
+# UIZZE_PRICING_V1 — 50/50 A/B (current trial funnel vs Uizze-style pay-upfront).
+# Built on live thinkui-platform (email-auth package, sha below) and the built thinkui-site.
+# Do NOT run deploy-site.sh (it rewrites nginx). Use deploy.sh in this folder.
+
+Repo Dionisselami/thinkui-platform — branch suggestion: feat/ab-uizze-pricing
+  M app/main.py
+  M app/pages.py
+  A app/ab_pricing.py
+  A tests/test_ab_pricing.py
+
+Repo Dionisselami/thinkui-site — branch suggestion: feat/ab-uizze-pricing
+  A assets/js/ab-pricing.js
+  M assets/js/buy-inline.js
+  M src/build.py   (injects early cookie script + ab-pricing.js, cache-bust via ?v=)
+  M built HTML listed in frontend/ (index, pricing, signup, login, docs, ... — script tags only plus ?v=)
+
+Polar: three NEW products to create at deploy (script included, not run automatically).
+Existing Starter / Pro / Lifetime products are not modified or archived.
+
+Ships DARK: meta ab_pricing defaults to off; everyone sees Variant A until flag-on.sh.

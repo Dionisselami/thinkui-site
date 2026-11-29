@@ -1,0 +1,43 @@
+# HOMEPAGE_FIXES_V1 — pricing strip, /x landing, UTM, first-key onboarding.
+# Rebased onto LIVE thinkui.xyz after the Uizze-pricing A/B test went live
+# (29 Nov 2026, 20:40 Europe/Tirane). Flag meta.ab_pricing is ON.
+# BASE.sha256 is the live main.py / pages.py at that moment.
+# Do NOT run deploy-site.sh (it rewrites nginx). Use deploy.sh in this folder.
+# Do NOT flip meta.ab_pricing — leave the A/B test running.
+
+Repo Dionisselami/thinkui-platform — branch suggestion: feat/homepage-conversion-fixes
+  M app/main.py          (overlay on live A/B file: UTM, first key, /api/account/first-call)
+  M app/pages.py         (overlay on live A/B file: setup tabs, first-call check, panel order)
+  A app/utm.py
+  A tests/test_homepage_fixes.py
+  — app/ab_pricing.py    UNCHANGED, not copied (already matches live)
+
+Repo Dionisselami/thinkui-site — branch suggestion: feat/homepage-conversion-fixes
+  M src/index.html       (See pricing + #price-strip; default HTML is Variant A)
+  A src/x.html
+  M src/build.py         (PAGES + NOINDEX for x.html)
+  M assets/js/ab-pricing.js   (rewrites #price-strip for Variant B; anti-flash)
+  M assets/js/analytics.js    (first-touch tu_utm + /api/pv utm payload)
+  M assets/css/funnel.css     (.price-strip, .hero__see-pricing, B anti-flash)
+  M built HTML (all pages: ?v= cache-bust on the changed assets; index + new x.html)
+  — assets/js/buy-inline.js   UNCHANGED, not copied (already matches live)
+
+## Overlaps with the live A/B package (ab-uizze-pricing)
+
+These live files already differ from pre-A/B production. This package is an
+overlay on that live state, not a replacement of it. After deploy, they will
+contain A/B behaviour PLUS the homepage fixes:
+
+  app/main.py
+  app/pages.py
+  assets/js/ab-pricing.js
+  src/build.py
+  built HTML: index.html, pricing.html, signup.html, and the other rebuilt pages
+
+Unchanged vs live, not in the allowlist (do not overwrite):
+
+  app/ab_pricing.py
+  assets/js/buy-inline.js
+
+Rollback of THIS package restores the live A/B-only tree. It does not turn
+the A/B flag off and does not remove ab_pricing.py.

@@ -30,6 +30,7 @@ PAGES = {
     "", "index", "pricing", "docs", "examples", "login", "signup", "404",
     "terms", "privacy", "sources", "skills", "mcp-server-for-ui-design",
     "claude-code-ui-design", "cursor-ui-design", "figma-mcp-alternative",
+    "x",
 }
 # The build copies the app icons to these root names, which is what a browser
 # requests on its own. Nothing else maps them.

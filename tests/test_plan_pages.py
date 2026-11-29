@@ -30,9 +30,16 @@ def actions(markup, group):
 class PlanPages(unittest.TestCase):
     def test_home_hero_has_paid_primary_and_free_secondary(self):
         home = page("index")
-        expected = [("Start 3-day free trial", STARTER), ("Try free, no card", FREE)]
+        expected = [
+            ("Start 3-day free trial", STARTER),
+            ("Try free, no card", FREE),
+            ("See pricing", "#price-strip"),
+        ]
         self.assertEqual(actions(home, "hero__actions"), expected)
         self.assertIn("3-day free trial, cancel before day 3 and pay nothing. Or 12 free calls, no card.", text(home))
+        self.assertIn('id="price-strip"', home)
+        self.assertIn("$7.99", home.split('id="price-strip"', 1)[1].split('id="pricing"', 1)[0])
+        self.assertIn("$15.99", home.split('id="price-strip"', 1)[1].split('id="pricing"', 1)[0])
 
     def test_home_nav_has_paid_primary_and_sign_in(self):
         home = page("index")
@@ -200,6 +207,20 @@ class PlanPages(unittest.TestCase):
                             actual[offer["name"]] = (offer["price"], offer.get("url", ""))
                 self.assertEqual({plan: value[0] for plan, value in actual.items()}, {"Free": "0", **PAID_PRICES})
                 self.assertTrue(actual["Free"][1].endswith(FREE))
+
+class XLanding(unittest.TestCase):
+    def test_x_is_noindex_with_one_free_cta_and_slider(self):
+        markup = page("x")
+        self.assertIn("noindex", markup)
+        self.assertIn("/signup?plan=free", markup)
+        self.assertIn("Try free, no card", markup)
+        self.assertIn("data-ba", markup)
+        self.assertIn("dashboard-after-1600.webp", markup)
+        # the page body (main) must not start a paid trial
+        main = markup.split("<main", 1)[1].split("</main>", 1)[0]
+        self.assertNotIn("plan=starter", main)
+        self.assertNotIn("Start 3-day free trial", main)
+        self.assertIn("vibecoded", main)
 
 
 if __name__ == "__main__":
