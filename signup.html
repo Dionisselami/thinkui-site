@@ -30,7 +30,7 @@
 <meta name="twitter:image" content="https://thinkui.xyz/assets/img/og.png?v=cloud">
 <link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=ee3c14c9b2">
-<link rel="stylesheet" href="assets/css/signin.css?v=f2520dd9ed">
+<link rel="stylesheet" href="assets/css/signin.css?v=e403bcd544">
 <link rel="stylesheet" href="assets/css/funnel.css?v=cbc58f0853">
 </head>
 <body>
@@ -53,7 +53,7 @@
       <div class="auth__card">
         <div class="auth__head">
           <h1>Create your account</h1>
-          <p>Pick a plan, then continue with Google or GitHub.</p>
+          <p><span data-email-off>Pick a plan, then continue with Google or GitHub.</span><span data-email-on hidden>Pick a plan, then continue with Google, GitHub or your email.</span></p>
         </div>
         <fieldset class="planpick">
           <legend>Choose your plan</legend>
@@ -72,8 +72,25 @@
             Continue with GitHub
           </a>
         </div>
-        <p class="auth__small">By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>. We keep the address Google or GitHub gives us, and nothing else.</p>
-        <p class="auth__foot">Already have an account? <a href="/login">Sign in</a> — same two buttons.</p>
+        <div class="emailauth" hidden>
+          <div class="emailauth__or"><span>or</span></div>
+          <p class="emailauth__msg" aria-live="polite" hidden></p>
+          <form class="emailauth__start" action="/api/auth/email" method="post" novalidate>
+            <label class="emailauth__label" for="emailauth-email">Email address</label>
+            <input class="emailauth__input" id="emailauth-email" type="email" name="email" autocomplete="email" inputmode="email" required>
+            <button class="btn btn--primary btn--block" type="submit">Send me a link</button>
+          </form>
+          <form class="emailauth__code" action="/api/auth/email/code" method="post" hidden novalidate>
+            <h2 class="emailauth__title">Check your inbox</h2>
+            <p class="emailauth__sent">We sent a link and a 6-digit code to <b data-email></b>. Open the link, or type the code here.</p>
+            <label class="emailauth__label" for="emailauth-code">6-digit code</label>
+            <input class="emailauth__input emailauth__input--code" id="emailauth-code" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required>
+            <button class="btn btn--primary btn--block" type="submit">Continue</button>
+            <button class="emailauth__back" type="button" data-email-back>Use a different email</button>
+          </form>
+        </div>
+        <p class="auth__small">By continuing you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>. <span data-email-off>We keep the address Google or GitHub gives us, and nothing else.</span><span data-email-on hidden>We keep your email address, and nothing else.</span></p>
+        <p class="auth__foot">Already have an account? <a href="/login">Sign in</a> — <span data-email-off>same two buttons.</span><span data-email-on hidden>same options.</span></p>
       </div>
     </div>
     <aside class="split__aside">
@@ -92,6 +109,7 @@
 </main>
 <script src="assets/js/app.js?v=655b295b04" defer></script>
 <script src="assets/js/signin.js?v=32b495b778" defer></script>
+<script src="assets/js/email-signin.js?v=b51463777a" defer></script>
 <script src="assets/js/analytics.js?v=8eb1039edd" defer></script>
 <script src="assets/js/buy-inline.js?v=c1f98d11f3" defer></script>
 <script src="assets/js/session.js?v=0fc183fa6f" defer></script>
