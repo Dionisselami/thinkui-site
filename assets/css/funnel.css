@@ -116,12 +116,25 @@
   text-transform: uppercase;
   vertical-align: middle;
 }
+.plan-pick__trial {
+  margin: var(--s2) 0 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+.plan-pick__trial strong { color: var(--text); font-weight: 600; }
+/* Tie the disclosure to the actual destination, including no-JS and experiment states. */
+#plan-cta:not([href="/signup?plan=starter"]) + .plan-pick__trial { display: none; }
 .plan-pick__quiet {
-  margin: var(--s3) 0 0;
+  margin: var(--s1) 0 0;
   text-align: center;
   font-size: 14px;
 }
 .plan-pick__quiet a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--text-soft);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -170,8 +183,15 @@
     width: 100%;
   }
 }
+@media (max-width: 420px) {
+  .pricing-intro { padding-block: var(--s3); }
+  .pricing-intro h1 { font-size: clamp(36px, 10.5vw, 44px); }
+  .pricing-intro .lede { font-size: var(--fs-body); }
+  .pricing-options { padding-top: var(--s3); }
+  .plan-pick .planpick__opt { gap: var(--s2); padding: var(--s2) var(--s3); }
+}
 
-/* ---- Pricing page: trial and licence terms under the CTA ---- */
+/* ---- Pricing page: allowance and licence terms ---- */
 .plan-pick__terms {
   margin: var(--s4) 0 0;
   text-align: center;

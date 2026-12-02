@@ -36,8 +36,8 @@
 
 <link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=ee3c14c9b2">
-<link rel="stylesheet" href="assets/css/signin.css?v=f2520dd9ed">
-<link rel="stylesheet" href="assets/css/funnel.css?v=edc4502e88">
+<link rel="stylesheet" href="assets/css/signin.css?v=344248b5d9">
+<link rel="stylesheet" href="assets/css/funnel.css?v=be71212aaf">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -82,8 +82,8 @@
     <div class="veil" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="wrap">
-      <h1 class="display">Pick a plan. One decision.</h1>
-      <p class="lede">Same server, same five tools on every plan. Monthly is preselected — change it if you like.</p>
+      <h1 class="display">Pick a plan.</h1>
+      <p class="lede">All five tools on every plan.</p>
     </div>
   </section>
 
@@ -94,7 +94,7 @@
           <legend>Choose your plan</legend>
 
           <label class="planpick__opt">
-            <input type="radio" name="plan" value="starter" checked>
+            <input type="radio" name="plan" value="starter" checked aria-describedby="plan-trial-terms">
             <span class="planpick__name">Monthly <span class="planpick__tag">Start here</span></span>
             <span class="planpick__meta"><b>$7.99/mo</b> <s>was $9.99</s> 3-day free trial, then billed monthly</span>
           </label>
@@ -107,6 +107,7 @@
         </fieldset>
 
         <a id="plan-cta" class="btn btn--primary btn--block" href="/signup?plan=starter">Start 3-day free trial</a>
+        <p class="plan-pick__trial" id="plan-trial-terms"><strong>Card required.</strong> $7.99/month after 3 days unless you cancel.</p>
 
         <noscript>
           <p class="plan-pick__noscript">
@@ -119,7 +120,7 @@
           <a href="/signup?plan=free">Or try free: 12 tool calls, no card</a>
         </p>
         <p class="plan-pick__proof">1,565 real screenshots from 277 products, every result traced to its source.</p>
-        <p class="small plan-pick__terms">The Monthly plan begins with a 3-day free trial: the card is saved at checkout and the first charge lands on day 3 &mdash; cancel before then and nothing is charged. The free allowance is once per person and does not reset. Your key stays the same when you upgrade. You can cancel monthly plans from the billing portal in your account; Lifetime is paid once and never renews. Components and icons are MIT. Each screenshot keeps its own licence — 428 of 1,565 are permissively licensed, the rest are study-only and marked <em>do not ship</em> in the result that returns them.</p>
+        <p class="small plan-pick__terms">The free allowance is once per person and does not reset. Your key stays the same when you upgrade. You can cancel monthly plans from the billing portal in your account; Lifetime is paid once and never renews. Components and icons are MIT. Each screenshot keeps its own licence — 428 of 1,565 are permissively licensed, the rest are study-only and marked <em>do not ship</em> in the result that returns them.</p>
       </form>
     </div>
   </section>

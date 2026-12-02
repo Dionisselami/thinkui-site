@@ -97,6 +97,20 @@ class PlanPages(unittest.TestCase):
         self.assertIn("plan=", cta.group(1))
         self.assertEqual(text(cta.group(2)), "Start 3-day free trial")
 
+    def test_pricing_discloses_monthly_trial_terms_next_to_cta(self):
+        pricing = page("pricing")
+        description = re.search(r'<input\b[^>]+value="starter"[^>]+aria-describedby="([^"]+)"', pricing)
+        if not description:
+            self.fail("Monthly should reference its trial terms")
+        note = re.search(
+            r'<a\b[^>]+id="plan-cta"[^>]*>[^<]*</a>\s*<p\b[^>]+id="'
+            + re.escape(description[1]) + r'"[^>]*>(.*?)</p>', pricing, re.S)
+        if not note:
+            self.fail("The terms should sit directly below the main button")
+        self.assertEqual(text(note[1]), "Card required. $7.99/month after 3 days unless you cancel.")
+        free = pricing.index('href="' + FREE + '"', note.end())
+        self.assertIn("12 tool calls, no card", pricing[free:free + 120])
+
     def test_pricing_has_no_most_popular_and_no_plan_grid(self):
         pricing = page("pricing")
         self.assertNotIn("Most popular", pricing)
@@ -141,6 +155,13 @@ class PlanPages(unittest.TestCase):
         self.assertIn('aria-label="Focused"', login)
         self.assertNotIn('id="site-nav"', login)
 
+    def test_login_presents_sign_in_before_promotional_copy(self):
+        login = page("login")
+        form = login.index('class="split__main"')
+        promo = login.index('class="split__aside"')
+        self.assertLess(form, promo)
+        self.assertIn("<h1>Sign in</h1>", login[form:promo])
+
     def test_signup_radios_order_and_default(self):
         radios = re.findall(r'<input type="radio" name="plan" value="([a-z]+)"([^>]*)>', page("signup"))
         self.assertEqual([plan for plan, _ in radios], ["starter", "lifetime", "free"])
@@ -150,6 +171,14 @@ class PlanPages(unittest.TestCase):
         signup = page("signup")
         self.assertIn('href="/api/auth/google?plan=starter"', signup)
         self.assertIn('href="/api/auth/github?plan=starter"', signup)
+
+    def test_signup_privacy_copy_matches_the_scope_of_the_policy(self):
+        notice = re.search(r'<p class="auth__small">(.*?)</p>', page("signup"), re.S)
+        if not notice:
+            self.fail("Missing signup privacy notice")
+        self.assertNotIn("and nothing else", text(notice[1]))
+        self.assertIn("We use your email address to sign you in.", text(notice[1]))
+        self.assertIn('<a href="/privacy">Privacy Policy</a>', notice[1])
 
     def test_signup_email_stays_hidden_and_there_is_no_apple(self):
         signup = page("signup")

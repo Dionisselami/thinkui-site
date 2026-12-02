@@ -1,18 +1,17 @@
-/* Sign-in additions (2026-11-22): the plan choice on /signup and the in-app browser
-   notice on /signup and /login. Loaded only by those two pages. */
-.split--signup { grid-template-areas: "aside main"; }
-.split--signup .split__main { grid-area: main; min-width: 0; }
-.split--signup .split__aside { grid-area: aside; }
+/* Sign-in and signup: keep the desktop split, but read the form first. */
+.split--form-first { grid-template-areas: "aside main"; }
+.split--form-first .split__main { grid-area: main; min-width: 0; }
+.split--form-first .split__aside { grid-area: aside; }
 
 /* Put the account controls first as soon as the split stacks. */
 @media (max-width: 940px) {
-  .split--signup { grid-template-areas: "main" "aside"; }
-  .split--signup .split__main { padding-block: var(--s5) var(--s6); }
-  .split--signup .split__aside { border-top: 1px solid var(--line); border-bottom: 0; }
+  .split--form-first { grid-template-areas: "main" "aside"; }
+  .split--form-first .split__main { padding-block: var(--s5) var(--s6); }
+  .split--form-first .split__aside { border-top: 1px solid var(--line); border-bottom: 0; }
 }
 @media (max-width: 560px) {
-  .split--signup .auth__card { padding: var(--s5) var(--s4); }
-  .split--signup .auth__head { margin-bottom: var(--s4); }
+  .split--form-first .auth__card { padding: var(--s5) var(--s4); }
+  .split--form-first .auth__head { margin-bottom: var(--s4); }
 }
 
 .planpick { border: 0; margin: 0 0 var(--s5); padding: 0; display: grid; gap: var(--s2); }
