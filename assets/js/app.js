@@ -305,13 +305,15 @@
       var hidden = doc.createElement("input");
       hidden.type = "hidden";
       hidden.name = "plan";
-      hidden.value = plan;
+      /* Pro is no longer sold: an old ?plan=pro link continues to Monthly (plan id "starter"). */
+      var shown = plan === "pro" ? "Monthly" : plan.charAt(0).toUpperCase() + plan.slice(1);
+      hidden.value = plan === "pro" ? "starter" : plan;
       form.appendChild(hidden);
       var label = form.querySelector("button[type=submit]");
-      if (label) label.textContent = "Continue to " + plan.charAt(0).toUpperCase() + plan.slice(1);
+      if (label) label.textContent = "Continue to " + shown;
       var head = card.querySelector(".auth__head p");
-      if (head) head.textContent = "One step: your account, then " + plan.charAt(0).toUpperCase() +
-        plan.slice(1) + ". Cancel any time from your account page.";
+      if (head) head.textContent = "One step: your account, then " + shown +
+        ". Cancel any time from your account page.";
     }
 
     // A failed sign-in comes back as a redirect, which drops the email that was just typed:
