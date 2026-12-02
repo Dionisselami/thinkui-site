@@ -10,8 +10,8 @@ FREE = "/signup?plan=free"
 STARTER = "/signup?plan=starter"
 PRO = "/signup?plan=pro"
 LIFETIME = "/signup?plan=lifetime"
-PLANS = ("Starter", "Pro", "Lifetime", "Free")
-PAID_PRICES = {"Starter": "7.99", "Pro": "15.99", "Lifetime": "152"}
+PLANS = ("Monthly", "Lifetime", "Free")
+PAID_PRICES = {"Monthly": "7.99", "Lifetime": "152"}
 
 
 def page(name):
@@ -39,7 +39,10 @@ class PlanPages(unittest.TestCase):
         self.assertIn("3-day free trial, cancel before day 3 and pay nothing. Or 12 free calls, no card.", text(home))
         self.assertIn('id="price-strip"', home)
         self.assertIn("$7.99", home.split('id="price-strip"', 1)[1].split('id="pricing"', 1)[0])
-        self.assertIn("$15.99", home.split('id="price-strip"', 1)[1].split('id="pricing"', 1)[0])
+        strip = home.split('id="price-strip"', 1)[1].split('id="pricing"', 1)[0]
+        self.assertIn("$152", strip)
+        self.assertNotIn("$15.99", strip)
+        self.assertEqual(strip.count('class="price-strip__plan"'), 2)
 
     def test_home_nav_has_paid_primary_and_sign_in(self):
         home = page("index")
@@ -82,7 +85,7 @@ class PlanPages(unittest.TestCase):
 
     def test_pricing_radios_order_and_default(self):
         radios = re.findall(r'<input type="radio" name="plan" value="([a-z]+)"([^>]*)>', page("pricing"))
-        self.assertEqual([plan for plan, _ in radios], ["starter", "pro", "lifetime"])
+        self.assertEqual([plan for plan, _ in radios], ["starter", "lifetime"])
         self.assertEqual([plan for plan, attrs in radios if "checked" in attrs.split()], ["starter"])
 
     def test_pricing_cta_defaults_to_starter_and_contains_plan(self):
@@ -106,7 +109,7 @@ class PlanPages(unittest.TestCase):
             self.fail("Missing noscript fallback")
         body = noscript.group(1)
         self.assertIn('href="' + STARTER + '"', body)
-        self.assertIn('href="' + PRO + '"', body)
+        self.assertNotIn('plan=pro', body)
         self.assertIn('href="' + LIFETIME + '"', body)
 
     def test_pricing_has_no_countdown_or_urgency_banner(self):
@@ -121,7 +124,7 @@ class PlanPages(unittest.TestCase):
             self.fail("Missing comparison table")
         rows = [[text(cell) for cell in re.findall(r'<t[hd]\b[^>]*>(.*?)</t[hd]>', row, re.S)]
                 for row in re.findall(r'<tr>(.*?)</tr>', table[1], re.S)]
-        self.assertEqual(rows[0], ["Feature", "Free", "Starter", "Pro", "Lifetime"])
+        self.assertEqual(rows[0], ["Feature", "Free", "Monthly", "Lifetime"])
         self.assertTrue(all(len(row) == len(rows[0]) for row in rows))
         self.assertEqual(sum(row[0] == "Support" for row in rows), 1)
         self.assertEqual(next(row[1] for row in rows if row[0] == "Tool calls"), "12 in total")
@@ -140,7 +143,7 @@ class PlanPages(unittest.TestCase):
 
     def test_signup_radios_order_and_default(self):
         radios = re.findall(r'<input type="radio" name="plan" value="([a-z]+)"([^>]*)>', page("signup"))
-        self.assertEqual([plan for plan, _ in radios], ["starter", "pro", "lifetime", "free"])
+        self.assertEqual([plan for plan, _ in radios], ["starter", "lifetime", "free"])
         self.assertEqual([plan for plan, attrs in radios if "checked" in attrs.split()], ["starter"])
 
     def test_signup_oauth_hrefs_carry_plan(self):
@@ -207,6 +210,35 @@ class PlanPages(unittest.TestCase):
                             actual[offer["name"]] = (offer["price"], offer.get("url", ""))
                 self.assertEqual({plan: value[0] for plan, value in actual.items()}, {"Free": "0", **PAID_PRICES})
                 self.assertTrue(actual["Free"][1].endswith(FREE))
+
+class ProRetired(unittest.TestCase):
+    """GB-36: Pro is no longer sold and Starter is shown as Monthly. Internal ids stay."""
+    PAGES = ("index", "pricing", "signup", "docs", "examples", "terms", "privacy", "skills",
+             "x", "404", "login", "cursor-ui-design", "claude-code-ui-design",
+             "figma-mcp-alternative", "mcp-server-for-ui-design")
+
+    def test_no_pro_plan_or_starter_label_visible_anywhere(self):
+        for name in self.PAGES:
+            with self.subTest(page=name):
+                markup = page(name)
+                self.assertNotIn("plan=pro", markup)
+                self.assertNotIn("15.99", markup)
+                self.assertNotIn("19.99", markup)
+                visible = text(re.sub(r"<script.*?</script>", "", markup, flags=re.S))
+                self.assertNotRegex(visible, r"\bPro\b")
+                self.assertNotRegex(visible, r"\bStarter\b")
+
+    def test_llms_txt_lists_monthly_and_lifetime_only(self):
+        llms = (SITE / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("| Monthly |", llms)
+        self.assertIn("| Lifetime |", llms)
+        self.assertNotRegex(llms, r"\bPro\b")
+        self.assertNotRegex(llms, r"\bStarter\b")
+
+    def test_pricing_shows_two_paid_options(self):
+        pricing = page("pricing")
+        self.assertEqual(len(re.findall(r'class="planpick__opt"', pricing)), 2)
+
 
 class XLanding(unittest.TestCase):
     def test_x_is_noindex_with_one_free_cta_and_slider(self):
