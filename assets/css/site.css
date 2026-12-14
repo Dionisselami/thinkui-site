@@ -234,6 +234,59 @@ h3 { font-size: var(--fs-title); letter-spacing: -0.02em; line-height: 1.28; }
 .brand__logo { height: 26px; width: auto; display: block; flex: none; overflow: visible; }
 .brand__name { font-weight: 550; }
 
+/* The mark breathes: the six cloud dots swell in a slow wave, the lone dot
+   drifts behind them. Only the cloud group is touched, so the wordmark holds
+   still. The wave is staggered by position, not by duration, so it never
+   speeds up or snaps. */
+.brand__logo {
+  transition: transform .45s var(--ease-out), filter .45s var(--ease-out);
+}
+
+.brand__logo > g:first-of-type > circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mark-breathe 7s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+
+.brand__logo > g:first-of-type > circle:nth-of-type(2) { animation-delay: .32s; }
+.brand__logo > g:first-of-type > circle:nth-of-type(3) { animation-delay: .64s; }
+.brand__logo > g:first-of-type > circle:nth-of-type(4) { animation-delay: .96s; }
+.brand__logo > g:first-of-type > circle:nth-of-type(5) { animation-delay: 1.28s; }
+.brand__logo > g:first-of-type > circle:nth-of-type(6) { animation-delay: 1.6s; }
+
+.brand__logo > g:first-of-type > circle:nth-of-type(7) {
+  animation: mark-drift 5.6s ease-in-out infinite;
+}
+
+.brand:hover .brand__logo,
+.brand:focus-visible .brand__logo {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 2px 9px rgba(240, 220, 200, .3));
+}
+
+@keyframes mark-breathe {
+  0%, 100% { transform: scale(.94); opacity: .78; }
+  44% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes mark-drift {
+  0%, 100% { transform: translate(0, 0); opacity: .7; }
+  50% { transform: translate(1.4px, -1.6px); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand__logo,
+  .brand__logo > g:first-of-type > circle {
+    animation: none;
+    transition: none;
+  }
+  .brand:hover .brand__logo,
+  .brand:focus-visible .brand__logo {
+    transform: none;
+    filter: none;
+  }
+}
+
 .nav { display: flex; align-items: center; gap: 4px; margin-left: var(--s4); flex: 1 1 auto; }
 .nav > a { padding: 10px 11px; border-radius: var(--r-pill); font-size: 14px; font-weight: 500; color: var(--text-mute); transition: color var(--d-1) var(--ease), background var(--d-1) var(--ease); }
 .nav > a:hover { color: var(--text); background: rgba(255, 255, 255, .045); }

@@ -50,7 +50,12 @@
     try { wanted = validPlan(new URLSearchParams(location.search).get("plan")); } catch (e) { /* old browser */ }
     if (wanted) {
       var radio = pick.querySelector('input[value="' + wanted + '"]');
-      if (radio) radio.checked = true;
+      if (radio) {
+        radio.checked = true;
+        /* HM_PRO_SIGNUP_V1: the Pro option stays hidden unless the visitor came for Pro */
+        var opt = radio.closest ? radio.closest("label[hidden]") : null;
+        if (opt) opt.hidden = false;
+      }
     }
     pick.addEventListener("change", syncLinks);
   }

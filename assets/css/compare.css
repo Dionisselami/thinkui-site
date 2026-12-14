@@ -131,3 +131,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ba__clip, .ba__bar { transition: none; }
 }
+
+/* GB47: second row of before/after pairs, two columns so the wider app and site screens stay legible. */
+.ba-grid.ba-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s4); }
+@media (max-width: 900px) {
+  .ba-grid.ba-grid--2 { grid-template-columns: 1fr; }
+}

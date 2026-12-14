@@ -35,7 +35,7 @@
 <meta name="twitter:image" content="https://thinkui.xyz/assets/img/og.png?v=cloud">
 
 <link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=ee3c14c9b2">
+<link rel="stylesheet" href="assets/css/site.css?v=48c72fb19e">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,6 +59,7 @@
       <a href="/examples">Examples</a>
       <a href="/docs">Docs</a>
       <a href="/pricing">Pricing</a>
+      <a href="/motion">Motion</a>
       <a href="/#how">How it works</a>
       <!-- Inside the nav on purpose: on a phone the sheet IS the nav, so the actions have
            to travel with it. As a header sibling they wrapped inside a 64px bar and pushed
@@ -94,7 +95,7 @@
           <span class="mono">Bearer &lt;YOUR_KEY&gt;</span>.</p>
       </div>
 
-      <p class="small"><a href="/signup?plan=starter">start a 3-day trial</a> from $7.99/mo. Or <a href="/signup?plan=free">12 free calls, no card</a>.</p>
+      <p class="small"><a href="/signup?plan=starter">start a 3-day trial</a> from <span data-lp-net>$7.99</span>/mo. Or <a href="/signup?plan=free">12 free calls, no card</a>.</p>
 
       <div class="head" style="margin-top:46px">
         <span class="eyebrow">Step 2</span>
@@ -152,6 +153,35 @@
       </div>
       <p class="code__hint">Replace &lt;YOUR_KEY&gt; with the key from your account page. The server rejects the literal text.</p>
 
+      <div class="code" style="margin-top:22px">
+        <div class="code__bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="name">OpenCode · opencode.jsonc</span>
+          <button class="code__copy" type="button" data-copy aria-label="Copy configuration">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+<pre><span class="c"># OpenCode signs in with OAuth, so it needs no key at all:</span>
+opencode mcp add thinkui --url https://thinkui.xyz/mcp
+<span class="c"># then run /mcps inside OpenCode and pick ThinkUI to sign in</span>
+
+<span class="c"># or an API-key header instead of OAuth — note {env:NAME}, no dollar sign:</span>
+{
+  <span class="k">"mcp"</span>: { <span class="k">"servers"</span>: { <span class="k">"thinkui"</span>: {
+    <span class="k">"type"</span>: <span class="s">"remote"</span>,
+    <span class="k">"url"</span>: <span class="s">"https://thinkui.xyz/mcp"</span>,
+    <span class="k">"oauth"</span>: false,
+    <span class="k">"headers"</span>: { <span class="k">"Authorization"</span>: <span class="s">"Bearer {env:THINKUI_KEY}"</span> }
+  } } }
+}</pre>
+        <div class="code__note"><b>Environment variables are each client's own syntax.</b> OpenCode expands
+          <span class="mono">{env:NAME}</span>; Claude Code and VS Code expand <span class="mono">${VAR}</span>;
+          a <span class="mono">claude mcp add</span> run from a shell has the shell expand it. A variable written in
+          another client's syntax arrives as literal text and the call is refused &mdash; when that happens the reply
+          names the problem. Pasting the key itself always works.</div>
+      </div>
+
       
     </div>
   </section>
@@ -194,7 +224,7 @@
       </div>
       <div class="cmp__wrap">
         <table class="cmp">
-          <caption>ThinkUI tools. Each returns results that name the project or component they came from.</caption>
+          <caption>ThinkUI tools. Each returns results that name the project or component they came from. A sixth, <span class="mono">corpus_stats</span>, reports what the server holds so your agent can check coverage before it says something is missing.</caption>
           <thead>
             <tr><th scope="col">Tool</th><th scope="col">Answers</th><th scope="col">Returns</th></tr>
           </thead>
@@ -202,6 +232,9 @@
             <tr><th scope="row" class="mono">find_ui_references</th>
                 <td>How a screen, a flow or a pattern is actually designed</td>
                 <td>Screens and flows with the app they came from, plus the components they use</td></tr>
+            <tr><th scope="row" class="mono">get_ui_flow</th>
+                <td>How a journey proceeds, step by step</td>
+                <td>One recorded flow as an ordered list of screens, with the app it came from</td></tr>
             <tr><th scope="row" class="mono">find_ui_elements</th>
                 <td>What a component should look like</td>
                 <td>The component's own markup and stylesheet, ready to paste</td></tr>
@@ -211,9 +244,6 @@
             <tr><th scope="row" class="mono">find_ui_materials</th>
                 <td>Which typeface, icon set or design system to use</td>
                 <td>Candidates with their maintenance state and where they come from</td></tr>
-            <tr><th scope="row" class="mono">corpus_stats</th>
-                <td>What the server holds</td>
-                <td>Counts by category, so a refusal is never a mystery</td></tr>
           </tbody>
         </table>
       </div>
@@ -356,6 +386,7 @@
         <h4>Start here</h4>
         <ul>
           <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/motion">Motion</a></li>
           <li><a href="/docs">Docs</a></li>
           <li><a href="/examples">Examples</a></li>
           <li><a href="/#how">How it works</a></li>
@@ -399,8 +430,9 @@
 <script src="assets/js/app.js?v=b75dc65741" defer></script>
 <script src="assets/js/analytics.js?v=9be7b9b257" defer></script>
 <script src="assets/js/ab-pricing.js?v=b7650e58cd" defer></script>
-<script src="assets/js/buy-inline.js?v=3478500c66" defer></script>
+<script src="assets/js/buy-inline.js?v=115105964f" defer></script>
 <script src="assets/js/session.js?v=0fc183fa6f" defer></script>
 <script src="assets/js/sale.js?v=9737def82f" defer></script>
+<script src="assets/js/local-price.js?v=fa78eafcfc" defer></script>
 </body>
 </html>

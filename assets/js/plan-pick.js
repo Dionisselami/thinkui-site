@@ -7,14 +7,23 @@
 
   var LABELS = {
     starter: 'Start 3-day free trial',
-    pro: 'Start 3-day free trial',
+    pro: 'Get Pro, $15.99/mo',
     lifetime: 'Get Lifetime, $152 once'
   };
+
+  var monthlyTerms = form.querySelector('[data-plan-terms]');
+  var proTerms = form.querySelector('[data-pro-terms]');
 
   function setPlan(plan) {
     if (!LABELS[plan]) return;
     cta.setAttribute('href', '/signup?plan=' + plan);
     cta.textContent = LABELS[plan];
+    if (window.tuLocalPrice) window.tuLocalPrice();
+    // Pro is billed at checkout: show its own terms line instead of Monthly's.
+    if (monthlyTerms && proTerms) {
+      monthlyTerms.hidden = plan === 'pro';
+      proTerms.hidden = plan !== 'pro';
+    }
   }
 
   function currentPlan() {

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{var m=document.cookie.match(/(?:^|; )tu_exp_pricing=([^;]*)/);var a=m&&decodeURIComponent(m[1]);if(a==="A"||a==="B")document.documentElement.setAttribute("data-ab-pricing",a);}catch(e){}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/img/app-icons/favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/app-icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/app-icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/img/app-icons/favicon-96.png">
+<link rel="icon" type="image/png" sizes="144x144" href="assets/img/app-icons/favicon-144.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/app-icons/favicon-192.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/app-icons/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/img/app-icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="apple-mobile-web-app-title" content="ThinkUI">
+<title>ThinkUI — UI references for your coding agent, over MCP</title>
+<meta name="description" content="ThinkUI is an MCP server that gives your coding agent real interface references: screens, flows, ready-made components, fonts and animated icons.">
+<link rel="canonical" href="https://thinkui.xyz/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="ThinkUI">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkUI">
+<meta property="og:title" content="ThinkUI — UI references for your coding agent, over MCP">
+<meta property="og:description" content="Real screens, flows, components, fonts and icons for your agent to build with. Every result traceable to its source.">
+<meta property="og:url" content="https://thinkui.xyz/">
+<meta property="og:image" content="https://thinkui.xyz/assets/img/og.png?v=cloud">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ThinkUI — UI references for your coding agent">
+<meta name="twitter:description" content="An MCP server that answers design questions with evidence: the screen, the flow, the component, the source.">
+<meta name="twitter:image" content="https://thinkui.xyz/assets/img/og.png?v=cloud">
+
+<link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=48c72fb19e">
+<link rel="stylesheet" href="assets/css/hero-fog.css?v=2c5d28ad94">
+<link rel="stylesheet" href="assets/css/liquid-glass.css?v=2bd3c50c45">
+<link rel="stylesheet" href="assets/css/compare.css?v=fdf13b406c">
+<link rel="stylesheet" href="assets/css/funnel.css?v=fa2a899fa0">
+<link rel="stylesheet" href="assets/css/capabilities.css?v=d2c9fbc0ac">
+<link rel="stylesheet" href="assets/css/offer30.css?v=7cbcaf6eae">
+<meta name="tu-p30" content="popup30">
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkui.xyz/#org",
+      "name": "ThinkUI",
+      "url": "https://thinkui.xyz/",
+      "description": "An MCP server that provides interface references to coding agents.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://thinkui.xyz/assets/img/app-icons/favicon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://thinkui.xyz/assets/img/app-icons/favicon-512.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkui.xyz/#site",
+      "url": "https://thinkui.xyz/",
+      "name": "ThinkUI",
+      "publisher": {
+        "@id": "https://thinkui.xyz/#org"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://thinkui.xyz/#app",
+      "name": "ThinkUI MCP server",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Windows, Linux",
+      "description": "An MCP server that returns real interface references, screens, flows, UI components, fonts and animated icons, for coding agents to design and build with.",
+      "url": "https://thinkui.xyz/",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "12 tool calls in total, no card",
+          "url": "https://thinkui.xyz/signup?plan=free"
+        },
+        {
+          "@type": "Offer",
+          "name": "Monthly",
+          "price": "7.99",
+          "priceCurrency": "USD",
+          "description": "$7.99 a month. Unlimited tool calls. Components and icons are MIT; each screenshot keeps its own licence and many are study-only."
+        },
+        {
+          "@type": "Offer",
+          "name": "Lifetime",
+          "price": "152",
+          "priceCurrency": "USD",
+          "description": "One payment. Access for as long as ThinkUI runs; no renewal."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is MCP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Model Context Protocol is the standard way an AI coding agent connects to an outside tool. You add a server to your agent's config once, and its tools become available in every conversation you have in that client."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which clients does it work with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any client that speaks MCP: Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Zed, and agent frameworks with an MCP client. The config block is the same everywhere."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does anything about my project get sent anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Your agent sends ThinkUI a design question and gets an answer from ThinkUI's own reference library. Your code, files and repository are never sent, and the server cannot reach them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when it does not know something?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "find_ui_elements returns no component and lists the categories that do exist. find_ui_references returns its nearest match and shows why it matched, so a weak hit is visible as a weak hit instead of passing for an answer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use what it returns in commercial work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Components, icons and materials are MIT and yours to ship. Screenshots are mixed: 428 of 1,565 are permissively licensed and the rest are study-only, marked do not ship in the result that returns them. Every result names its source and its licence, so you can tell which is which before you use it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I cancel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From the billing portal in your account. Cancelling stops the next charge and your key keeps working until the end of the period you paid for. Partial periods are not refunded; if the server returns nothing useful in your first week, write to us and we refund that month."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body class="glass-home">
+<a class="skip" href="#main">Skip to content</a>
+<div class="cursor-glow" id="cursor-glow" aria-hidden="true"><span></span></div>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="brand" href="/"><svg class="brand__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96.31 26.0" width="96.31" height="26.0" role="img" aria-label="ThinkUI"><title>ThinkUI</title><g transform="translate(-3.600 -6.256) scale(0.55814)"><circle cx="24.30" cy="28" r="12.0" fill="#f0dcc8"/><circle cx="39.70" cy="25" r="9.0" fill="#f0dcc8"/><circle cx="47.40" cy="33" r="7.0" fill="#f0dcc8"/><circle cx="38.60" cy="40" r="9.0" fill="#f0dcc8"/><circle cx="24.30" cy="40" r="9.5" fill="#f0dcc8"/><circle cx="33.10" cy="33" r="10.5" fill="#f0dcc8"/><circle cx="9.45" cy="53.0" r="3.0" fill="#f0dcc8"/></g><g transform="translate(40.0 19.0938) scale(0.016785)"><path fill="#faf9f7" d="M211.8086954727769 0.0V-660.0H338.81083170324564V0.0ZM19.23781331628561 -552.4268827885389V-660.0H531.9055335558951V-552.4268827885389ZM594.9040309377015 0.0V-310.4764055609703L594.7611767016351 -705.9766075499356H722.1680050827563V-548.643482029438Q722.1680050827563 -528.072092693299 720.5846535842866 -503.8219989594072Q719.0013020858169 -479.57190522551537 715.7512635756284 -453.7384411022067Q712.5012250654399 -427.90497697889805 708.9178735669702 -401.8453623447567Q705.3345220685005 -375.7857477106154 701.2868826761842 -351.261990506202H719.5250345878303Q732.5725940540433 -411.5715317539871 754.858254570514 -452.66683451645076Q777.1439150869846 -493.76213727891445 812.584400722757 -514.881251744926Q848.0248863585293 -536.0003662109375 899.2155209481716 -536.0003662109375Q988.858471095562 -536.0003662109375 1033.0370788536966 -473.03601292334497Q1077.2156866118312 -410.07165963575244 1077.2156866118312 -282.3808782733977V0.0H950.2849774993956V-266.5472266897559Q950.2849774993956 -349.80858939513564 925.868528816849 -389.0226912740618Q901.4520801343024 -428.23679315298796 852.0476655513048 -428.23679315298796Q810.5480041541159 -428.23679315298796 782.3934827577323 -402.52265058271587Q754.2389613613486 -376.8085080124438 738.9534272737801 -331.7253309022635Q723.6678931862116 -286.64215379208326 721.0490344837308 -226.9755699597299V0.0ZM1180.1659168079495 0.0V-522.5241379514337H1306.3109203539789V0.0ZM1243.3574611134827 -598.7375895157456Q1204.8026305550416 -598.7375895157456 1184.6628959719876 -614.9010055632772Q1164.5231613889337 -631.0644216108087 1164.5231613889337 -662.1952872584786Q1164.5231613889337 -693.5981625848267 1184.757823819347 -709.847192980759Q1204.9924862497605 -726.0962233766913 1243.2645764331478 -726.0962233766913Q1282.3686685770435 -726.0962233766913 1302.5778446543804 -709.7984037846327Q1322.7870207317173 -693.500584192574 1322.7870207317173 -662.1734107714911Q1322.7870207317173 -631.3695702401823 1302.515935204147 -615.053579877964Q1282.2448496765767 -598.7375895157456 1243.3574611134827 -598.7375895157456ZM1415.9040309377015 0.0V-309.9760102927685L1415.7611767016351 -522.5241379514337H1522.500778928399L1518.3106195405126 -349.16675386577845H1534.8344450481236Q1546.8581557534635 -412.4525262787938 1570.1200299970806 -453.8454539012164Q1593.3819042406976 -495.23838152363896 1630.3104974664748 -515.6193738672882Q1667.239090692252 -536.0003662109375 1718.024921234697 -536.0003662109375Q1806.8583969809115 -536.0003662109375 1852.5370417963713 -473.5122499037534Q1898.2156866118312 -411.0241335965693 1898.2156866118312 -280.9047822654247V0.0H1771.2849774993956V-268.1187192052603Q1771.2849774993956 -350.73730033263564 1746.8208843376487 -389.3680042102933Q1722.356791175902 -427.99870808795094 1673.4047502800822 -427.99870808795094Q1631.5241713784635 -427.99870808795094 1602.5720905158669 -401.4275207519531Q1573.6200096532702 -374.8563334159553 1558.3582938089967 -328.7613525427878Q1543.096577964723 -282.6663716696203 1542.0490344837308 -223.02356394007802V0.0ZM2000.9040309377015 0.0V-706.5004272460938H2125.167992003262V-312.9293023981154Q2160.3105861134827 -332.78642927110195 2191.357862200588 -358.0958455428481Q2222.4051382876933 -383.40526181459427 2248.107184998691 -411.54800052009523Q2273.809231709689 -439.6907392255962 2292.868523729965 -468.1430736742914Q2311.9278157502413 -496.59540812298656 2323.165881924331 -522.6669921875H2468.144465852529Q2453.239904489368 -484.61931355670094 2428.109157010913 -446.86929103173316Q2402.9784095324576 -409.11926850676537 2369.0142437089235 -376.60735720582306Q2335.0500778853893 -344.09544590488076 2292.669025234878 -320.2859061099589Q2250.287972584367 -296.476366315037 2201.287554062903 -286.3096531443298V-272.8095703125Q2262.9785911887884 -281.5241146981716 2304.85972231254 -267.90520222857594Q2346.740853436291 -254.28628975898027 2374.5740908570588 -225.8458956759423Q2402.4073282778263 -197.40550159290433 2420.9427344836295 -159.79840741865337Q2439.4781406894326 -122.19131324440241 2454.2158290296793 -82.2628551647067L2480.001268658787 0.0H2341.7609470896423L2326.142258413136 -54.929042272269726Q2310.1190025620162 -102.7621227428317 2291.0480775292963 -139.4761635903269Q2271.9771524965763 -176.1902044378221 2242.084684090689 -197.16624378040433Q2212.1922156848013 -218.14228312298656 2162.7161821611226 -218.21371024101973L2125.167992003262 -218.2851373590529V0.0ZM2823.3807750865817 13.547655377537012Q2765.856756299734 13.547655377537012 2720.1066407691687 1.4761912021785975Q2674.3565252386034 -10.595272973179817 2640.2612399142236 -33.76199050247669Q2606.1659545898438 -56.92870803177357 2583.6183151975274 -89.89304896816611Q2561.070675805211 -122.85738990455866 2549.7135431207716 -164.7621845062822Q2538.356410436332 -206.66697910800576 2538.356410436332 -256.40508015826344V-660.0H2665.358546666801V-261.3813374824822Q2665.358546666801 -207.47691417485476 2682.929800853133 -171.42960103042424Q2700.5010550394654 -135.38228788599372 2735.464984714985 -117.56106857955456Q2770.4289143905044 -99.7398492731154 2822.8569553904235 -99.7398492731154Q2876.618309378624 -99.7398492731154 2911.415582560003 -117.4658392034471Q2946.2128557413816 -135.1918291337788 2963.6174534335732 -171.29865155555308Q2981.022051125765 -207.40547397732735 2981.022051125765 -261.3813374824822V-660.0H3107.4289405420423V-256.40508015826344Q3107.4289405420423 -127.71446155384183 3035.5717213917524 -57.08340308815241Q2963.7145022414625 13.547655377537012 2823.3807750865817 13.547655377537012ZM3226.4040018729866 0.0V-660.0H3354.9299577996135V0.0Z"/></g></svg></a>
+    <nav class="nav" aria-label="Main" id="site-nav">
+      <a href="/examples">Examples</a>
+      <a href="/docs">Docs</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/motion">Motion</a>
+      <a href="/#how">How it works</a>
+      <!-- Inside the nav on purpose: on a phone the sheet IS the nav, so the actions have
+           to travel with it. As a header sibling they wrapped inside a 64px bar and pushed
+           "Sign in" off the top edge at 320px. -->
+      <div class="nav__cta">
+        <a class="btn btn--text" href="/login">Sign in</a>
+        <a class="btn btn--primary" href="/signup?plan=starter">Start free trial</a>
+      </div>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================ hero -->
+  <section class="hero hero--fog">
+    <div class="hero__fog" aria-hidden="true">
+      <div class="hero__fog-stage"></div>
+    </div>
+    <div class="wrap">
+      <div class="hero__inner">
+        <h1 class="display">Your agent’s UI stops looking vibecoded.</h1>
+        <p class="lede">
+          ThinkUI gives Claude Code, Cursor and any MCP client real screens from live products
+          to build from, with the source attached. Same prompt, a design that doesn’t look generic.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="/signup?plan=starter">
+            Start 3-day free trial
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="/signup?plan=free">Try free, no card</a>
+          <a class="hero__see-pricing" href="#pricing">See pricing</a>
+        </div>
+        <p class="hero__micro">3-day free trial, cancel before day 3 and pay nothing. Or 12 free calls, no card.</p>
+      </div>
+      <div class="ba-slot">
+        <figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a SaaS analytics dashboard for a subscription business.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/dashboard-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/dashboard-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/dashboard-after-800.avif 800w, assets/img/compare/dashboard-after-1600.avif 1600w" sizes="(min-width: 1320px) 1240px, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/dashboard-after-800.webp 800w, assets/img/compare/dashboard-after-1600.webp 1600w" sizes="(min-width: 1320px) 1240px, 92vw">
+      <img src="assets/img/compare/dashboard-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same analytics dashboard. Prompt: Build a SaaS analytics dashboard for a subscription business." loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/dashboard-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/dashboard-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/dashboard-before-800.avif 800w, assets/img/compare/dashboard-before-1600.avif 1600w" sizes="(min-width: 1320px) 1240px, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/dashboard-before-800.webp 800w, assets/img/compare/dashboard-before-1600.webp 1600w" sizes="(min-width: 1320px) 1240px, 92vw">
+      <img src="assets/img/compare/dashboard-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: analytics dashboard. Prompt: Build a SaaS analytics dashboard for a subscription business." loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare analytics dashboard: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Same prompt. Same agent. With ThinkUI.</b> Left is what the agent builds from guesswork. Right is built from real references.</figcaption>
+    </figure>
+      </div>
+    </div>
+    <button class="hero__fog-toggle" type="button" aria-label="Pause background animation" aria-pressed="false" hidden>
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path class="hero__fog-pause" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
+        <path class="hero__fog-play" d="M5 2.8 13 8l-8 5.2z"/>
+      </svg>
+    </button>
+  </section>
+
+  <section class="works-with" aria-label="Works with">
+    <div class="wrap">
+      <p class="works-with__label">Works with</p>
+      <ul class="works-with__list">
+        <li class="chip" data-reveal style="--rd:0ms;--i:0"><span class="chip__mark" aria-hidden="true"><svg class="mark--claude" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z"/></svg></span>Claude Code</li>
+        <li class="chip" data-reveal style="--rd:60ms;--i:1"><span class="chip__mark" aria-hidden="true"><svg class="mark--cursor" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg></span>Cursor</li>
+        <li class="chip" data-reveal style="--rd:120ms;--i:2"><span class="chip__mark" aria-hidden="true"><svg class="mark--desktop" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span>Claude Desktop</li>
+        <li class="chip" data-reveal style="--rd:180ms;--i:3"><span class="chip__mark" aria-hidden="true"><svg class="mark--code" viewBox="0 0 100 100" fill="currentColor" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M70.9119 99.3171C72.4869 99.9307 74.2828 99.8914 75.8725 99.1264L96.4608 89.2197C98.6242 88.1787 100 85.9892 100 83.5872V16.4133C100 14.0113 98.6243 11.8218 96.4609 10.7808L75.8725 0.873756C73.7862 -0.130129 71.3446 0.11576 69.5135 1.44695C69.252 1.63711 69.0028 1.84943 68.769 2.08341L29.3551 38.0415L12.1872 25.0096C10.589 23.7965 8.35363 23.8959 6.86933 25.2461L1.36303 30.2549C-0.452552 31.9064 -0.454633 34.7627 1.35853 36.417L16.2471 50.0001L1.35853 63.5832C-0.454633 65.2374 -0.452552 68.0938 1.36303 69.7453L6.86933 74.7541C8.35363 76.1043 10.589 76.2037 12.1872 74.9905L29.3551 61.9587L68.769 97.9167C69.3925 98.5406 70.1246 99.0104 70.9119 99.3171ZM75.0152 27.2989L45.1091 50.0001L75.0152 72.7012V27.2989Z"/></svg></span>VS Code</li>
+        <li class="chip" data-reveal style="--rd:240ms;--i:4"><span class="chip__mark" aria-hidden="true"><svg class="mark--wind" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M23.55 5.067c-1.2038-.002-2.1806.973-2.1806 2.1765v4.8676c0 .972-.8035 1.7594-1.7597 1.7594-.568 0-1.1352-.286-1.4718-.7659l-4.9713-7.1003c-.4125-.5896-1.0837-.941-1.8103-.941-1.1334 0-2.1533.9635-2.1533 2.153v4.8957c0 .972-.7969 1.7594-1.7596 1.7594-.57 0-1.1363-.286-1.4728-.7658L.4076 5.1598C.2822 4.9798 0 5.0688 0 5.2882v4.2452c0 .2147.0656.4228.1884.599l5.4748 7.8183c.3234.462.8006.8052 1.3509.9298 1.3771.313 2.6446-.747 2.6446-2.0977v-4.893c0-.972.7875-1.7593 1.7596-1.7593h.003a1.798 1.798 0 0 1 1.4718.7658l4.9723 7.0994c.4135.5905 1.05.941 1.8093.941 1.1587 0 2.1515-.9645 2.1515-2.153v-4.8948c0-.972.7875-1.7594 1.7596-1.7594h.194a.22.22 0 0 0 .2204-.2202v-4.622a.22.22 0 0 0-.2203-.2203Z"/></svg></span>Windsurf</li>
+        <li class="chip" data-reveal style="--rd:300ms;--i:5"><span class="chip__mark" aria-hidden="true"><svg class="mark--zed" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M2.25 1.5a.75.75 0 0 0-.75.75v16.5H0V2.25A2.25 2.25 0 0 1 2.25 0h20.095c1.002 0 1.504 1.212.795 1.92L10.764 14.298h3.486V12.75h1.5v1.922a1.125 1.125 0 0 1-1.125 1.125H9.264l-2.578 2.578h11.689V9h1.5v9.375a1.5 1.5 0 0 1-1.5 1.5H5.185L2.562 22.5H21.75a.75.75 0 0 0 .75-.75V5.25H24v16.5A2.25 2.25 0 0 1 21.75 24H1.655C.653 24 .151 22.788.86 22.08L13.19 9.75H9.75v1.5h-1.5V9.375A1.125 1.125 0 0 1 9.375 8.25h5.314l2.625-2.625H5.625V15h-1.5V5.625a1.5 1.5 0 0 1 1.5-1.5h13.19L21.438 1.5z"/></svg></span>Zed</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========================================================== proof -->
+  <section class="section--tight stat-stack">
+    <div class="wrap">
+      <div class="proof" data-reveal>
+        <div><b class="mono" data-count="1565">1,565</b><span>real screenshots</span></div>
+        <div><b class="mono" data-count="277">277</b><span>products covered</span></div>
+        <div><b class="mono" data-count="3802">3,802</b><span>ready-made components</span></div>
+        <div><b class="mono" data-count="1698">1,698</b><span>animated icons</span></div>
+        <div><b class="mono" data-count="1114">1,114</b><span>written design references</span></div>
+        <div><b class="mono" data-count="119">119</b><span>fonts, icon sets and systems</span></div>
+      </div>
+      <p class="small" style="margin-top:18px;--rd:80ms" data-reveal>
+        Measured from the library this server serves, not projections. Ask the server for
+        <span class="mono">corpus_stats</span> and it reports the same numbers.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================= pricing -->
+  <section class="section--soft price-block" id="pricing">
+    <div class="wrap">
+      <div class="price-block__inner">
+        <p class="price-block__price" data-lp-anchor="after"><b data-lp-net>$7.99</b><span>/month</span><s data-lp-was>was $9.99</s></p>
+        <p class="price-block__note">Monthly. Unlimited tool calls, all five tools, cancel any time.</p>
+        <div class="price-block__actions">
+          <a class="btn btn--primary btn--lg" href="/signup?plan=starter">Start 3-day free trial</a>
+          <a class="btn btn--ghost btn--lg" href="/signup?plan=free">Try free, no card</a>
+        </div>
+        <p class="price-block__links">
+          <a href="/signup?plan=lifetime">Lifetime: $152 once</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="/pricing">See all plans</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== outputs -->
+  <section class="section--soft capabilities" id="capabilities" aria-labelledby="capabilities-title">
+    <div class="wrap capabilities__layout">
+      <div class="capabilities__intro">
+        <h2 id="capabilities-title">What your agent gets</h2>
+        <p>Ask how a paywall explains its free trial. ThinkUI shows your agent how real products do it.</p>
+        <a class="link-arrow" href="/examples">
+          See example responses
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+      </div>
+
+      <div>
+        <dl class="capabilities__list">
+          <div class="capabilities__row">
+            <dt>
+              <span class="capabilities__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <rect x="2.6" y="3.6" width="10.2" height="16.8" rx="2.4" opacity=".5"/>
+                <path class="cap-icon__scan" d="M5.4 11.6h4.6"/>
+                <rect x="15.2" y="6.6" width="6.2" height="8.4" rx="1.8"/>
+                <path class="cap-icon__flow" d="M12.9 11.6h2.2" stroke-dasharray="1.1 1.6"/>
+              </svg></span>
+              Screens and flows
+            </dt>
+            <dd>Real interface examples, recorded flows and the projects they came from.</dd>
+          </div>
+          <div class="capabilities__row">
+            <dt>
+              <span class="capabilities__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path class="cap-icon__frame" d="M8.8 3.4H5.2A1.8 1.8 0 0 0 3.4 5.2v3.6M15.2 3.4h3.6a1.8 1.8 0 0 1 1.8 1.8v3.6M8.8 20.6H5.2a1.8 1.8 0 0 1-1.8-1.8v-3.6M15.2 20.6h3.6a1.8 1.8 0 0 0 1.8-1.8v-3.6"/>
+                <path class="cap-icon__bar" pathLength="1" d="M7.4 8.6h9.2"/>
+                <path class="cap-icon__bar" pathLength="1" style="--d:.3s" d="M7.4 12h5.4"/>
+                <path class="cap-icon__bar" pathLength="1" style="--d:.6s" d="M7.4 15.4h7.6"/>
+              </svg></span>
+              HTML &amp; CSS components
+            </dt>
+            <dd>Markup and styles for buttons, inputs and loaders, with licence details.</dd>
+          </div>
+          <div class="capabilities__row">
+            <dt>
+              <span class="capabilities__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path class="cap-icon__spark" d="M10.6 3.6c.66 4.3 2.14 5.78 6.44 6.44-4.3.66-5.78 2.14-6.44 6.44-.66-4.3-2.14-5.78-6.44-6.44 4.3-.66 5.78-2.14 6.44-6.44Z"/>
+                <g class="cap-icon__orbit"><circle cx="10.6" cy="5.6" r="1.1" opacity=".7"/></g>
+                <path d="M18.6 14.4v4M16.6 16.4h4" opacity=".5"/>
+              </svg></span>
+              Animated SVG icons
+            </dt>
+            <dd>Paste the SVG as-is. No JavaScript runtime or icon font needed.</dd>
+          </div>
+          <div class="capabilities__row">
+            <dt>
+              <span class="capabilities__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path class="cap-icon__type" pathLength="1" d="M3.2 7.2h6.4"/>
+                <path class="cap-icon__type" pathLength="1" style="--d:.12s" d="M3.2 12h4.8"/>
+                <path class="cap-icon__type" pathLength="1" style="--d:.24s" d="M3.2 16.8h5.8"/>
+                <path class="cap-icon__glyph" pathLength="1" style="--d:.36s" d="M13.6 19.8 17 7.6l3.4 12.2"/>
+                <path class="cap-icon__glyph" pathLength="1" style="--d:.5s" d="M14.7 15.6h4.6"/>
+              </svg></span>
+              Fonts, icons &amp; systems
+            </dt>
+            <dd>Typefaces, icon sets and design systems, with source and maintenance details.</dd>
+          </div>
+        </dl>
+        <p class="capabilities__note">Reference results explain why they matched. Component searches say when nothing fits.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================== how -->
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <h2>Three steps, once.</h2>
+      </div>
+
+      <div class="steps" data-reveal>
+        <div class="step">
+          <h3>Connect it</h3>
+          <p>Paste one block into your agent's MCP config. No keys to rotate daily, no build step, nothing installed into
+            your project.</p>
+        </div>
+        <div class="step">
+          <h3>Ask in plain language</h3>
+          <p>“Design the onboarding screen for a budgeting app.” The agent reaches for references instead of inventing
+            them.</p>
+        </div>
+        <div class="step">
+          <h3>Build from something real</h3>
+          <p>You get screens to follow, components to paste and assets to ship, with a trail back to where each came
+            from.</p>
+        </div>
+      </div>
+
+      <div class="config">
+        <div class="config__copy">
+          <h3>One block of config.</h3>
+          <p>ThinkUI runs as a hosted MCP server: your agent connects to one URL and sends your key in the
+            request header. Add it to Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Zed or any framework
+            with an MCP client. Nothing to install, nothing to keep running.</p>
+          <p class="config__aside">Then ask your agent something you would normally answer by opening ten apps.</p>
+          <a class="link-arrow" href="/docs">
+            Full quickstart
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
+        </div>
+
+        <div class="code config__code">
+          <div class="code__bar">
+            <span class="name">mcp.json</span>
+            <button class="code__copy" type="button" data-copy aria-label="Copy configuration">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+<pre>{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"thinkui"</span>: {
+      <span class="k">"url"</span>: <span class="s">"https://thinkui.xyz/mcp"</span>,
+      <span class="k">"headers"</span>: { <span class="k">"Authorization"</span>: <span class="s">"Bearer &lt;YOUR_KEY&gt;"</span> }
+    }
+  }
+}</pre>
+          <p class="code__foot">Replace &lt;YOUR_KEY&gt; with the key from your account page. The server rejects the literal text.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section id="pairs">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <h2>Same prompt, different result.</h2>
+        <p class="lede">Every pair is the same app and the same words. The only change is whether the agent had real references.</p>
+      </div>
+      <div class="ba-grid">
+        <figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a landing page hero for an invoicing app for freelancers.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/landing-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/landing-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/landing-after-800.avif 800w, assets/img/compare/landing-after-1600.avif 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/landing-after-800.webp 800w, assets/img/compare/landing-after-1600.webp 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <img src="assets/img/compare/landing-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same landing page. Prompt: Build a landing page hero for an invoicing app for freelancers." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/landing-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/landing-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/landing-before-800.avif 800w, assets/img/compare/landing-before-1600.avif 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/landing-before-800.webp 800w, assets/img/compare/landing-before-1600.webp 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <img src="assets/img/compare/landing-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: landing page. Prompt: Build a landing page hero for an invoicing app for freelancers." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare landing page: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Landing page</b></figcaption>
+    </figure>
+<figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build an account settings page for an invoicing app.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/settings-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/settings-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/settings-after-800.avif 800w, assets/img/compare/settings-after-1600.avif 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/settings-after-800.webp 800w, assets/img/compare/settings-after-1600.webp 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <img src="assets/img/compare/settings-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same settings page. Prompt: Build an account settings page for an invoicing app." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/settings-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/settings-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/settings-before-800.avif 800w, assets/img/compare/settings-before-1600.avif 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/settings-before-800.webp 800w, assets/img/compare/settings-before-1600.webp 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <img src="assets/img/compare/settings-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: settings page. Prompt: Build an account settings page for an invoicing app." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare settings page: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Settings page</b></figcaption>
+    </figure>
+<figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a pricing page with three plans for an invoicing app.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/pricing-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/pricing-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/pricing-after-800.avif 800w, assets/img/compare/pricing-after-1600.avif 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/pricing-after-800.webp 800w, assets/img/compare/pricing-after-1600.webp 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <img src="assets/img/compare/pricing-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same pricing page. Prompt: Build a pricing page with three plans for an invoicing app." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/pricing-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/pricing-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/pricing-before-800.avif 800w, assets/img/compare/pricing-before-1600.avif 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/pricing-before-800.webp 800w, assets/img/compare/pricing-before-1600.webp 1600w" sizes="(min-width: 1100px) 400px, (min-width: 640px) 46vw, 92vw">
+      <img src="assets/img/compare/pricing-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: pricing page. Prompt: Build a pricing page with three plans for an invoicing app." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare pricing page: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Pricing page</b></figcaption>
+    </figure>
+      </div>
+      <div class="ba-grid ba-grid--2">
+<figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a chat interface for an AI assistant app.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/chat-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/chat-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/chat-after-800.avif 800w, assets/img/compare/chat-after-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/chat-after-800.webp 800w, assets/img/compare/chat-after-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/chat-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same chat interface. Prompt: Build a chat interface for an AI assistant app." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/chat-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/chat-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/chat-before-800.avif 800w, assets/img/compare/chat-before-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/chat-before-800.webp 800w, assets/img/compare/chat-before-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/chat-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: chat interface. Prompt: Build a chat interface for an AI assistant app." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare chat interface: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Chat interface</b></figcaption>
+    </figure>
+<figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a CRM contacts table for a sales team.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/crm-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/crm-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/crm-after-800.avif 800w, assets/img/compare/crm-after-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/crm-after-800.webp 800w, assets/img/compare/crm-after-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/crm-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same CRM contacts table. Prompt: Build a CRM contacts table for a sales team." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/crm-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/crm-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/crm-before-800.avif 800w, assets/img/compare/crm-before-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/crm-before-800.webp 800w, assets/img/compare/crm-before-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/crm-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: CRM contacts table. Prompt: Build a CRM contacts table for a sales team." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare CRM contacts table: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>CRM contacts table</b></figcaption>
+    </figure>
+<figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a checkout page for an online coffee shop.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/checkout-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/checkout-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/checkout-after-800.avif 800w, assets/img/compare/checkout-after-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/checkout-after-800.webp 800w, assets/img/compare/checkout-after-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/checkout-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same checkout page. Prompt: Build a checkout page for an online coffee shop." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/checkout-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/checkout-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/checkout-before-800.avif 800w, assets/img/compare/checkout-before-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/checkout-before-800.webp 800w, assets/img/compare/checkout-before-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/checkout-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: checkout page. Prompt: Build a checkout page for an online coffee shop." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare checkout page: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Checkout page</b></figcaption>
+    </figure>
+<figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a sign up page for a project management app.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/signup-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/signup-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/signup-after-800.avif 800w, assets/img/compare/signup-after-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/signup-after-800.webp 800w, assets/img/compare/signup-after-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/signup-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same sign up page. Prompt: Build a sign up page for a project management app." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/signup-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/signup-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/signup-before-800.avif 800w, assets/img/compare/signup-before-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/signup-before-800.webp 800w, assets/img/compare/signup-before-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/signup-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: sign up page. Prompt: Build a sign up page for a project management app." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare sign up page: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Sign up page</b></figcaption>
+    </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================== faq -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="head">
+        <h2>The ones people ask before connecting it.</h2>
+      </div>
+      <div class="faq" data-reveal>
+        <details open>
+          <summary>What is MCP?</summary>
+          <div class="answer">
+            <p>The Model Context Protocol is the standard way an AI coding agent connects to an outside tool. You add a
+              server to your agent's config once, and its tools become available in every conversation you have in that
+              client.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Which clients does it work with?</summary>
+          <div class="answer">
+            <p>Any client that speaks MCP: Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Zed, and
+              agent frameworks with an MCP client. The config block is the same everywhere.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Does anything about my project get sent anywhere?</summary>
+          <div class="answer">
+            <p>No. Your agent sends ThinkUI a design question and gets an answer from ThinkUI's own reference
+              library. Your code, files and repository are never sent, and the server cannot reach them.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What happens when it does not know something?</summary>
+          <div class="answer">
+            <p>find_ui_elements returns no component and lists the categories that do exist.
+              find_ui_references returns its nearest match and shows why it matched, so a weak hit is
+              visible as a weak hit instead of passing for an answer.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can I use what it returns in commercial work?</summary>
+          <div class="answer">
+            <p>Components, icons and materials are MIT and yours to ship. Screenshots are mixed:
+              428 of 1,565 are permissively licensed and the rest are study-only, marked
+              <em>do not ship</em> in the result that returns them. Every result names its source and
+              its licence, so you can tell which is which before you use it.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How do I cancel?</summary>
+          <div class="answer">
+            <p>From the billing portal in your account. Cancelling stops the next charge and your
+              key keeps working until the end of the period you paid for. Partial periods are not
+              refunded; if the server returns nothing useful in your first week, write to us and we
+              refund that month.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= closing -->
+  <section class="canvas closing">
+    <div class="wrap" data-reveal>
+      <h2 class="display">Stop describing interfaces to your agent. Show it some.</h2>
+      <p class="lede">Connect ThinkUI and give it something real to work from.</p>
+      <div class="closing__actions">
+        <a class="btn btn--light btn--lg" href="/signup?plan=starter">Start 3-day free trial</a>
+        <a class="btn btn--ghost btn--lg" href="/signup?plan=free">Try free, no card</a>
+      </div>
+      <p class="small" style="color:var(--on-ink-mute); margin-top:22px">
+        3-day free trial, cancel before day 3 and pay nothing. Or 12 free calls, no card.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="/"><svg class="brand__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96.31 26.0" width="96.31" height="26.0" role="img" aria-label="ThinkUI"><title>ThinkUI</title><g transform="translate(-3.600 -6.256) scale(0.55814)"><circle cx="24.30" cy="28" r="12.0" fill="#f0dcc8"/><circle cx="39.70" cy="25" r="9.0" fill="#f0dcc8"/><circle cx="47.40" cy="33" r="7.0" fill="#f0dcc8"/><circle cx="38.60" cy="40" r="9.0" fill="#f0dcc8"/><circle cx="24.30" cy="40" r="9.5" fill="#f0dcc8"/><circle cx="33.10" cy="33" r="10.5" fill="#f0dcc8"/><circle cx="9.45" cy="53.0" r="3.0" fill="#f0dcc8"/></g><g transform="translate(40.0 19.0938) scale(0.016785)"><path fill="#faf9f7" d="M211.8086954727769 0.0V-660.0H338.81083170324564V0.0ZM19.23781331628561 -552.4268827885389V-660.0H531.9055335558951V-552.4268827885389ZM594.9040309377015 0.0V-310.4764055609703L594.7611767016351 -705.9766075499356H722.1680050827563V-548.643482029438Q722.1680050827563 -528.072092693299 720.5846535842866 -503.8219989594072Q719.0013020858169 -479.57190522551537 715.7512635756284 -453.7384411022067Q712.5012250654399 -427.90497697889805 708.9178735669702 -401.8453623447567Q705.3345220685005 -375.7857477106154 701.2868826761842 -351.261990506202H719.5250345878303Q732.5725940540433 -411.5715317539871 754.858254570514 -452.66683451645076Q777.1439150869846 -493.76213727891445 812.584400722757 -514.881251744926Q848.0248863585293 -536.0003662109375 899.2155209481716 -536.0003662109375Q988.858471095562 -536.0003662109375 1033.0370788536966 -473.03601292334497Q1077.2156866118312 -410.07165963575244 1077.2156866118312 -282.3808782733977V0.0H950.2849774993956V-266.5472266897559Q950.2849774993956 -349.80858939513564 925.868528816849 -389.0226912740618Q901.4520801343024 -428.23679315298796 852.0476655513048 -428.23679315298796Q810.5480041541159 -428.23679315298796 782.3934827577323 -402.52265058271587Q754.2389613613486 -376.8085080124438 738.9534272737801 -331.7253309022635Q723.6678931862116 -286.64215379208326 721.0490344837308 -226.9755699597299V0.0ZM1180.1659168079495 0.0V-522.5241379514337H1306.3109203539789V0.0ZM1243.3574611134827 -598.7375895157456Q1204.8026305550416 -598.7375895157456 1184.6628959719876 -614.9010055632772Q1164.5231613889337 -631.0644216108087 1164.5231613889337 -662.1952872584786Q1164.5231613889337 -693.5981625848267 1184.757823819347 -709.847192980759Q1204.9924862497605 -726.0962233766913 1243.2645764331478 -726.0962233766913Q1282.3686685770435 -726.0962233766913 1302.5778446543804 -709.7984037846327Q1322.7870207317173 -693.500584192574 1322.7870207317173 -662.1734107714911Q1322.7870207317173 -631.3695702401823 1302.515935204147 -615.053579877964Q1282.2448496765767 -598.7375895157456 1243.3574611134827 -598.7375895157456ZM1415.9040309377015 0.0V-309.9760102927685L1415.7611767016351 -522.5241379514337H1522.500778928399L1518.3106195405126 -349.16675386577845H1534.8344450481236Q1546.8581557534635 -412.4525262787938 1570.1200299970806 -453.8454539012164Q1593.3819042406976 -495.23838152363896 1630.3104974664748 -515.6193738672882Q1667.239090692252 -536.0003662109375 1718.024921234697 -536.0003662109375Q1806.8583969809115 -536.0003662109375 1852.5370417963713 -473.5122499037534Q1898.2156866118312 -411.0241335965693 1898.2156866118312 -280.9047822654247V0.0H1771.2849774993956V-268.1187192052603Q1771.2849774993956 -350.73730033263564 1746.8208843376487 -389.3680042102933Q1722.356791175902 -427.99870808795094 1673.4047502800822 -427.99870808795094Q1631.5241713784635 -427.99870808795094 1602.5720905158669 -401.4275207519531Q1573.6200096532702 -374.8563334159553 1558.3582938089967 -328.7613525427878Q1543.096577964723 -282.6663716696203 1542.0490344837308 -223.02356394007802V0.0ZM2000.9040309377015 0.0V-706.5004272460938H2125.167992003262V-312.9293023981154Q2160.3105861134827 -332.78642927110195 2191.357862200588 -358.0958455428481Q2222.4051382876933 -383.40526181459427 2248.107184998691 -411.54800052009523Q2273.809231709689 -439.6907392255962 2292.868523729965 -468.1430736742914Q2311.9278157502413 -496.59540812298656 2323.165881924331 -522.6669921875H2468.144465852529Q2453.239904489368 -484.61931355670094 2428.109157010913 -446.86929103173316Q2402.9784095324576 -409.11926850676537 2369.0142437089235 -376.60735720582306Q2335.0500778853893 -344.09544590488076 2292.669025234878 -320.2859061099589Q2250.287972584367 -296.476366315037 2201.287554062903 -286.3096531443298V-272.8095703125Q2262.9785911887884 -281.5241146981716 2304.85972231254 -267.90520222857594Q2346.740853436291 -254.28628975898027 2374.5740908570588 -225.8458956759423Q2402.4073282778263 -197.40550159290433 2420.9427344836295 -159.79840741865337Q2439.4781406894326 -122.19131324440241 2454.2158290296793 -82.2628551647067L2480.001268658787 0.0H2341.7609470896423L2326.142258413136 -54.929042272269726Q2310.1190025620162 -102.7621227428317 2291.0480775292963 -139.4761635903269Q2271.9771524965763 -176.1902044378221 2242.084684090689 -197.16624378040433Q2212.1922156848013 -218.14228312298656 2162.7161821611226 -218.21371024101973L2125.167992003262 -218.2851373590529V0.0ZM2823.3807750865817 13.547655377537012Q2765.856756299734 13.547655377537012 2720.1066407691687 1.4761912021785975Q2674.3565252386034 -10.595272973179817 2640.2612399142236 -33.76199050247669Q2606.1659545898438 -56.92870803177357 2583.6183151975274 -89.89304896816611Q2561.070675805211 -122.85738990455866 2549.7135431207716 -164.7621845062822Q2538.356410436332 -206.66697910800576 2538.356410436332 -256.40508015826344V-660.0H2665.358546666801V-261.3813374824822Q2665.358546666801 -207.47691417485476 2682.929800853133 -171.42960103042424Q2700.5010550394654 -135.38228788599372 2735.464984714985 -117.56106857955456Q2770.4289143905044 -99.7398492731154 2822.8569553904235 -99.7398492731154Q2876.618309378624 -99.7398492731154 2911.415582560003 -117.4658392034471Q2946.2128557413816 -135.1918291337788 2963.6174534335732 -171.29865155555308Q2981.022051125765 -207.40547397732735 2981.022051125765 -261.3813374824822V-660.0H3107.4289405420423V-256.40508015826344Q3107.4289405420423 -127.71446155384183 3035.5717213917524 -57.08340308815241Q2963.7145022414625 13.547655377537012 2823.3807750865817 13.547655377537012ZM3226.4040018729866 0.0V-660.0H3354.9299577996135V0.0Z"/></g></svg></a>
+        <p class="footer__about">Interface references for coding agents, over MCP. Screens, flows, components, fonts and
+          icons your agent can build with.</p>
+      </div>
+      <div>
+        <h4>Start here</h4>
+        <ul>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/motion">Motion</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/examples">Examples</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/mcp-server-for-ui-design">MCP server for UI design</a></li>
+          <li><a href="/claude-code-ui-design">Claude Code UI design</a></li>
+          <li><a href="/cursor-ui-design">Cursor UI design</a></li>
+          <li><a href="/figma-mcp-alternative">vs Figma MCP</a></li>
+          <li><a href="/skills">Agent skills</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Your account</h4>
+        <ul>
+          <li><a href="/login">Sign in</a></li>
+          <li><a href="/signup">Create account</a></li>
+          <li><a href="/account">Account &amp; keys</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>The fine print</h4>
+        <ul>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/sources">Sources</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 ThinkUI</span>
+      <span class="sep">Built for agents that would rather cite than guess.</span>
+      <span class="sep">Support: <a href="mailto:support@thinkui.xyz">support@thinkui.xyz</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/compare.js?v=0a68b9758e" defer></script>
+<script src="assets/js/app.js?v=b75dc65741" defer></script>
+<script src="assets/js/hero-fog.js?v=39f2bb6a77" defer></script>
+<script src="assets/js/liquid-glass.js?v=741304ca58" defer></script>
+<script src="assets/js/glow.js?v=2b6979014c" defer></script>
+<script src="assets/js/analytics.js?v=9be7b9b257" defer></script>
+<script src="assets/js/ab-pricing.js?v=b7650e58cd" defer></script>
+<script src="assets/js/local-price.js?v=fa78eafcfc" defer></script>
+<script src="assets/js/buy-inline.js?v=115105964f" defer></script>
+<script src="assets/js/session.js?v=0fc183fa6f" defer></script>
+<script src="assets/js/sale.js?v=9737def82f" defer></script>
+<script src="assets/js/offer30.js?v=82be9e120a" defer></script>
+</body>
+</html>

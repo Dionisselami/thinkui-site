@@ -1,0 +1,64 @@
+/* HOME_MOTION_AB (arm "motion" only): Pro option in the home price block + the Motion section.
+   Every class is prefixed hmo- so nothing here can collide with site.css / funnel.css (.gallery, .pricing, .eyebrow ...). */
+
+/* ---- price block: Monthly and Pro side by side ---- */
+.hmo-pb { max-width: 880px; }
+.hmo-pb__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; text-align: center; margin-bottom: var(--s4, 20px); }
+.hmo-plan { display: flex; flex-direction: column; align-items: center; padding: 28px 24px 26px; border: 1px solid var(--line-2, rgba(255,255,255,.14)); border-radius: 20px; background: rgba(255,255,255,.025); }
+.hmo-plan--pro { border-color: rgba(240,220,200,.36); background: rgba(240,220,200,.045); }
+.hmo-plan__name { margin: 0 0 14px; font: 500 11px/1 var(--mono, monospace); letter-spacing: .12em; text-transform: uppercase; color: var(--text-soft); }
+.hmo-plan .price-block__note { flex: 1 0 auto; max-width: 34ch; }
+.hmo-plan .price-block__actions { margin-bottom: 0; }
+.hmo-plan .price-block__price { font-size: 48px; }
+.hmo-plan .lp-note { max-width: 34ch; margin-inline: auto; }
+.hmo-a1pro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 14px; margin: 22px auto 0; max-width: 620px; padding: 14px 18px; border: 1px solid rgba(240,220,200,.3); border-radius: 16px; color: var(--text-soft); }
+.hmo-a1pro b { color: var(--text); font-weight: 600; }
+.hmo-a1pro s { color: var(--text-mute); }
+.hmo-a1pro .btn { margin-left: 4px; }
+
+/* ---- Motion section ---- */
+.hmo-label { display: inline-block; font: 500 11px/1 var(--mono, monospace); letter-spacing: .12em; text-transform: uppercase; color: var(--cream, #f0dcc8); padding: 6px 10px; border: 1px solid rgba(240,220,200,.28); border-radius: 999px; }
+.hmo-b { border-block: 1px solid var(--line, rgba(255,255,255,.1)); background: var(--bg-soft, transparent); }
+.hmo-b__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 36px; }
+.hmo-b__head h2 { margin: 14px 0 0; }
+.hmo-b__head p { margin: 14px 0 0; max-width: 56ch; color: var(--text-soft); }
+.hmo-b__layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
+.hmo-b__stage { border: 1px solid var(--line, rgba(255,255,255,.1)); border-radius: 20px; overflow: hidden; background: #1a1a1a; display: flex; flex-direction: column; }
+.hmo-b__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line, rgba(255,255,255,.1)); font-size: 13.5px; }
+.hmo-b__bar b { font-weight: 600; }
+.hmo-b__bar span { color: var(--text-mute); font-size: 12.5px; text-align: right; }
+.hmo-b__view { position: relative; flex: 1; min-height: 440px; background: #fff; overflow: hidden; }
+.hmo-b__view img, .hmo-b__view video, .hmo-b__view iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.hmo-b__view img, .hmo-b__view video { object-fit: contain; background: #fff; }
+.hmo-b__view iframe { background: #fff; }
+.hmo-b__play { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 2; font: 500 14px/1 var(--sans, inherit); color: #141414; background: var(--cream, #f0dcc8); border: 0; border-radius: 999px; padding: 11px 18px; cursor: pointer; box-shadow: 0 6px 24px rgba(0,0,0,.28); }
+.hmo-b__play[hidden] { display: none; }
+.hmo-b__side { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.hmo-chips { display: none; flex-wrap: wrap; gap: 8px; }
+.js .hmo-chips { display: flex; }
+.hmo-chip { font: inherit; font-size: 13.5px; color: var(--text-soft); background: transparent; border: 1px solid var(--line-2, rgba(255,255,255,.14)); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background .15s, color .15s; }
+.hmo-chip:hover { color: var(--text); }
+.hmo-chip[aria-pressed="true"] { color: #141414; background: var(--cream, #f0dcc8); border-color: var(--cream, #f0dcc8); }
+.hmo-chip:focus-visible, .hmo-b__item:focus-visible, .hmo-b__play:focus-visible { outline: 2px solid var(--cream, #f0dcc8); outline-offset: 2px; }
+.hmo-b__list { display: flex; flex-direction: column; border-top: 1px solid var(--line, rgba(255,255,255,.1)); }
+.hmo-b__list[hidden] { display: none; }
+.hmo-b__item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; padding: 12px 2px; background: none; border: 0; border-bottom: 1px solid var(--line, rgba(255,255,255,.1)); color: var(--text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.hmo-b__item span:last-child { color: var(--text-mute); font-size: 12.5px; white-space: nowrap; }
+.hmo-b__item[aria-current="true"] { color: var(--cream, #f0dcc8); }
+.hmo-facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; color: var(--text-soft); font-size: 14.5px; }
+.hmo-facts b { color: var(--text); font-weight: 600; }
+.hmo-facts s { color: var(--text-mute); }
+.hmo-b__cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; }
+
+@media (max-width: 900px) {
+  .hmo-b__head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .hmo-b__layout { grid-template-columns: minmax(0, 1fr); }
+  .hmo-b__view { min-height: 300px; }
+}
+@media (max-width: 760px) {
+  .hmo-pb__cards { grid-template-columns: minmax(0, 1fr); }
+  .hmo-plan .price-block__price { font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hmo-chip { transition: none; }
+}

@@ -61,6 +61,22 @@
         foot.textContent = 'Account';
         foot.href = '/account';
       }
+      /* Docs and landing snippets say "replace <YOUR_KEY>". Keys are stored hashed, so a static page
+         can never show a signed-in visitor their real key; point at the account page, which
+         fills the setup in with a real one (or mints it in one click). */
+      try {
+        var hints = document.querySelectorAll('.code__hint, .code__foot, p.small > span.small');
+        for (var i = 0; i < hints.length; i++) {
+          var h = hints[i];
+          if (h.textContent.indexOf('<YOUR_KEY>') === -1) continue;
+          h.textContent = 'Signed in: your own key, already filled into a ready-to-paste config for your editor, is on ';
+          var link = document.createElement('a');
+          link.href = '/account#setup';
+          link.textContent = 'your account page';
+          h.appendChild(link);
+          h.appendChild(document.createTextNode('.'));
+        }
+      } catch (e) { /* decoration only */ }
     })
     .catch(function () { /* sign-in state is decoration: never block the page on it */ });
 })();

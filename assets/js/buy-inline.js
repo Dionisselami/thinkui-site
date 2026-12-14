@@ -49,9 +49,12 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || !d.url) throw new Error('no checkout url');
+        // An account that already has a plan is sent to its account page instead.
+        if (d.url.charAt(0) === '/') { window.location = d.url; return null; }
         return window.Polar.EmbedCheckout.create(d.url, { theme: 'dark' });
       })
       .then(function (checkout) {
+        if (!checkout) return;
         checkout.addEventListener('success', function (event) {
           if (event && event.detail && event.detail.redirect) return;
           window.location = '/account?notice=Payment+received.+Thank+you.';

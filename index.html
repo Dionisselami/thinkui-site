@@ -36,11 +36,12 @@
 <meta name="twitter:image" content="https://thinkui.xyz/assets/img/og.png?v=cloud">
 
 <link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=ee3c14c9b2">
+<link rel="stylesheet" href="assets/css/site.css?v=48c72fb19e">
 <link rel="stylesheet" href="assets/css/hero-fog.css?v=2c5d28ad94">
 <link rel="stylesheet" href="assets/css/liquid-glass.css?v=2bd3c50c45">
-<link rel="stylesheet" href="assets/css/compare.css?v=6cd37c72a0">
-<link rel="stylesheet" href="assets/css/funnel.css?v=edc4502e88">
+<link rel="stylesheet" href="assets/css/compare.css?v=fdf13b406c">
+<link rel="stylesheet" href="assets/css/funnel.css?v=fa2a899fa0">
+<link rel="stylesheet" href="assets/css/capabilities.css?v=d2c9fbc0ac">
 
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -159,6 +160,7 @@
 </head>
 <body class="glass-home">
 <a class="skip" href="#main">Skip to content</a>
+<div class="cursor-glow" id="cursor-glow" aria-hidden="true"><span></span></div>
 
 <header class="header">
   <div class="wrap header__inner">
@@ -167,6 +169,7 @@
       <a href="/examples">Examples</a>
       <a href="/docs">Docs</a>
       <a href="/pricing">Pricing</a>
+      <a href="/motion">Motion</a>
       <a href="/#how">How it works</a>
       <!-- Inside the nav on purpose: on a phone the sheet IS the nav, so the actions have
            to travel with it. As a header sibling they wrapped inside a 64px bar and pushed
@@ -189,7 +192,6 @@
     </div>
     <div class="wrap">
       <div class="hero__inner">
-        <p class="eyebrow">UI references for your coding agent</p>
         <h1 class="display">Your agent’s UI stops looking vibecoded.</h1>
         <p class="lede">
           ThinkUI gives Claude Code, Cursor and any MCP client real screens from live products
@@ -200,7 +202,7 @@
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a>
           <a class="btn btn--ghost btn--lg" href="/signup?plan=free">Try free, no card</a>
-          <a class="hero__see-pricing" href="#price-strip">See pricing</a>
+          <a class="hero__see-pricing" href="#pricing">See pricing</a>
         </div>
         <p class="hero__micro">3-day free trial, cancel before day 3 and pay nothing. Or 12 free calls, no card.</p>
       </div>
@@ -241,35 +243,16 @@
     </button>
   </section>
 
-  <section class="price-strip" id="price-strip" aria-label="Pricing">
-    <div class="wrap">
-      <p class="price-strip__eyebrow">Pricing</p>
-      <div class="price-strip__plans" data-price-strip-plans>
-        <a class="price-strip__plan" href="/signup?plan=starter">
-          <span class="price-strip__name">Monthly</span>
-          <span class="price-strip__price"><b>$7.99</b><span>/month</span></span>
-          <span class="price-strip__note">3-day free trial</span>
-        </a>
-        <a class="price-strip__plan" href="/signup?plan=lifetime">
-          <span class="price-strip__name">Lifetime</span>
-          <span class="price-strip__price"><b>$152</b><span>once</span></span>
-          <span class="price-strip__note">One payment, no renewal</span>
-        </a>
-      </div>
-      <p class="price-strip__more"><a href="/pricing">See all plans</a></p>
-    </div>
-  </section>
-
   <section class="works-with" aria-label="Works with">
     <div class="wrap">
       <p class="works-with__label">Works with</p>
       <ul class="works-with__list">
-        <li class="chip">Claude Code</li>
-        <li class="chip">Cursor</li>
-        <li class="chip">Claude Desktop</li>
-        <li class="chip">VS Code</li>
-        <li class="chip">Windsurf</li>
-        <li class="chip">Zed</li>
+        <li class="chip" data-reveal style="--rd:0ms;--i:0"><span class="chip__mark" aria-hidden="true"><svg class="mark--claude" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z"/></svg></span>Claude Code</li>
+        <li class="chip" data-reveal style="--rd:60ms;--i:1"><span class="chip__mark" aria-hidden="true"><svg class="mark--cursor" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg></span>Cursor</li>
+        <li class="chip" data-reveal style="--rd:120ms;--i:2"><span class="chip__mark" aria-hidden="true"><svg class="mark--desktop" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span>Claude Desktop</li>
+        <li class="chip" data-reveal style="--rd:180ms;--i:3"><span class="chip__mark" aria-hidden="true"><svg class="mark--code" viewBox="0 0 100 100" fill="currentColor" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M70.9119 99.3171C72.4869 99.9307 74.2828 99.8914 75.8725 99.1264L96.4608 89.2197C98.6242 88.1787 100 85.9892 100 83.5872V16.4133C100 14.0113 98.6243 11.8218 96.4609 10.7808L75.8725 0.873756C73.7862 -0.130129 71.3446 0.11576 69.5135 1.44695C69.252 1.63711 69.0028 1.84943 68.769 2.08341L29.3551 38.0415L12.1872 25.0096C10.589 23.7965 8.35363 23.8959 6.86933 25.2461L1.36303 30.2549C-0.452552 31.9064 -0.454633 34.7627 1.35853 36.417L16.2471 50.0001L1.35853 63.5832C-0.454633 65.2374 -0.452552 68.0938 1.36303 69.7453L6.86933 74.7541C8.35363 76.1043 10.589 76.2037 12.1872 74.9905L29.3551 61.9587L68.769 97.9167C69.3925 98.5406 70.1246 99.0104 70.9119 99.3171ZM75.0152 27.2989L45.1091 50.0001L75.0152 72.7012V27.2989Z"/></svg></span>VS Code</li>
+        <li class="chip" data-reveal style="--rd:240ms;--i:4"><span class="chip__mark" aria-hidden="true"><svg class="mark--wind" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M23.55 5.067c-1.2038-.002-2.1806.973-2.1806 2.1765v4.8676c0 .972-.8035 1.7594-1.7597 1.7594-.568 0-1.1352-.286-1.4718-.7659l-4.9713-7.1003c-.4125-.5896-1.0837-.941-1.8103-.941-1.1334 0-2.1533.9635-2.1533 2.153v4.8957c0 .972-.7969 1.7594-1.7596 1.7594-.57 0-1.1363-.286-1.4728-.7658L.4076 5.1598C.2822 4.9798 0 5.0688 0 5.2882v4.2452c0 .2147.0656.4228.1884.599l5.4748 7.8183c.3234.462.8006.8052 1.3509.9298 1.3771.313 2.6446-.747 2.6446-2.0977v-4.893c0-.972.7875-1.7593 1.7596-1.7593h.003a1.798 1.798 0 0 1 1.4718.7658l4.9723 7.0994c.4135.5905 1.05.941 1.8093.941 1.1587 0 2.1515-.9645 2.1515-2.153v-4.8948c0-.972.7875-1.7594 1.7596-1.7594h.194a.22.22 0 0 0 .2204-.2202v-4.622a.22.22 0 0 0-.2203-.2203Z"/></svg></span>Windsurf</li>
+        <li class="chip" data-reveal style="--rd:300ms;--i:5"><span class="chip__mark" aria-hidden="true"><svg class="mark--zed" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M2.25 1.5a.75.75 0 0 0-.75.75v16.5H0V2.25A2.25 2.25 0 0 1 2.25 0h20.095c1.002 0 1.504 1.212.795 1.92L10.764 14.298h3.486V12.75h1.5v1.922a1.125 1.125 0 0 1-1.125 1.125H9.264l-2.578 2.578h11.689V9h1.5v9.375a1.5 1.5 0 0 1-1.5 1.5H5.185L2.562 22.5H21.75a.75.75 0 0 0 .75-.75V5.25H24v16.5A2.25 2.25 0 0 1 21.75 24H1.655C.653 24 .151 22.788.86 22.08L13.19 9.75H9.75v1.5h-1.5V9.375A1.125 1.125 0 0 1 9.375 8.25h5.314l2.625-2.625H5.625V15h-1.5V5.625a1.5 1.5 0 0 1 1.5-1.5h13.19L21.438 1.5z"/></svg></span>Zed</li>
       </ul>
     </div>
   </section>
@@ -296,7 +279,7 @@
   <section class="section--soft price-block" id="pricing">
     <div class="wrap">
       <div class="price-block__inner">
-        <p class="price-block__price"><b>$7.99</b><span>/month</span><s>was $9.99</s></p>
+        <p class="price-block__price" data-lp-anchor="after"><b data-lp-net>$7.99</b><span>/month</span><s data-lp-was>was $9.99</s></p>
         <p class="price-block__note">Monthly. Unlimited tool calls, all five tools, cancel any time.</p>
         <div class="price-block__actions">
           <a class="btn btn--primary btn--lg" href="/signup?plan=starter">Start 3-day free trial</a>
@@ -311,65 +294,70 @@
     </div>
   </section>
 
-  <!-- ======================================================= features -->
-  <section class="section--soft">
-    <div class="wrap">
-      <div class="head" data-reveal>
-        <h2>Design decisions, with the reasoning attached.</h2>
-        <p class="lede">An agent that improvises a paywall produces a paywall nobody has ever shipped. ThinkUI gives it
-          something real to work from, and tells you what that something was.</p>
+  <!-- ======================================================== outputs -->
+  <section class="section--soft capabilities" id="capabilities" aria-labelledby="capabilities-title">
+    <div class="wrap capabilities__layout">
+      <div class="capabilities__intro">
+        <h2 id="capabilities-title">What your agent gets</h2>
+        <p>Ask how a paywall explains its free trial. ThinkUI shows your agent how real products do it.</p>
+        <a class="link-arrow" href="/examples">
+          See example responses
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
       </div>
 
-      <div class="grid grid--3">
-        <article class="card" data-reveal style="--rd:0ms">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></div>
-          <h3>Answers with evidence</h3>
-          <p>Ask “how does a paywall frame its trial?” and get the screens, the flow they belong to, what components
-            they use and the project each one came from.</p>
-          <div class="card__foot">find_ui_references</div>
-        </article>
-
-        <article class="card" data-reveal style="--rd:60ms">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg></div>
-          <h3>Components you can paste</h3>
-          <p>Buttons, loaders, cards, forms, inputs, switches and tooltips. The first call returns
-            ranked digests with size and licence; call again with the slug it gives you and the
-            component's own markup and stylesheet come back.</p>
-          <div class="card__foot">find_ui_elements</div>
-        </article>
-
-        <article class="card" data-reveal style="--rd:120ms">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3.4"/></svg></div>
-          <h3>Motion that actually moves</h3>
-          <p>Animated icons arrive as working SVG with the animation included, no JavaScript runtime, no icon font, nothing to
-            install. Paste it and it animates.</p>
-          <div class="card__foot">find_animated_icons</div>
-        </article>
-
-        <article class="card" data-reveal style="--rd:180ms">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 4h9l4 4v12H6z"/><path d="M15 4v4h4"/></svg></div>
-          <h3>Type and systems</h3>
-          <p>The right typeface for a brief, an icon set that is still maintained, the design system a product like yours
-            is built on, with the state of each project attached.</p>
-          <div class="card__foot">find_ui_materials</div>
-        </article>
-
-        <article class="card" data-reveal style="--rd:240ms">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4 3.5 19h17z"/><path d="M12 10v4M12 16.5v.5"/></svg></div>
-          <h3>It tells you when it has nothing</h3>
-          <p>Ask find_ui_elements for a navigation bar and you get no result plus the categories
-            that do exist. find_ui_references will return its nearest match instead - and show you
-            why it matched, so you can discount it.</p>
-          <div class="card__foot">no invented results</div>
-        </article>
-
-        <article class="card" data-reveal style="--rd:300ms">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></div>
-          <h3>Fits your setup</h3>
-          <p>A hosted server your agent reaches over HTTPS. Add one block to its config and the tools appear in every
-            conversation you have in that client.</p>
-          <div class="card__foot">MCP over HTTPS</div>
-        </article>
+      <div>
+        <dl class="capabilities__list">
+          <div class="capabilities__row">
+            <dt>
+              <span class="capabilities__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <rect x="2.6" y="3.6" width="10.2" height="16.8" rx="2.4" opacity=".5"/>
+                <path class="cap-icon__scan" d="M5.4 11.6h4.6"/>
+                <rect x="15.2" y="6.6" width="6.2" height="8.4" rx="1.8"/>
+                <path class="cap-icon__flow" d="M12.9 11.6h2.2" stroke-dasharray="1.1 1.6"/>
+              </svg></span>
+              Screens and flows
+            </dt>
+            <dd>Real interface examples, recorded flows and the projects they came from.</dd>
+          </div>
+          <div class="capabilities__row">
+            <dt>
+              <span class="capabilities__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path class="cap-icon__frame" d="M8.8 3.4H5.2A1.8 1.8 0 0 0 3.4 5.2v3.6M15.2 3.4h3.6a1.8 1.8 0 0 1 1.8 1.8v3.6M8.8 20.6H5.2a1.8 1.8 0 0 1-1.8-1.8v-3.6M15.2 20.6h3.6a1.8 1.8 0 0 0 1.8-1.8v-3.6"/>
+                <path class="cap-icon__bar" pathLength="1" d="M7.4 8.6h9.2"/>
+                <path class="cap-icon__bar" pathLength="1" style="--d:.3s" d="M7.4 12h5.4"/>
+                <path class="cap-icon__bar" pathLength="1" style="--d:.6s" d="M7.4 15.4h7.6"/>
+              </svg></span>
+              HTML &amp; CSS components
+            </dt>
+            <dd>Markup and styles for buttons, inputs and loaders, with licence details.</dd>
+          </div>
+          <div class="capabilities__row">
+            <dt>
+              <span class="capabilities__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path class="cap-icon__spark" d="M10.6 3.6c.66 4.3 2.14 5.78 6.44 6.44-4.3.66-5.78 2.14-6.44 6.44-.66-4.3-2.14-5.78-6.44-6.44 4.3-.66 5.78-2.14 6.44-6.44Z"/>
+                <g class="cap-icon__orbit"><circle cx="10.6" cy="5.6" r="1.1" opacity=".7"/></g>
+                <path d="M18.6 14.4v4M16.6 16.4h4" opacity=".5"/>
+              </svg></span>
+              Animated SVG icons
+            </dt>
+            <dd>Paste the SVG as-is. No JavaScript runtime or icon font needed.</dd>
+          </div>
+          <div class="capabilities__row">
+            <dt>
+              <span class="capabilities__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path class="cap-icon__type" pathLength="1" d="M3.2 7.2h6.4"/>
+                <path class="cap-icon__type" pathLength="1" style="--d:.12s" d="M3.2 12h4.8"/>
+                <path class="cap-icon__type" pathLength="1" style="--d:.24s" d="M3.2 16.8h5.8"/>
+                <path class="cap-icon__glyph" pathLength="1" style="--d:.36s" d="M13.6 19.8 17 7.6l3.4 12.2"/>
+                <path class="cap-icon__glyph" pathLength="1" style="--d:.5s" d="M14.7 15.6h4.6"/>
+              </svg></span>
+              Fonts, icons &amp; systems
+            </dt>
+            <dd>Typefaces, icon sets and design systems, with source and maintenance details.</dd>
+          </div>
+        </dl>
+        <p class="capabilities__note">Reference results explain why they matched. Component searches say when nothing fits.</p>
       </div>
     </div>
   </section>
@@ -399,24 +387,20 @@
         </div>
       </div>
 
-      <div class="grid grid--2" style="margin-top:52px; align-items:center; gap:34px">
-        <div>
-          <h3 style="margin-bottom:12px">One block of config.</h3>
-          <p class="small" style="font-size:15px">
-            ThinkUI runs as a hosted MCP server: your agent connects to one URL and sends your key in the
+      <div class="config">
+        <div class="config__copy">
+          <h3>One block of config.</h3>
+          <p>ThinkUI runs as a hosted MCP server: your agent connects to one URL and sends your key in the
             request header. Add it to Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Zed or any framework
-            with an MCP client. Nothing to install, nothing to keep running.
-          </p>
-          <p class="small" style="margin-top:16px">
-            Your account key goes in one place. Everything else (tools, prompts, transport) is handled by the server.
-          </p>
-          <a class="link-arrow" href="/docs" style="margin-top:20px">
+            with an MCP client. Nothing to install, nothing to keep running.</p>
+          <p class="config__aside">Then ask your agent something you would normally answer by opening ten apps.</p>
+          <a class="link-arrow" href="/docs">
             Full quickstart
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
           </a>
         </div>
 
-        <div class="code">
+        <div class="code config__code">
           <div class="code__bar">
             <span class="name">mcp.json</span>
             <button class="code__copy" type="button" data-copy aria-label="Copy configuration">
@@ -432,8 +416,7 @@
     }
   }
 }</pre>
-          <div class="code__note">Then ask your agent something you would normally answer by opening ten apps.</div>
-          <p class="code__hint">Replace &lt;YOUR_KEY&gt; with the key from your account page. The server rejects the literal text.</p>
+          <p class="code__foot">Replace &lt;YOUR_KEY&gt; with the key from your account page. The server rejects the literal text.</p>
         </div>
       </div>
     </div>
@@ -444,7 +427,6 @@
   <section id="pairs">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="eyebrow">More of the same</p>
         <h2>Same prompt, different result.</h2>
         <p class="lede">Every pair is the same app and the same words. The only change is whether the agent had real references.</p>
       </div>
@@ -526,6 +508,112 @@
         <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare pricing page: without ThinkUI on the left, with ThinkUI on the right">
       </div>
       <figcaption class="ba__cap"><b>Pricing page</b></figcaption>
+    </figure>
+      </div>
+      <div class="ba-grid ba-grid--2">
+<figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a chat interface for an AI assistant app.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/chat-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/chat-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/chat-after-800.avif 800w, assets/img/compare/chat-after-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/chat-after-800.webp 800w, assets/img/compare/chat-after-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/chat-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same chat interface. Prompt: Build a chat interface for an AI assistant app." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/chat-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/chat-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/chat-before-800.avif 800w, assets/img/compare/chat-before-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/chat-before-800.webp 800w, assets/img/compare/chat-before-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/chat-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: chat interface. Prompt: Build a chat interface for an AI assistant app." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare chat interface: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Chat interface</b></figcaption>
+    </figure>
+<figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a CRM contacts table for a sales team.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/crm-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/crm-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/crm-after-800.avif 800w, assets/img/compare/crm-after-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/crm-after-800.webp 800w, assets/img/compare/crm-after-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/crm-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same CRM contacts table. Prompt: Build a CRM contacts table for a sales team." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/crm-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/crm-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/crm-before-800.avif 800w, assets/img/compare/crm-before-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/crm-before-800.webp 800w, assets/img/compare/crm-before-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/crm-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: CRM contacts table. Prompt: Build a CRM contacts table for a sales team." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare CRM contacts table: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>CRM contacts table</b></figcaption>
+    </figure>
+<figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a checkout page for an online coffee shop.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/checkout-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/checkout-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/checkout-after-800.avif 800w, assets/img/compare/checkout-after-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/checkout-after-800.webp 800w, assets/img/compare/checkout-after-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/checkout-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same checkout page. Prompt: Build a checkout page for an online coffee shop." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/checkout-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/checkout-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/checkout-before-800.avif 800w, assets/img/compare/checkout-before-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/checkout-before-800.webp 800w, assets/img/compare/checkout-before-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/checkout-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: checkout page. Prompt: Build a checkout page for an online coffee shop." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare checkout page: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Checkout page</b></figcaption>
+    </figure>
+<figure class="ba" data-ba>
+      <p class="ba__prompt"><span>Prompt</span> “Build a sign up page for a project management app.”</p>
+      <div class="ba__stage">
+        <picture class="ba__pic ba__pic--after">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/signup-after-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/signup-after-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/signup-after-800.avif 800w, assets/img/compare/signup-after-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/signup-after-800.webp 800w, assets/img/compare/signup-after-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/signup-after-1600.webp" width="1600" height="1000" alt="With ThinkUI: the same sign up page. Prompt: Build a sign up page for a project management app." loading="lazy" decoding="async">
+    </picture>
+        <div class="ba__clip">
+          <picture class="ba__pic ba__pic--before">
+      <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/compare/signup-before-780.avif">
+      <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/compare/signup-before-780.webp">
+      <source type="image/avif" srcset="assets/img/compare/signup-before-800.avif 800w, assets/img/compare/signup-before-1600.avif 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <source type="image/webp" srcset="assets/img/compare/signup-before-800.webp 800w, assets/img/compare/signup-before-1600.webp 1600w" sizes="(min-width: 1100px) 610px, (min-width: 901px) 46vw, 92vw">
+      <img src="assets/img/compare/signup-before-1600.webp" width="1600" height="1000" alt="Without ThinkUI: sign up page. Prompt: Build a sign up page for a project management app." loading="lazy" decoding="async">
+    </picture>
+        </div>
+        <span class="ba__label ba__label--before">Without</span>
+        <span class="ba__label ba__label--after">With ThinkUI</span>
+        <span class="ba__bar" aria-hidden="true"></span>
+        <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Compare sign up page: without ThinkUI on the left, with ThinkUI on the right">
+      </div>
+      <figcaption class="ba__cap"><b>Sign up page</b></figcaption>
     </figure>
       </div>
     </div>
@@ -618,6 +706,7 @@
         <h4>Start here</h4>
         <ul>
           <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/motion">Motion</a></li>
           <li><a href="/docs">Docs</a></li>
           <li><a href="/examples">Examples</a></li>
           <li><a href="/#how">How it works</a></li>
@@ -662,9 +751,11 @@
 <script src="assets/js/app.js?v=b75dc65741" defer></script>
 <script src="assets/js/hero-fog.js?v=39f2bb6a77" defer></script>
 <script src="assets/js/liquid-glass.js?v=741304ca58" defer></script>
+<script src="assets/js/glow.js?v=2b6979014c" defer></script>
 <script src="assets/js/analytics.js?v=9be7b9b257" defer></script>
 <script src="assets/js/ab-pricing.js?v=b7650e58cd" defer></script>
-<script src="assets/js/buy-inline.js?v=3478500c66" defer></script>
+<script src="assets/js/local-price.js?v=fa78eafcfc" defer></script>
+<script src="assets/js/buy-inline.js?v=115105964f" defer></script>
 <script src="assets/js/session.js?v=0fc183fa6f" defer></script>
 <script src="assets/js/sale.js?v=9737def82f" defer></script>
 </body>
