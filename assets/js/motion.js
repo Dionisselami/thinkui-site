@@ -68,19 +68,14 @@
 
   function renderSidebar() {
     var side = $('#mv-sidebar');
-    if (!side) return;
-    var links = categories.map(function (cat) {
-      return '<a href="#cat-' + esc(cat.slug) + '"><span>' + esc(cat.name) + '</span><span class="mv-cnt">' + cat.list.length + '</span></a>';
-    }).join('');
-    side.innerHTML =
-      '<div class="mv-side__card">' +
-        '<p class="mv-side__label">Categories</p>' +
-        '<nav aria-label="Animation categories">' + links + '</nav>' +
-        '<div class="mv-side__note">' +
-          '<p>Monthly includes the six samplers. Pro unlocks all 36 here and in your MCP tools.</p>' +
-          '<a class="btn btn--primary mv-pro-cta" href="/signup?plan=pro">Get Pro <s data-lp-pro-was>$19.99</s> <span><span data-lp-pro-net>$15.99</span>/mo</span></a>' +
-        '</div>' +
-      '</div>';
+    side.innerHTML = '<nav class="mg-filter" aria-label="Filter animations"><button type="button" data-filter="" aria-pressed="true">All</button>' + categories.map(function(c){return '<button type="button" data-filter="'+esc(c.slug)+'" aria-pressed="false">'+esc(c.name)+'</button>';}).join('')+'</nav>';
+    side.addEventListener('click',function(event){
+      var btn=event.target.closest('[data-filter]'); if(!btn)return;
+      var slug=btn.dataset.filter;
+      side.querySelectorAll('button').forEach(function(o){o.setAttribute('aria-pressed',String(o===btn));});
+      document.querySelectorAll('#mv-gallery .mv-cat').forEach(function(o){o.hidden=!!slug&&o.id!=='cat-'+slug;});
+      var count=$('.mv-gal__count'); if(count)count.textContent=document.querySelectorAll('#mv-gallery .mv-cat:not([hidden]) .mv-card').length+' animations';
+    });
   }
 
   function cardHtml(animation) {
@@ -90,23 +85,19 @@
     html += '<video class="mv-card__video" muted loop playsinline preload="none" poster="' + esc(animation.poster) + '" aria-hidden="true">';
     html += '<source src="' + esc(animation.clip) + '" type="video/mp4">';
     html += '</video>';
-    html += '<button class="mv-vplay" type="button" data-video="' + esc(animation.id) + '" aria-label="Play ' + esc(animation.title) + ' preview">Play</button>';
+    html += '<button class="mv-vplay" type="button" data-video="' + esc(animation.id) + '" aria-label="Play ' + esc(animation.title) + ' preview">▶</button><button class="mg-zoom" type="button" aria-label="Enlarge ' + esc(animation.title) + '"><svg viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6M2 12v6h6m4 0h6v-6"/></svg></button>';
     html += '</div>';
     html += '<div class="mv-card__body">';
     html += '<div class="mv-card__title"><h4>' + esc(animation.title) + '</h4>';
     html += '<span class="mv-card__tag' + (animation.sampler ? ' is-sampler' : '') + '">' + (animation.sampler ? 'Open code' : 'Pro') + '</span></div>';
-    html += '<p class="mv-card__desc">' + esc(animation.description) + '</p>';
+    html += '<p class="mv-card__desc">' + esc(animation.description.split('. ')[0].replace(/\.$/, '') + '.') + '</p>';
     html += '<div class="mv-card__foot">';
     if (copy) {
       html += '<button class="btn btn--ghost mv-mini" type="button" data-copy="' + esc(animation.id) + '" data-fmt="react">Copy React</button>';
       html += '<button class="btn btn--ghost mv-mini" type="button" data-copy="' + esc(animation.id) + '" data-fmt="html">Copy HTML</button>';
       html += '<button class="btn btn--ghost mv-mini" type="button" data-open="' + esc(animation.id) + '">Open live</button>';
     } else {
-      html += '<div class="mv-lock"><div class="mv-lock__skel" aria-hidden="true"><i></i><i></i><i></i></div>';
-      html += '<div class="mv-lock__inner">';
-      html += '<svg class="mv-lock__icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.7" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
-      html += '<a class="btn btn--primary mv-mini" href="#plans">Unlock with Pro</a>';
-      html += '</div></div>';
+      html += '<button class="mg-preview" type="button">Preview ↗</button><a href="#plans">Unlock with Pro →</a>';
     }
     html += '</div>';
     html += '<p class="mv-card__msg" role="status"></p>';
@@ -283,21 +274,22 @@
   }
 
   function initVideos() {
-    if (reduceMotion || !('IntersectionObserver' in window)) return;
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var video = entry.target;
-        if (entry.isIntersecting) {
-          var playing = video.play();
-          if (playing && playing.catch) playing.catch(function () {});
-        } else {
-          video.pause();
-        }
-      });
-    }, { threshold: 0.25 });
-    Array.prototype.forEach.call(document.querySelectorAll('.mv-card__video'), function (video) {
-      observer.observe(video);
+    var dialog=document.createElement('dialog');dialog.className='mg-dialog';dialog.setAttribute('aria-labelledby','mg-title');
+    dialog.innerHTML='<div><b id="mg-title"></b><button type="button">Close ×</button></div><video muted loop playsinline controls></video>';
+    document.body.appendChild(dialog);
+    var big=dialog.querySelector('video'), videos=document.querySelectorAll('.mv-card__video');
+    function sync(v){if(v.inView&&!dialog.open&&(v.intent===undefined?!reduceMotion:v.intent)){v.play().catch(function(){});}else v.pause();}
+    var observer='IntersectionObserver' in window?new IntersectionObserver(function(entries){entries.forEach(function(e){e.target.inView=e.intersectionRatio>=0.25;sync(e.target);});},{threshold:[0,0.25]}):null;
+    videos.forEach(function(v){
+      var card=v.closest('.mv-card'),button=card.querySelector('.mv-vplay'),title=card.querySelector('h4').textContent;
+      if(observer)observer.observe(v);
+      v.onplay=v.onpause=function(){button.textContent=v.paused?'▶':'❚❚';button.setAttribute('aria-label',(v.paused?'Play ':'Pause ')+title+' preview');};
+      if(!reduceMotion)card.onpointermove=function(e){var r=card.getBoundingClientRect();card.style.setProperty('--x',e.clientX-r.left+'px');card.style.setProperty('--y',e.clientY-r.top+'px');};
+      card.querySelectorAll('.mg-zoom,.mg-preview').forEach(function(el){el.onclick=function(){
+        big.src=v.querySelector('source').src;dialog.querySelector('b').textContent=title;dialog.showModal();videos.forEach(function(o){o.pause();});big.play().catch(function(){});
+      };});
     });
+    dialog.querySelector('button').onclick=function(){dialog.close();};dialog.onclose=function(){big.pause();videos.forEach(sync);};
   }
 
   function bindGallery() {
@@ -329,17 +321,8 @@
         var card = playButton.closest('.mv-card');
         var video = card ? card.querySelector('video') : null;
         if (!video) return;
-        if (video.paused) {
-          var play = video.play();
-          if (play && play.then) {
-            play.then(function () { playButton.textContent = 'Pause'; }).catch(function () {});
-          } else {
-            playButton.textContent = 'Pause';
-          }
-        } else {
-          video.pause();
-          playButton.textContent = 'Play';
-        }
+        video.intent=video.paused;
+        if(video.intent)video.play().catch(function(){});else video.pause();
       }
     });
   }
