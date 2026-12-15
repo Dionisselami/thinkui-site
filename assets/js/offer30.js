@@ -1,4 +1,4 @@
-/* offer30.js: GB46, 30% off for 15 minutes (homepage A/B variant popup30).
+/* offer30.js: GB46, 30% off for 20 minutes (homepage A/B variant popup30).
    The server owns the timer (keyed by visitor IP); this file only shows it. */
 (function () {
   "use strict";
@@ -6,13 +6,11 @@
   var LOGO_SVG = "<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 96.31 26.0\"><g transform=\"translate(-3.600 -6.256) scale(0.55814)\"><circle cx=\"24.30\" cy=\"28\" r=\"12.0\" fill=\"#f0dcc8\"/><circle cx=\"39.70\" cy=\"25\" r=\"9.0\" fill=\"#f0dcc8\"/><circle cx=\"47.40\" cy=\"33\" r=\"7.0\" fill=\"#f0dcc8\"/><circle cx=\"38.60\" cy=\"40\" r=\"9.0\" fill=\"#f0dcc8\"/><circle cx=\"24.30\" cy=\"40\" r=\"9.5\" fill=\"#f0dcc8\"/><circle cx=\"33.10\" cy=\"33\" r=\"10.5\" fill=\"#f0dcc8\"/><circle cx=\"9.45\" cy=\"53.0\" r=\"3.0\" fill=\"#f0dcc8\"/></g><g transform=\"translate(40.0 19.0938) scale(0.016785)\"><path fill=\"#faf9f7\" d=\"M211.8086954727769 0.0V-660.0H338.81083170324564V0.0ZM19.23781331628561 -552.4268827885389V-660.0H531.9055335558951V-552.4268827885389ZM594.9040309377015 0.0V-310.4764055609703L594.7611767016351 -705.9766075499356H722.1680050827563V-548.643482029438Q722.1680050827563 -528.072092693299 720.5846535842866 -503.8219989594072Q719.0013020858169 -479.57190522551537 715.7512635756284 -453.7384411022067Q712.5012250654399 -427.90497697889805 708.9178735669702 -401.8453623447567Q705.3345220685005 -375.7857477106154 701.2868826761842 -351.261990506202H719.5250345878303Q732.5725940540433 -411.5715317539871 754.858254570514 -452.66683451645076Q777.1439150869846 -493.76213727891445 812.584400722757 -514.881251744926Q848.0248863585293 -536.0003662109375 899.2155209481716 -536.0003662109375Q988.858471095562 -536.0003662109375 1033.0370788536966 -473.03601292334497Q1077.2156866118312 -410.07165963575244 1077.2156866118312 -282.3808782733977V0.0H950.2849774993956V-266.5472266897559Q950.2849774993956 -349.80858939513564 925.868528816849 -389.0226912740618Q901.4520801343024 -428.23679315298796 852.0476655513048 -428.23679315298796Q810.5480041541159 -428.23679315298796 782.3934827577323 -402.52265058271587Q754.2389613613486 -376.8085080124438 738.9534272737801 -331.7253309022635Q723.6678931862116 -286.64215379208326 721.0490344837308 -226.9755699597299V0.0ZM1180.1659168079495 0.0V-522.5241379514337H1306.3109203539789V0.0ZM1243.3574611134827 -598.7375895157456Q1204.8026305550416 -598.7375895157456 1184.6628959719876 -614.9010055632772Q1164.5231613889337 -631.0644216108087 1164.5231613889337 -662.1952872584786Q1164.5231613889337 -693.5981625848267 1184.757823819347 -709.847192980759Q1204.9924862497605 -726.0962233766913 1243.2645764331478 -726.0962233766913Q1282.3686685770435 -726.0962233766913 1302.5778446543804 -709.7984037846327Q1322.7870207317173 -693.500584192574 1322.7870207317173 -662.1734107714911Q1322.7870207317173 -631.3695702401823 1302.515935204147 -615.053579877964Q1282.2448496765767 -598.7375895157456 1243.3574611134827 -598.7375895157456ZM1415.9040309377015 0.0V-309.9760102927685L1415.7611767016351 -522.5241379514337H1522.500778928399L1518.3106195405126 -349.16675386577845H1534.8344450481236Q1546.8581557534635 -412.4525262787938 1570.1200299970806 -453.8454539012164Q1593.3819042406976 -495.23838152363896 1630.3104974664748 -515.6193738672882Q1667.239090692252 -536.0003662109375 1718.024921234697 -536.0003662109375Q1806.8583969809115 -536.0003662109375 1852.5370417963713 -473.5122499037534Q1898.2156866118312 -411.0241335965693 1898.2156866118312 -280.9047822654247V0.0H1771.2849774993956V-268.1187192052603Q1771.2849774993956 -350.73730033263564 1746.8208843376487 -389.3680042102933Q1722.356791175902 -427.99870808795094 1673.4047502800822 -427.99870808795094Q1631.5241713784635 -427.99870808795094 1602.5720905158669 -401.4275207519531Q1573.6200096532702 -374.8563334159553 1558.3582938089967 -328.7613525427878Q1543.096577964723 -282.6663716696203 1542.0490344837308 -223.02356394007802V0.0ZM2000.9040309377015 0.0V-706.5004272460938H2125.167992003262V-312.9293023981154Q2160.3105861134827 -332.78642927110195 2191.357862200588 -358.0958455428481Q2222.4051382876933 -383.40526181459427 2248.107184998691 -411.54800052009523Q2273.809231709689 -439.6907392255962 2292.868523729965 -468.1430736742914Q2311.9278157502413 -496.59540812298656 2323.165881924331 -522.6669921875H2468.144465852529Q2453.239904489368 -484.61931355670094 2428.109157010913 -446.86929103173316Q2402.9784095324576 -409.11926850676537 2369.0142437089235 -376.60735720582306Q2335.0500778853893 -344.09544590488076 2292.669025234878 -320.2859061099589Q2250.287972584367 -296.476366315037 2201.287554062903 -286.3096531443298V-272.8095703125Q2262.9785911887884 -281.5241146981716 2304.85972231254 -267.90520222857594Q2346.740853436291 -254.28628975898027 2374.5740908570588 -225.8458956759423Q2402.4073282778263 -197.40550159290433 2420.9427344836295 -159.79840741865337Q2439.4781406894326 -122.19131324440241 2454.2158290296793 -82.2628551647067L2480.001268658787 0.0H2341.7609470896423L2326.142258413136 -54.929042272269726Q2310.1190025620162 -102.7621227428317 2291.0480775292963 -139.4761635903269Q2271.9771524965763 -176.1902044378221 2242.084684090689 -197.16624378040433Q2212.1922156848013 -218.14228312298656 2162.7161821611226 -218.21371024101973L2125.167992003262 -218.2851373590529V0.0ZM2823.3807750865817 13.547655377537012Q2765.856756299734 13.547655377537012 2720.1066407691687 1.4761912021785975Q2674.3565252386034 -10.595272973179817 2640.2612399142236 -33.76199050247669Q2606.1659545898438 -56.92870803177357 2583.6183151975274 -89.89304896816611Q2561.070675805211 -122.85738990455866 2549.7135431207716 -164.7621845062822Q2538.356410436332 -206.66697910800576 2538.356410436332 -256.40508015826344V-660.0H2665.358546666801V-261.3813374824822Q2665.358546666801 -207.47691417485476 2682.929800853133 -171.42960103042424Q2700.5010550394654 -135.38228788599372 2735.464984714985 -117.56106857955456Q2770.4289143905044 -99.7398492731154 2822.8569553904235 -99.7398492731154Q2876.618309378624 -99.7398492731154 2911.415582560003 -117.4658392034471Q2946.2128557413816 -135.1918291337788 2963.6174534335732 -171.29865155555308Q2981.022051125765 -207.40547397732735 2981.022051125765 -261.3813374824822V-660.0H3107.4289405420423V-256.40508015826344Q3107.4289405420423 -127.71446155384183 3035.5717213917524 -57.08340308815241Q2963.7145022414625 13.547655377537012 2823.3807750865817 13.547655377537012ZM3226.4040018729866 0.0V-660.0H3354.9299577996135V0.0Z\"/></g></svg>";
 
   var X_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
-  var ARROW_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>';
 
   var API_STATE = "/api/offer30/state";
   var API_START = "/api/offer30/start";
   var API_EVENT = "/api/offer30/event";
   var API_CLAIM = "/api/offer30/claim";
-  var POLAR_SRC = "https://cdn.jsdelivr.net/npm/@polar-sh/checkout@latest/dist/embed.global.js";
 
   var DEFAULT_PRICES = {
     monthly: { net: "$6.99", list: "$9.99", suffix: "/month" },
@@ -100,7 +98,7 @@
   var modalOpen = false;
   var barShown = false;
   var barViewSent = false;
-  var polarInjected = false;
+  var claimAttempt = 0;
 
   var triggersArmed = false;
   var triggerTimer = 0;
@@ -193,12 +191,11 @@
       setTimeText(formatTime(whole));
     }
 
-    var dur = (S && S.duration) ? S.duration : 900;
+    var dur = (S && S.duration) ? S.duration : 1200;
     setFill(leftSec / dur);
 
     if (leftMs <= 0) {
-      stopLoop();
-      teardown();
+      showExpired();
       return;
     }
     rafId = requestAnimationFrame(tick);
@@ -208,6 +205,8 @@
     S = state;
     var rem = typeof state.remaining === "number" ? state.remaining : 0;
     deadline = now() + rem * 1000;
+    if (!(rem > 0)) { showExpired(); return; }
+    lastSecond = -1;
     collectTimeEls();
     startLoop();
   }
@@ -264,7 +263,7 @@
     var time = document.createElement("span");
     time.className = "o30__time";
     time.setAttribute("data-o30-time", "");
-    time.textContent = "15:00";
+    time.textContent = "";
     timer.appendChild(lbl);
     timer.appendChild(time);
     card.appendChild(timer);
@@ -296,7 +295,7 @@
     cta.className = "btn btn--primary btn--lg btn--block o30__cta";
     cta.type = "button";
     cta.setAttribute("data-o30-cta", "");
-    cta.innerHTML = "Claim 30% off " + ARROW_SVG;
+    cta.textContent = "Claim 30% off";
     cta.addEventListener("click", onClaim);
     card.appendChild(cta);
 
@@ -305,12 +304,12 @@
     err.className = "o30__err";
     err.setAttribute("data-o30-err", "");
     err.hidden = true;
+    err.setAttribute("role", "alert");
     card.appendChild(err);
 
     // note
     var note = document.createElement("p");
     note.className = "o30__note";
-    note.innerHTML = "Replaces the usual 20% discount, no code needed.<br>Monthly starts with a 3-day free trial.";
     card.appendChild(note);
 
     // extra note
@@ -378,8 +377,10 @@
   }
 
   function selectPlan(plan) {
+    if (claimBusy) return;
     selectedPlan = plan;
     if (!modalEl) return;
+    setCtaBusy(false);
     var tiles = modalEl.querySelectorAll(".o30__plan");
     for (var i = 0; i < tiles.length; i++) {
       var t = tiles[i];
@@ -412,7 +413,7 @@
       // re-apply current time/fill immediately
       var leftSec = Math.max(0, (deadline - now()) / 1000);
       setTimeText(formatTime(Math.ceil(leftSec)));
-      setFill(leftSec / (S.duration || 900));
+      setFill(leftSec / (S.duration || 1200));
     }
 
     if (!modalOpen) {
@@ -424,7 +425,7 @@
       if (cta) {
         try { cta.focus(); } catch (e) { /* ignore */ }
       }
-      injectPolar();
+      setCtaBusy(false);
       postJSON(API_EVENT, { type: "view", trigger: trigger }).catch(function () {});
     }
   }
@@ -439,6 +440,8 @@
 
   function onCloseModal() {
     if (!modalOpen) return;
+    claimAttempt++;
+    claimBusy = false;
     removeModal();
     if (lastFocused && lastFocused.focus) {
       try { lastFocused.focus(); } catch (e) { /* ignore */ }
@@ -517,7 +520,7 @@
     var time = document.createElement("span");
     time.className = "o30bar__time";
     time.setAttribute("data-o30-time", "");
-    time.textContent = "15:00";
+    time.textContent = "";
     inner.appendChild(time);
 
     var claim = document.createElement("a");
@@ -558,7 +561,7 @@
       collectTimeEls();
       var leftSec = Math.max(0, (deadline - now()) / 1000);
       setTimeText(formatTime(Math.ceil(leftSec)));
-      setFill(leftSec / (S.duration || 900));
+      setFill(leftSec / (S.duration || 1200));
     }
     barShown = true;
     document.documentElement.classList.add("o30-bar-on");
@@ -584,19 +587,6 @@
 
   // ---- claim --------------------------------------------------------------
 
-  function injectPolar() {
-    if (polarInjected) return;
-    if (window.Polar) { polarInjected = true; return; }
-    var existing = document.querySelector('script[src="' + POLAR_SRC + '"]');
-    if (existing) { polarInjected = true; return; }
-    polarInjected = true;
-    var s = document.createElement("script");
-    s.src = POLAR_SRC;
-    s.defer = true;
-    s.setAttribute("data-polar-embed", "");
-    document.head.appendChild(s);
-  }
-
   function setCtaBusy(busy) {
     if (!modalEl) return;
     var cta = modalEl.querySelector("[data-o30-cta]");
@@ -607,7 +597,13 @@
       cta.textContent = "Opening checkout\u2026";
     } else {
       cta.disabled = false;
-      cta.innerHTML = "Claim 30% off " + ARROW_SVG;
+      var lifetime = selectedPlan === "lifetime";
+      var key = lifetime ? "lifetime" : "monthly";
+      var price = (S.prices && S.prices[key]) || DEFAULT_PRICES[key];
+      cta.textContent = "Claim " + price.net + (lifetime ? " once" : "/month");
+      var note = modalEl.querySelector(".o30__note");
+      note.textContent = (lifetime ? "One payment, no renewal." : "Card required. Billed after 3 free days unless you cancel.") +
+        " Start checkout before time runs out. Replaces the usual 20% off.";
     }
   }
 
@@ -627,53 +623,50 @@
   function onClaim() {
     if (claimBusy || tornDown) return;
     if (!S || S.state !== "active") return;
+    if (now() >= deadline) { showExpired(); return; }
     showErr("");
     setCtaBusy(true);
 
+    var attempt = ++claimAttempt;
     postJSON(API_CLAIM, { plan: selectedPlan }).then(function (res) {
+      if (attempt !== claimAttempt) return;
       var data = res.data || {};
-      if (res.status === 200 && data.url) {
-        goCheckout(data.url);
-        return;
-      }
-      if (res.status === 200 && data.next && typeof data.next === "string" && data.next.charAt(0) === "/") {
-        location.href = data.next;
-        return;
+      if (res.status === 200) {
+        if (data.plan && data.plan !== selectedPlan) throw new Error("Wrong checkout plan");
+        if (typeof data.url === "string" && data.url) {
+          var url = new URL(data.url, location.origin);
+          if (url.protocol !== "https:" && url.origin !== location.origin) throw new Error("Invalid checkout");
+          location.assign(url.href);
+          return;
+        }
+        if (typeof data.next === "string") {
+          var next = new URL(data.next, location.origin);
+          if (next.origin !== location.origin || next.pathname !== "/signup" ||
+              next.searchParams.get("plan") !== selectedPlan) throw new Error("Invalid signup");
+          location.assign(next.href);
+          return;
+        }
       }
       if (res.status === 410) {
         showExpired();
         return;
       }
-      // other error
+      if (res.status === 403 || res.status === 409) {
+        showExpired("This offer is unavailable. No checkout was opened.");
+        return;
+      }
       setCtaBusy(false);
       showErr("Checkout did not open. Please try again.");
     }).catch(function () {
+      if (attempt !== claimAttempt) return;
       setCtaBusy(false);
       showErr("Checkout did not open. Please try again.");
     });
   }
 
-  function goCheckout(url) {
-    var Polar = window.Polar;
-    if (Polar && Polar.EmbedCheckout && typeof Polar.EmbedCheckout.create === "function") {
-      try {
-        var checkout = Polar.EmbedCheckout.create(url, { theme: "dark" });
-        if (checkout && typeof checkout.addEventListener === "function") {
-          checkout.addEventListener("success", function (event) {
-            // Polar performs its own redirect when it has one (same as buy-inline.js)
-            if (event && event.detail && event.detail.redirect) return;
-            location.href = "/account?notice=Payment+received.+Thank+you.";
-          });
-        }
-      } catch (e) {
-        location.href = url;
-      }
-    } else {
-      location.href = url;
-    }
-  }
-
-  function showExpired() {
+  function showExpired(message) {
+    claimAttempt++;
+    claimBusy = false;
     stopLoop();
     // the server said the timer is over: nothing (bar included) may come back on this page
     if (S) S.state = "expired";
@@ -687,7 +680,7 @@
     var title = document.createElement("h2");
     title.id = "o30-title";
     title.className = "o30__title";
-    title.textContent = "This offer has ended.";
+    title.textContent = message || "This offer has ended.";
     card.appendChild(title);
 
     var close = document.createElement("button");
@@ -750,8 +743,9 @@
     // only a running timer needs re-syncing; before the popup has fired there is nothing to do
     if (!S || S.state !== "active") return;
     getJSON(withQA(API_STATE)).then(function (st) {
+      if (!S || S.state !== "active") return;
       if (!st || st.state !== "active" || !st.eligible) {
-        teardown();
+        showExpired(st && st.state === "expired" ? "" : "This offer is unavailable.");
         return;
       }
       syncDeadline(st);
@@ -785,6 +779,7 @@
     }).catch(function () { /* fail silent */ });
 
     document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pageshow", function (e) { if (e.persisted) { setCtaBusy(false); onVisibility(); } });
   }
 
   if (document.readyState === "loading") {

@@ -39,6 +39,8 @@
       var base = a.getAttribute("href").split("?")[0];
       a.setAttribute("href", plan ? base + "?plan=" + plan : base);
     });
+    var switchLink = doc.querySelector('.auth__foot a[href^="/login"], .auth__foot a[href^="/signup"]');
+    if (switchLink) switchLink.href = switchLink.pathname + (plan ? "?plan=" + plan : "");
     var copyTarget = doc.querySelector(".inapp [data-inapp-open]");
     if (copyTarget) copyTarget.setAttribute("href", openHref());
   }
@@ -57,7 +59,16 @@
         if (opt) opt.hidden = false;
       }
     }
-    pick.addEventListener("change", syncLinks);
+    pick.addEventListener("change", function () {
+      syncLinks();
+      var plan = currentPlan();
+      if (!plan) return;
+      try {
+        var url = new URL(location.href);
+        url.searchParams.set("plan", plan);
+        history.replaceState(history.state, "", url.href);
+      } catch (e) { /* provider links still carry the chosen plan */ }
+    });
   }
 
   /* ---- 2. in-app browsers ---- */

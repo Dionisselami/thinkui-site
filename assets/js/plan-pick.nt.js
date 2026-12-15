@@ -21,7 +21,7 @@
     if (window.tuLocalPrice) window.tuLocalPrice();
     // Pro is billed at checkout: show its own terms line instead of Monthly's.
     if (monthlyTerms && proTerms) {
-      monthlyTerms.hidden = plan === 'pro';
+      monthlyTerms.hidden = plan !== 'starter';
       proTerms.hidden = plan !== 'pro';
     }
   }
