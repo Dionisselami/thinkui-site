@@ -272,7 +272,7 @@
 #gallery .mv-side{position:static;margin-bottom:24px}
 #gallery .mv-gal__head{margin-bottom:22px}
 #gallery .mv-gal__count,#gallery .mv-gal__sub{color:#e1dbea}
-.mg-filter{display:flex;gap:7px;flex-wrap:wrap}
+#mv-sidebar .mg-filter{display:flex;flex-direction:row;align-items:center;gap:7px;flex-wrap:wrap}
 .mg-filter button,.mg-dialog button,.mv-card__shot button,.mv-card__foot button,.mv-card__foot a{font:inherit;font-size:14px;cursor:pointer;color:#fff;border-radius:30px;padding:10px 15px;text-decoration:none;border:0;background:none}
 .mv-card__shot button{display:grid;place-items:center;position:absolute;bottom:10px;width:40px;height:40px;padding:0}
 .mv-card__shot .mv-vplay{left:10px}
