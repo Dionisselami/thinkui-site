@@ -266,7 +266,15 @@
 .mv-side__note .btn s,.mv-side__note .btn span{white-space:nowrap}
 
 /* Liquid glass: Motion gallery only */
-#gallery{background:linear-gradient(#101010,transparent 110px,transparent calc(100% - 110px),#101010),radial-gradient(ellipse 45% 65% at 1% 55%,#643549,transparent) 0 0/100% 1100px,radial-gradient(ellipse 40% 45% at 76% 22%,#49467f,transparent) 0 0/100% 1100px,radial-gradient(ellipse 55% 55% at 99% 87%,#225367,transparent) 0 0/100% 1100px,linear-gradient(140deg,#17131d,#1d1628 43%,#0d101b)}
+/* Offset each glow independently. Its alpha reaches zero before either tile edge. */
+#gallery{
+  background:
+    linear-gradient(#141414,transparent 180px,transparent calc(100% - 180px),#141414) no-repeat,
+    radial-gradient(ellipse 48% 49% at 1% 50%,#643549,transparent) 0 55px / 100% 1100px repeat-y,
+    radial-gradient(ellipse 43% 48% at 76% 50%,#49467f,transparent) 0 -308px / 100% 1100px repeat-y,
+    radial-gradient(ellipse 57% 49% at 99% 50%,#225367,transparent) 0 407px / 100% 1100px repeat-y,
+    linear-gradient(140deg,#17131d,#1d1628 43%,#0d101b) no-repeat;
+}
 
 #gallery .mv-gal__layout{display:block}
 #gallery .mv-side{position:static;margin-bottom:24px}
