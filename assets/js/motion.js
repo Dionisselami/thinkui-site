@@ -378,6 +378,13 @@
     range.max = prop.max;
     range.step = prop.step;
     range.value = pg.values[prop.key];
+    function paintRange() {
+      var span = Number(range.max) - Number(range.min);
+      var percent = span ? 100 * (Number(range.value) - Number(range.min)) / span : 0;
+      range.style.setProperty('--fill', percent + '%');
+    }
+    paintRange();
+    range.addEventListener('input', paintRange);
     range.setAttribute('data-key', prop.key);
     range.addEventListener('input', onControlChange);
 
@@ -483,7 +490,11 @@
     var id = pg.id;
     getCode(id, 'html').then(function (payload) {
       var frame = $('#mv-pg-frame');
-      if (frame) frame.srcdoc = withListener(patchHtml(payload.code, pg.values));
+      if (!frame || id !== pg.id) return;
+      var demo = withListener(patchHtml(payload.code, pg.values));
+      // Only the preview inherits the glass stage. Code export keeps the original canvas.
+      if (id === 'card-fan') demo += '<style>body{background:transparent!important}</style>';
+      frame.srcdoc = demo;
     }).catch(showPgError);
   }
 
@@ -549,7 +560,24 @@
     var reset = $('#mv-pg-reset');
     if (reset) reset.addEventListener('click', resetPlayground);
 
+    var pre = $('#mv-pg-code').closest('pre');
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'btn btn--ghost mv-mini mv-disclose';
+    pre.id = 'mv-code-panel';
+    toggle.setAttribute('aria-controls', pre.id);
+    function revealCode(show) {
+      pre.hidden = !show;
+      toggle.setAttribute('aria-expanded', String(show));
+      toggle.textContent = show ? 'Hide code' : 'Show code';
+    }
+    revealCode(false);
+    toggle.addEventListener('click', function () { revealCode(pre.hidden); });
+    $('#mv-pg-copy').before(toggle);
     var reactTab = $('#mv-pg-tab-react');
+    [reactTab, $('#mv-pg-tab-html')].forEach(function (tab) {
+      tab.addEventListener('click', function () { revealCode(true); });
+    });
     if (reactTab) reactTab.addEventListener('click', function () { setTab('react'); });
 
     var htmlTab = $('#mv-pg-tab-html');
