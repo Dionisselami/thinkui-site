@@ -17,21 +17,21 @@
 <meta name="theme-color" content="#0c0c0d">
 <meta name="apple-mobile-web-app-title" content="ThinkUI">
 <title>Quickstart — connecting the ThinkUI MCP server</title>
-<meta name="description" content="Connect the ThinkUI MCP server to Claude Code, Cursor, VS Code or any MCP client in one config block, then use its five tools in any conversation.">
+<meta name="description" content="Connect ThinkUI to your AI agent using a setup prompt and browser sign-in, or configure a remote MCP server manually.">
 <link rel="canonical" href="https://thinkui.xyz/docs">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ThinkUI">
 <meta property="og:title" content="Quickstart — connecting the ThinkUI MCP server">
-<meta property="og:description" content="Connect the ThinkUI MCP server to Claude Code, Cursor, VS Code or any MCP client in one config block, then use its five tools in any conversation.">
+<meta property="og:description" content="Connect ThinkUI to your AI agent using a setup prompt and browser sign-in, or configure a remote MCP server manually.">
 <meta property="og:url" content="https://thinkui.xyz/docs">
 <meta property="og:image" content="https://thinkui.xyz/assets/img/og.png?v=cloud">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Quickstart — connecting the ThinkUI MCP server">
-<meta name="twitter:description" content="Connect the ThinkUI MCP server to Claude Code, Cursor, VS Code or any MCP client in one config block, then use its five tools in any conversation.">
+<meta name="twitter:description" content="Connect ThinkUI to your AI agent using a setup prompt and browser sign-in, or configure a remote MCP server manually.">
 <meta name="twitter:image" content="https://thinkui.xyz/assets/img/og.png?v=cloud">
 
 <link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -47,6 +47,16 @@
   "about": { "@type": "SoftwareApplication", "name": "ThinkUI MCP server", "applicationCategory": "DeveloperApplication" }
 }
 </script>
+<style>
+.tu-connect,.tu-address{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 14px;position:relative}
+.tu-prompt{position:relative;max-width:62ch;font-size:14px;line-height:1.6}
+.tu-prompt summary{cursor:pointer;padding:10px 0;color:var(--text-soft)}
+.tu-prompt p,.tu-address{background:#211c24;color:#f9edf0;border:1px solid #ffe6ec2b;border-radius:16px;padding:18px;overflow-wrap:anywhere;text-align:left;user-select:text}
+.tu-address{justify-content:space-between;max-width:620px;padding:10px 12px 10px 20px}
+.tu-address code{font:14px var(--mono);min-width:0}
+.tu-address~p{margin:14px 0;max-width:70ch}
+@media(max-width:520px){.tu-connect .btn,.tu-address .btn{width:100%}.tu-address{padding:14px}.tu-address code{font-size:13px}}
+</style>
 </head>
 <body class="dark-top">
 <svg class="lg-svg" aria-hidden="true" focusable="false"><filter id="lg-lens" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -72,154 +82,54 @@
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
   </div>
 </header>
-<main id="main">
+<main id="main"><div id="connect"></div>
 
   <section class="canvas band">
     <div class="veil" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="wrap">
-      <h1 class="display">Connected in one block.</h1>
-      <p class="lede">ThinkUI is a hosted MCP server. Your agent connects to one URL and sends your key in the
-        request header, so there is no SDK to add to your project, no build step, no package to install and no
-        daemon to keep alive.</p>
+      <h1 class="display">Connect ThinkUI.</h1>
+      <p class="lede">Paste the setup prompt into your AI agent. Approve access in your browser when asked. No API key needed for apps that support OAuth.</p>
+      <div class="tu-connect">
+        <button class="btn btn--primary" id="tu-copy" type="button" aria-live="polite">Copy setup prompt</button>
+        <a class="btn btn--ghost" href="/account#setup">Choose my app</a>
+      </div>
+      <details class="tu-prompt"><summary>Read the prompt</summary><p id="tu-brief">Connect ThinkUI to this app as a remote MCP server named thinkui at https://thinkui.xyz/mcp (Streamable HTTP). Use the app’s MCP settings, not a webpage fetch. Reuse an existing connection if present. Start OAuth and let me sign in and approve in my browser. Never ask me to paste a key or token into chat. Then list the tools and confirm corpus_stats is available without spending a tool call. If you cannot configure MCP here, give me the exact steps for this app instead.</p></details>
     </div>
   </section>
-
-  <section>
+  <section style="padding-block:42px">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow">Step 1</span>
-        <h2>Get your key.</h2>
-        <p class="lede">Create an account &mdash; start free with 12 tool calls and no card, or pick a plan &mdash; then copy the key from <a href="/account">your account page</a> (sign in with Google or GitHub). A key is one of two ways in: clients that can present OAuth connect with
-          a sign-in and a consent screen instead, and the key is what the rest use. Either way it goes in one place: the <span class="mono">Authorization</span> header of the server entry, written as
-          <span class="mono">Bearer &lt;YOUR_KEY&gt;</span>.</p>
+        <h2>Prefer to connect manually?</h2>
+        <p class="lede">Open your app’s MCP settings and add a remote server named <b>thinkui</b>. Choose Streamable HTTP, paste the address below and select OAuth. Sign in and approve access.</p>
       </div>
-
-      <p class="small"><a href="/signup?plan=starter">start a 3-day trial</a> from <span data-lp-net>$7.99</span>/mo. Or <a href="/signup?plan=free">12 free calls, no card</a>.</p>
-
-      <div class="head" style="margin-top:46px">
-        <span class="eyebrow">Step 2</span>
-        <h2>Add it to your agent.</h2>
-        <p class="lede">Pick your client. The block is the same shape everywhere; only the file name and the
-          top-level key differ, and those are noted where they do.</p>
-      </div>
-
-      <p class="small" style="margin:0 0 18px"><a class="btn btn--primary" href="https://cursor.com/install-mcp?name=thinkui&config=eyJ1cmwiOiJodHRwczovL3RoaW5rdWkueHl6L21jcCIsImhlYWRlcnMiOnsiQXV0aG9yaXphdGlvbiI6IkJlYXJlciA8WU9VUl9LRVk%2BIn19">Add to Cursor</a> <span class="small" style="margin-left:12px">opens Cursor with the server pre-filled — replace <span class="mono">&lt;YOUR_KEY&gt;</span> with the key from your account page.</span></p>
-      <div class="grid grid--2" style="gap:26px">
-        <div class="code">
-          <div class="code__bar">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="name">claude_desktop_config.json</span>
-            <button class="code__copy" type="button" data-copy aria-label="Copy configuration">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-              <span>Copy</span>
-            </button>
-          </div>
-<pre>{
-  <span class="k">"mcpServers"</span>: {
-    <span class="k">"thinkui"</span>: {
-      <span class="k">"url"</span>: <span class="s">"https://thinkui.xyz/mcp"</span>,
-      <span class="k">"headers"</span>: { <span class="k">"Authorization"</span>: <span class="s">"Bearer &lt;YOUR_KEY&gt;"</span> }
-    }
-  }
-}</pre>
-          <div class="code__note">Two values are all a client needs: the URL, and an
-            <span class="mono">Authorization</span> header carrying your key. A client that accepts a remote server URL in its config
-            URL takes them as they are. Restart the app after saving.</div>
-        </div>
-
-        <div class="code">
-          <div class="code__bar">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="name">.cursor/mcp.json · .vscode/mcp.json</span>
-            <button class="code__copy" type="button" data-copy aria-label="Copy configuration">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-              <span>Copy</span>
-            </button>
-          </div>
-<pre><span class="c">// the same two lines in Cursor, VS Code, Windsurf and Zed</span>
-{
-  <span class="k">"mcpServers"</span>: {
-    <span class="k">"thinkui"</span>: {
-      <span class="k">"url"</span>: <span class="s">"https://thinkui.xyz/mcp"</span>,
-      <span class="k">"headers"</span>: { <span class="k">"Authorization"</span>: <span class="s">"Bearer &lt;YOUR_KEY&gt;"</span> }
-    }
-  }
-}</pre>
-          <div class="code__note">VS Code puts the same entry under a <span class="mono">"servers"</span> key rather than
-            <span class="mono">"mcpServers"</span>. Claude Code takes it from the command line:
-            <span class="mono">claude mcp add --transport http thinkui https://thinkui.xyz/mcp --header "Authorization: Bearer &lt;YOUR_KEY&gt;"</span>.</div>
-        </div>
-      </div>
-      <p class="code__hint">Replace &lt;YOUR_KEY&gt; with the key from your account page. The server rejects the literal text.</p>
-
-      <div class="code" style="margin-top:22px">
-        <div class="code__bar">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="name">OpenCode · opencode.jsonc</span>
-          <button class="code__copy" type="button" data-copy aria-label="Copy configuration">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-            <span>Copy</span>
-          </button>
-        </div>
-<pre><span class="c"># OpenCode signs in with OAuth, so it needs no key at all:</span>
-opencode mcp add thinkui --url https://thinkui.xyz/mcp
-<span class="c"># then run /mcps inside OpenCode and pick ThinkUI to sign in</span>
-
-<span class="c"># or an API-key header instead of OAuth — note {env:NAME}, no dollar sign:</span>
-{
-  <span class="k">"mcp"</span>: { <span class="k">"servers"</span>: { <span class="k">"thinkui"</span>: {
-    <span class="k">"type"</span>: <span class="s">"remote"</span>,
-    <span class="k">"url"</span>: <span class="s">"https://thinkui.xyz/mcp"</span>,
-    <span class="k">"oauth"</span>: false,
-    <span class="k">"headers"</span>: { <span class="k">"Authorization"</span>: <span class="s">"Bearer {env:THINKUI_KEY}"</span> }
-  } } }
-}</pre>
-        <div class="code__note"><b>Environment variables are each client's own syntax.</b> OpenCode expands
-          <span class="mono">{env:NAME}</span>; Claude Code and VS Code expand <span class="mono">${VAR}</span>;
-          a <span class="mono">claude mcp add</span> run from a shell has the shell expand it. A variable written in
-          another client's syntax arrives as literal text and the call is refused &mdash; when that happens the reply
-          names the problem. Pasting the key itself always works.</div>
-      </div>
-
-      
+      <div class="tu-address"><code id="tu-url">https://thinkui.xyz/mcp</code><button class="btn btn--ghost" type="button" id="tu-url-copy" aria-live="polite">Copy URL</button></div>
+      <p class="small">This is a server address, not a web page. If your app can’t sign in with OAuth, open <a href="/account#setup">your account</a> and choose “Use an API key instead”. Enter the key only in the app’s private settings.</p>
+      <p class="small">To check the connection, look for <code>corpus_stats</code> in the tool list. Listing tools doesn’t use a call. Running a tool counts toward your allowance.</p>
     </div>
   </section>
-
-  <section>
-    <div class="wrap">
-      <div class="head">
-        <span class="eyebrow">OAuth</span>
-        <h2>Clients that sign in instead of pasting a key.</h2>
-        <p class="lede">ChatGPT connectors, Claude's web connectors and anything else that speaks
-          only OAuth can connect too. There is no key to copy: the client registers itself, sends
-          you through a consent screen, and receives a token for your account.</p>
-      </div>
-      <div class="grid grid--2" style="gap:26px; align-items:start">
-        <div class="card">
-          <h3 style="margin-bottom:14px">What happens</h3>
-          <p class="small">The client reads
-            <span class="mono">/.well-known/oauth-protected-resource</span>, registers itself at
-            <span class="mono">/oauth/register</span>, opens <span class="mono">/oauth/authorize</span>
-            where you sign in with Google or GitHub and approve one permission, then exchanges the
-            code for a token at <span class="mono">/oauth/token</span>. Authorization code with PKCE,
-            no client secret.</p>
-        </div>
-        <div class="card">
-          <h3 style="margin-bottom:14px">What it grants</h3>
-          <p class="small"><span class="mono">mcp:read</span> &mdash; read-only access to the same five
-            tools, counted against the plan on that account. Remove the connector to revoke it; the
-            token dies with the connection.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <script>
+  (()=>{
+    function wire(id,source){
+      const b=document.getElementById(id),node=document.getElementById(source),label=b.textContent;
+      let timer;
+      b.onclick=async()=>{
+        clearTimeout(timer);
+        try{await navigator.clipboard.writeText(node.textContent); b.textContent='Copied ✓'}
+        catch{const details=node.closest('details');if(details)details.open=true;
+          window.getSelection().selectAllChildren(node); b.textContent='Select and copy manually'}
+        timer=setTimeout(()=>b.textContent=label,2500);
+      };
+    }
+    wire('tu-copy','tu-brief');wire('tu-url-copy','tu-url');
+  })();
+  </script>
 
   <section class="section--soft">
     <div class="wrap">
       <div class="head">
         <span class="eyebrow">Reference</span>
-        <h2>The five tools.</h2>
+        <h2>Tools your agent can use.</h2>
         <p class="lede">Your agent chooses these on its own once they are connected. You can also ask for one by name.</p>
       </div>
       <div class="cmp__wrap">
@@ -253,7 +163,7 @@ opencode mcp add thinkui --url https://thinkui.xyz/mcp
   <section>
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow">Step 3</span>
+        <span class="eyebrow">First search</span>
         <h2>Ask it something.</h2>
         <p class="lede">Talk to your agent normally. When a design decision comes up it reaches for the server
           instead of inventing an answer.</p>
@@ -333,16 +243,11 @@ opencode mcp add thinkui --url https://thinkui.xyz/mcp
       <div class="faq">
         <details open>
           <summary>The tools are not listed in my agent.</summary>
-          <div class="answer"><p>Clients read their config at start-up: quit and reopen the app after saving the block.
-            In most clients the server list is visible in settings, a red entry there means the command path is wrong
-            rather than the key.</p></div>
+          <div class="answer"><p>Enable ThinkUI in your MCP settings. Finish browser sign-in and restart the app if it only reads settings at startup.</p></div>
         </details>
         <details>
           <summary>It runs but every call fails.</summary>
-          <div class="answer"><p>Check the <span class="mono">Authorization</span> header is present and reads
-            <span class="mono">Bearer &lt;YOUR_KEY&gt;</span> with your own key in place of
-            <span class="mono">&lt;YOUR_KEY&gt;</span>. A missing or wrong key comes back as JSON-RPC rather than a blank
-            failure, and the message says which it is.</p></div>
+          <div class="answer"><p>If the server asks you to sign in, reconnect from your MCP settings. A 401 before sign-in is expected. For API keys, check the private key field in your app. Never paste a key into chat.</p></div>
         </details>
         <details>
           <summary>A tool says my free calls are used up.</summary>
@@ -354,7 +259,7 @@ opencode mcp add thinkui --url https://thinkui.xyz/mcp
         </details>
         <details>
           <summary>Do I need Node or Python installed?</summary>
-          <div class="answer"><p>No. The server is hosted, so all your agent needs is the URL and your key - no Node,
+          <div class="answer"><p>No. The server is hosted, so your agent connects with the URL and browser sign-in or a private API key - no Node,
             no Python, no package manager. Python 3.10 or newer only matters if you run the server from your own copy
             instead.</p></div>
         </details>
@@ -366,7 +271,7 @@ opencode mcp add thinkui --url https://thinkui.xyz/mcp
     <div class="grain" aria-hidden="true"></div>
     <div class="wrap">
       <h2 class="display">Give your agent something to look at.</h2>
-      <p class="lede">Create an account, paste one block, and ask a design question you already know the answer to.</p>
+      <p class="lede">Create an account, connect your app, and ask a design question you already know the answer to.</p>
       <div class="closing__actions">
         <a class="btn btn--light btn--lg" href="/signup?plan=starter">Get started</a>
         <a class="btn btn--ghost btn--lg" href="/pricing">See pricing</a>
@@ -430,7 +335,7 @@ opencode mcp add thinkui --url https://thinkui.xyz/mcp
 <script src="assets/js/app.js?v=b75dc65741" defer></script>
 <script src="assets/js/analytics.js?v=9be7b9b257" defer></script>
 <script src="assets/js/ab-pricing.js?v=b7650e58cd" defer></script>
-<script src="assets/js/buy-inline.js?v=115105964f" defer></script>
+<script src="assets/js/buy-inline.js?v=c541827da4" defer></script>
 <script src="assets/js/session.js?v=0fc183fa6f" defer></script>
 <script src="assets/js/sale.js?v=9737def82f" defer></script>
 <script src="assets/js/local-price.js?v=fa78eafcfc" defer></script>
