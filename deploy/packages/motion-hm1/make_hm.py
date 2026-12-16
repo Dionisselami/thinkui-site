@@ -24,13 +24,16 @@ def sh(path):
 
 
 # ---- assets (only the motion arm loads them) ----------------------------------------------------------------
-shutil.copy(os.path.join(HERE, "src/home-motion.css"), os.path.join(root, "assets/css/home-motion.css"))
-shutil.copy(os.path.join(HERE, "src/home-motion.js"), os.path.join(root, "assets/js/home-motion.js"))
+shutil.copy(os.path.join(root if os.path.isfile(os.path.join(root, "src/home-motion.js")) else HERE, "src/home-motion.css"), os.path.join(root, "assets/css/home-motion.css"))
+shutil.copy(os.path.join(root if os.path.isfile(os.path.join(root, "src/home-motion.js")) else HERE, "src/home-motion.js"), os.path.join(root, "assets/js/home-motion.js"))
 CSS_V = sh(os.path.join(root, "assets/css/home-motion.css")); JS_V = sh(os.path.join(root, "assets/js/home-motion.js"))
 
 meta = json.load(open(os.path.join(root, "assets/motion/meta.json")))["animations"]
 cats = []
 for a in meta:
+    for key, suffix in (("poster", ".webp"), ("clip", ".mp4")):
+        a[key] = "/assets/motion/landing-hd/" + a["id"] + suffix
+        assert os.path.isfile(os.path.join(root, a[key].lstrip("/"))), a[key]
     if a["category"] not in cats:
         cats.append(a["category"])
 assert len(meta) == 36 and len(cats) == 6, (len(meta), len(cats))
@@ -49,24 +52,24 @@ def motion_section():
     lists = []
     for i, c in enumerate(cats):
         items = sorted([a for a in meta if a["category"] == c], key=lambda a: (not a["sampler"], a["n"]))
-        rows = "".join('<button class="hmo-b__item" type="button" data-id="%s" data-title="%s" data-free="%d" data-poster="%s" data-clip="%s" aria-current="%s"><span>%s</span><span>%s</span></button>'
+        rows = "".join('<button class="hmo-b__item" type="button" data-id="%s" data-title="%s" data-free="%d" data-poster="%s" data-clip="%s" aria-current="%s"><img alt="" width="68" height="43" loading="lazy" decoding="async" src="/assets/motion/landing-hd/%s-thumb.webp"><span>%s</span><span>%s</span></button>'
                        % (esc(a["id"]), esc(a["title"]), 1 if a["sampler"] else 0, esc(a["poster"]), esc(a["clip"]),
-                          "true" if (i == 0 and a is items[0]) else "false", esc(a["title"]), "Free to copy" if a["sampler"] else "Pro") for a in items)
+                          "true" if (i == 0 and a is items[0]) else "false", esc(a["id"]), esc(a["title"]), "Free" if a["sampler"] else "Pro") for a in items)
         lists.append('<div class="hmo-b__list" data-cat="%s"%s>%s</div>' % (esc(c), "" if i == 0 else " hidden", rows))
     return ('''
   <section class="hmo-b" id="motion" aria-labelledby="hmo-b-title">
     <div class="wrap">
       <div class="hmo-b__head" data-reveal>
-        <div><span class="hmo-label">Motion</span><h2 id="hmo-b-title">36 UI animations, ready to copy.</h2></div>
-        <p>Each one is a single React component or one HTML file. Try them live in the Motion gallery, or let your agent fetch them with the MCP tools find_ui_animations and get_ui_animation.</p>
+        <h2 id="hmo-b-title">36 UI animations,<span>ready to copy.</span></h2>
+        <p>Try an animation here, then copy the React component or HTML file from the gallery.</p>
       </div>
+      <div class="hmo-chips" role="group" aria-label="Animation categories">%(chips)s</div>
       <div class="hmo-b__layout" data-reveal>
         <div class="hmo-b__stage">
-          <div class="hmo-b__bar"><b id="hmo-b-name">%(title)s</b><span id="hmo-b-hint">Live preview, try it with your pointer</span></div>
-          <div class="hmo-b__view" id="hmo-b-view"><img src="%(poster)s" width="640" height="400" alt="%(title)s animation preview" loading="lazy" decoding="async"><button class="hmo-b__play" id="hmo-b-play" type="button" hidden>Play preview</button></div>
+          <div class="hmo-b__bar"><b id="hmo-b-name">%(title)s</b><span id="hmo-b-hint">Interactive preview</span></div>
+          <div class="hmo-b__view" id="hmo-b-view"><img src="%(poster)s" width="1920" height="1200" alt="%(title)s animation preview" loading="lazy" decoding="async"><button class="hmo-b__play" id="hmo-b-play" type="button" hidden>Play preview</button></div>
         </div>
         <div class="hmo-b__side">
-          <div class="hmo-chips" role="group" aria-label="Animation categories">%(chips)s</div>
           %(lists)s
           <ul class="hmo-facts"><li><b>6</b> free to copy</li><li><b>All 36</b> with Pro, <s>$19.99</s> $15.99/mo</li></ul>
           <div class="hmo-b__cta"><a class="btn btn--primary" href="/motion">Open the Motion gallery %(arrow)s</a></div>

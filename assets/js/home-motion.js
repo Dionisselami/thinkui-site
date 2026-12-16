@@ -22,14 +22,28 @@
   }
   var current = itemFrom(root.querySelector(".hmo-b__item"));
 
+  function edge(item) {
+    view.dataset.id = item.id;
+    view.style.removeProperty('--clip-edge');
+    img.onload = function () {
+      if (item.id === 'card-fan') return;
+      try {
+        var ctx = document.createElement('canvas').getContext('2d');
+        ctx.drawImage(img, 0, 0, 8, 8, 0, 0, 1, 1);
+        var p = ctx.getImageData(0, 0, 1, 1).data;
+        view.style.setProperty('--clip-edge', 'rgb(' + p[0] + ',' + p[1] + ',' + p[2] + ')');
+      } catch (_) { /* cross-origin media keeps the dark fallback */ }
+    };
+  }
+  edge(current);
   function clear() {
     var kids = view.querySelectorAll("iframe, video");
     for (var i = 0; i < kids.length; i++) view.removeChild(kids[i]);
   }
   function label(item) {
     nameEl.textContent = item.title;
-    hintEl.textContent = item.free ? "Live preview, try it with your pointer" : "Preview clip. Full code with Pro";
-    img.src = item.poster; img.alt = item.title + " animation preview";
+    hintEl.textContent = item.free ? "Interactive preview" : "Pro preview";
+    edge(item); img.src = item.poster; img.alt = item.title + " animation preview";
     var items = root.querySelectorAll(".hmo-b__item");
     for (var i = 0; i < items.length; i++) items[i].setAttribute("aria-current", items[i].getAttribute("data-id") === item.id ? "true" : "false");
   }
@@ -45,12 +59,19 @@
         if (my !== token) return;
         var f = document.createElement("iframe");
         f.setAttribute("sandbox", "allow-scripts"); f.setAttribute("title", item.title + " live preview");
-        f.srcdoc = d.code; view.appendChild(f);
+        f.onload = function () { f.classList.add('is-ready'); };
+        // Stretch ambient motion only. Keep dragging and pointer input responsive.
+        var demo = d.code;
+        if (item.id === 'card-fan') demo = demo.replace('Math.sin(t * 1.5 +', 'Math.sin(t * 0.65 +');
+        if (item.id === 'mesh-gradient') demo = demo.replace('t = now / 1000;', 't = now / 2300;');
+        f.srcdoc = item.id === 'card-fan' ? demo.replace('r.height / 500', 'r.height / 395') + "<style>body{background:transparent!important}.tag{font-weight:700;letter-spacing:.09em}.num{font-size:60px}.title{font-size:16px}.sub{font-size:13px}.card:before{content:\"\";position:absolute;width:170px;height:100px;top:33px;left:8px;transform:rotate(-18deg);background:repeating-radial-gradient(ellipse at 50% 105%,transparent 0px 5px,currentColor 5.4px 6px,transparent 6.4px 8px);opacity:.28;mask-image:linear-gradient(transparent,black 42%,transparent)}</style><script>document.querySelectorAll('.card').forEach((el,i)=>{el.querySelector('.tag').textContent='STUDIO / 0'+(i+1);el.querySelector('.title').textContent=['Deep space','First light','Nightfall'][i];el.querySelector('.sub').textContent=['Indigo / 01','Rose / 02','Graphite / 03'][i]})<\/script><script>requestAnimationFrame(()=>{measure();new ResizeObserver(()=>measure()).observe(document.getElementById('app'))})<\/script>" : demo;
+        view.appendChild(f);
       }).catch(function () { delete cache[item.id]; if (my === token) play.hidden = false; });
     } else {
       var v = document.createElement("video");
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
       v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-label", item.title + " animation clip");
+      v.onerror = function () { if (my === token) { clear(); play.hidden = false; } };
       v.poster = item.poster; v.src = item.clip; view.appendChild(v);
       var pr = v.play(); if (pr && pr.catch) pr.catch(function () { if (my === token) play.hidden = false; });
     }
@@ -58,7 +79,6 @@
   // select: show the item; autoplay unless the visitor prefers reduced motion (then the Play button starts it)
   function select(item, userAction) {
     current = item; label(item); clear(); ++token;
-    if (reduce && !userAction) { play.hidden = false; return; }
     if (reduce) { play.hidden = false; return; }
     run(item);
   }
